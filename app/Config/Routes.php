@@ -7,4 +7,7 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->get('/', 'Home::index');
 
+$routes->get('/sfm-dashboard', 'Home::index_dashboard', ['as' => 'index_dashboard']);
 $routes->get('/sfm-survey-hje', 'Home::index_survey_hje', ['as' => 'index_hje']);
+$routes->get('/sfm-list-brand', 'Home::list_brand', ['as' => 'list_brand']);
+$routes->get('/sfm-list-outlet', 'Home::list_outlet', ['as' => 'list_outlet']);
