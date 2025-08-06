@@ -67,13 +67,13 @@
                 </div>
               </div>
                 <?php if(session()->getFlashdata('error')): ?>
-                    <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div>
+                    <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div >
                 <?php endif; ?>
                 <?php if(session()->getFlashdata('success')): ?>
                     <div class="alert alert-success"><?= session()->getFlashdata('success') ?></div>
                 <?php endif; ?>
                 <form method="post" action="<?= site_url('register') ?>">
-                    <?= csrf_field() ?>
+                    <!-- <?= csrf_field() ?> -->
                     <div class="card-body">
                         <div class="input-group input-group-outline my-3">
                             <label class="form-label">Email</label>

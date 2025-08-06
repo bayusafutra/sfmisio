@@ -61,7 +61,7 @@
         <div class="card h-100 me-2">
           <div class="card-body">
             <label class="form-label">Template Excel</label>
-            <a href="https://www.creative-tim.com/product/material-dashboard" class="btn btn-sm mb-0 me-1 bg-gradient-dark">Download</a>
+            <a class="btn btn-sm mb-0 me-1 bg-gradient-dark" data-bs-toggle="modal" data-bs-target="#templateModal">Download</a>
           </div>
         </div>
       </div>
@@ -69,14 +69,51 @@
         <div class="card h-100">
           <div class="card-body">
             <label class="form-label">Upload Survey HJE</label>
-            <div class="border border-secondary rounded px-3 py-2">
-              <input class="form-control border-0 p-0" type="file">
-            </div>
+            <form action="/upload-survey" method="post" enctype="multipart/form-data">
+              <div class="row align-items-center px-3">
+                <div class="border border-secondary rounded py-2 col-11">
+                  <input type="file" name="survey_file" style="border:none; padding:0; width:auto;" required>
+                </div>
+                <div class="col-1">
+                  <button type="submit" class="btn btn-success">Submit</button>
+                </div>
+              </div>
+            </form>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Modal -->
+<div class="modal fade" id="templateModal" tabindex="-1" aria-labelledby="templateModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="post" action="/download-template"> <!-- Ganti ke URL yang kamu inginkan -->
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="templateModalLabel">Pilih Regional</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <select name="template" id="template" class="form-select border border-secondary rounded px-3 py-2" required>
+              <option disabled selected value="">-- Pilih Region --</option>
+              <option value="1">Region 1</option>
+              <option value="2">Region 2</option>
+              <option value="3">Region 3</option>
+              <option value="4">Region 4</option>
+              <option value="5">Region 5</option>
+              <option value="6">Region 6</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
 
   <div class="container-fluid py-2">
     <div class="row">
