@@ -19,56 +19,25 @@ class Auth extends Controller
         }
     }
 
+    public function sign_up()
+    {
+        return view('sign_up');
+    }
+
     public function register()
     {
-        helper(['form', 'url']);
-        $session = session();
+        $db = \Config\Database::connect();
 
-        if ($this->request->getMethod() === 'post') {
-            dd('POST masuk');
-        } else {
-            echo "INI GET";
-            return view('sign_up');
-        }
-    //     helper(['form', 'url']);
-    //     $session = session();
+        $data = [
+            'email'    => $this->request->getPost('email'),
+            'password' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
+            'role'     => "sfmio",
+        ];
 
-    //     if ($this->request->getMethod() === 'post') {
-    //         $email = $this->request->getPost('email');
-    //         $password = $this->request->getPost('password');
+        $builder = $db->table('users');
+        $builder->insert($data);
 
-    //         if (empty($email) || empty($password)) {
-    //             $session->setFlashdata('error', 'Email dan password wajib diisi.');
-    //             return redirect()->back();
-    //         }
-
-    //         $db = \Config\Database::connect();
-    //         $builder = $db->table('users');
-
-    //         if ($builder->getWhere(['email' => $email])->getRow()) {
-    //             $session->setFlashdata('error', 'Email sudah digunakan.');
-    //             return redirect()->back();
-    //         }
-
-    //         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
-    //         $inserted = $builder->insert([
-    //             'email' => $email,
-    //             'password' => $hashedPassword,
-    //             'role' => 'sfmio'
-    //         ]);
-
-    //         if ($inserted) {
-    //             $session->setFlashdata('success', 'Pendaftaran berhasil. Silakan login.');
-    //             return redirect()->to('/sign_in');
-    //         } else {
-    //             $error = $db->error();
-    //             $session->setFlashdata('error', 'Gagal daftar: ' . $error['message']);
-    //             return redirect()->back();
-    //         }
-    //     }
-
-    //     return view('sign_up');
+        return redirect()->route('sign_in')->with('message', 'User saved successfully.');
     }
 
 }
