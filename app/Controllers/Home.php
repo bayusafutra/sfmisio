@@ -29,9 +29,79 @@ class Home extends BaseController
         return view('survey_hje');
     }
 
+    private $apiBaseUrl = 'https://api.wim-bms.com/wismilakapi/Sfms';
+
+    private function getToken()
+    {
+        $session = session();
+        $cachedToken = $session->get('sfm_token');
+
+        if ($cachedToken) {
+            return $cachedToken;
+        }
+
+        $client = \Config\Services::curlrequest();
+
+        try {
+            $response = $client->get($this->apiBaseUrl . '/getToken', [
+                'query' => [
+                    'u' => 'sfms',
+                    'p' => 'sfmswismilak999',
+                ],
+                'headers' => [
+                    'Accept' => 'application/json',
+                ]
+            ]);
+
+            $body = json_decode($response->getBody(), true);
+
+            if (isset($body['data']['token'])) {
+                $token = $body['data']['token'];
+                $session->set('sfm_token', $token);
+                return $token;
+            } else {
+                return null;
+            }
+        } catch (\Exception $e) {
+            return null;
+        }
+    }
+
     public function list_brand(): string
     {
-        return view('list_brand');
+        $token = $this->getToken();
+
+        if (!$token) {
+            return view('list_brand', [
+                'error' => 'Gagal mendapatkan token',
+                'data' => []
+            ]);
+        }
+
+        $client = \Config\Services::curlrequest();
+
+        try {
+            $response = $client->get($this->apiBaseUrl . '/materialgroup', [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . $token,
+                    'Accept'        => 'application/json',
+                ],
+            ]);
+
+            $data = json_decode($response->getBody(), true);
+            return view('list_brand', ['data' => $data, 'error' => null]);
+        } catch (\Exception $e) {
+            if ($e instanceof \CodeIgniter\HTTP\Exceptions\HTTPException) {
+                log_message('error', 'HTTPException: ' . $e->getMessage());
+            } else {
+                log_message('error', 'Exception: ' . $e->getMessage());
+            }
+
+            return view('list_brand', [
+                'error' => $e->getMessage(),
+                'data' => []
+            ]);
+        }
     }
 
     public function list_outlet(): string

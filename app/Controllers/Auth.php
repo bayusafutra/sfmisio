@@ -52,7 +52,6 @@ class Auth extends Controller
         $email = $request->getPost('email');
         $password = $request->getPost('password');
 
-        // Query the user directly from DB
         $builder = $this->db->table('users');
         $user = $builder->where('email', $email)->get()->getRowArray();
 
@@ -63,11 +62,18 @@ class Auth extends Controller
                 'isLoggedIn' => true,
             ]);
 
-            return redirect()->to('/dashboard');
+            return redirect()->route('index_dashboard');
         } else {
             $session->setFlashdata('error', 'Invalid username or password');
-            return redirect()->route('index_dashboard')->withInput();
+            return redirect()->route('sign_in')->withInput();
         }
+    }
+
+    public function logout()
+    {
+        session()->destroy();
+
+        return redirect()->route('sign_in');
     }
 
 }

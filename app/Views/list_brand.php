@@ -48,7 +48,7 @@
     </div>
     <div class="sidenav-footer position-absolute w-100 bottom-0 ">
         <div class="mx-3">
-        <a class="btn btn-outline-dark mt-4 w-100" href="https://www.creative-tim.com/learning-lab/bootstrap/overview/material-dashboard?ref=sidebarfree" type="button">Log Out</a>
+        <a class="btn btn-outline-dark mt-4 w-100" href="<?= base_url('logout') ?>" type="button">Log Out</a>
         </div>
     </div>
 <?= $this->endSection() ?>
@@ -78,6 +78,9 @@
           </div>
           <div class="card-body px-0 pb-2">
             <div class="table-responsive p-0">
+              <?php if (!empty($error)): ?>
+                  <p style="color:red;">Error: <?= esc($error) ?></p>
+              <?php endif; ?>
               <table class="table align-items-center mb-0">
                 <thead>
                   <tr>
@@ -87,6 +90,7 @@
                   </tr>
                 </thead>
                 <tbody>
+                  <?php foreach ($data as $row): ?>
                   <tr>
                     <td>
                       <div class="d-flex px-2 py-1">
@@ -94,14 +98,14 @@
                           <img src="../assets/img/product-logo.jpg" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
                         </div>
                         <div class="d-flex flex-column justify-content-center">
-                          <p class="text-xs font-weight-bold mb-0">300017098</p>
+                          <p class="text-xs font-weight-bold mb-0"><?= esc($row['kodematerial'] ?? '-') ?></p>
                         </div>
                       </div>
                     </td>
                     <td class="align-left text-left text-sm">
                       <div class="d-flex px-2 py-1">
                         <div class="d-flex flex-column justify-content-center">
-                          <h6 class="mb-0 text-sm">Outlet 1</h6>
+                          <h6 class="mb-0 text-sm"><?= esc($row['desc'] ?? '-') ?></h6>
                         </div>
                       </div>
                     </td>
@@ -111,6 +115,7 @@
                       </a>
                     </td>
                   </tr>
+                  <?php endforeach; ?>
                 </tbody>
               </table>
             </div>

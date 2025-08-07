@@ -48,8 +48,7 @@
     </div>
     <div class="sidenav-footer position-absolute w-100 bottom-0 ">
         <div class="mx-3">
-        <a class="btn btn-outline-dark mt-4 w-100" href="https://www.creative-tim.com/learning-lab/bootstrap/overview/material-dashboard?ref=sidebarfree" type="button">Log Out</a>
-        <!-- <a class="btn bg-gradient-dark w-100" href="https://www.creative-tim.com/product/material-dashboard-pro?ref=sidebarfree" type="button">Upgrade to pro</a> -->
+        <a class="btn btn-outline-dark mt-4 w-100" href="<?= base_url('logout') ?>" type="button">Log Out</a>
         </div>
     </div>
 <?= $this->endSection() ?>
@@ -88,7 +87,7 @@
   <!-- Modal -->
 <div class="modal fade" id="templateModal" tabindex="-1" aria-labelledby="templateModalLabel" aria-hidden="true">
   <div class="modal-dialog">
-    <form method="post" action="/download-template"> <!-- Ganti ke URL yang kamu inginkan -->
+    <form method="get" action="<?= route_to('export_template_hje') ?>">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="templateModalLabel">Pilih Regional</h5>
@@ -96,7 +95,7 @@
         </div>
         <div class="modal-body">
           <div class="form-group">
-            <select name="template" id="template" class="form-select border border-secondary rounded px-3 py-2" required>
+            <select name="regional" id="regional" class="form-select border border-secondary rounded px-3 py-2" required>
               <option disabled selected value="">-- Pilih Region --</option>
               <option value="1">Region 1</option>
               <option value="2">Region 2</option>
