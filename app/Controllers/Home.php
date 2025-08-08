@@ -29,7 +29,7 @@ class Home extends BaseController
         $db = \Config\Database::connect();
 
         $query = $db->table('hje_survey')
-            ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga')
+            ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga, YEAR(hje_survey.created_at) AS tahun')
             ->join('hje_price', 'hje_price.hje_survey_id = hje_survey.id')
             ->orderBy('hje_survey.id', 'DESC')
             ->orderBy('id', 'desc')

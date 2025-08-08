@@ -179,7 +179,7 @@
                           <p class="text-xs font-weight-bold mb-0"><?= esc($row['harga']) ?></p>
                         </td>
                         <td class="align-middle text-center">
-                          <span class="text-secondary text-xs font-weight-bold"><?= esc($row['week']) ?></span>
+                          <span class="text-secondary text-xs font-weight-bold"><?= esc($row['week']) ?> (<?= esc($row['tahun']) ?>)</span>
                         </td>
                         <td class="align-middle">
                           <a href="javascript:;" class="border border-secondary rounded px-3 py-2 text-secondary font-weight-bold text-xs" data-toggle="tooltip" data-original-title="Edit user">
