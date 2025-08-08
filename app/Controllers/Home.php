@@ -26,7 +26,17 @@ class Home extends BaseController
 
     public function index_survey_hje(): string
     {
-        return view('survey_hje');
+        $db = \Config\Database::connect();
+
+        $query = $db->table('hje_survey')
+            ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga')
+            ->join('hje_price', 'hje_price.hje_survey_id = hje_survey.id')
+            ->orderBy('hje_survey.id', 'DESC')
+            ->get();
+
+        $result = $query->getResultArray();
+
+        return view('survey_hje', ['data' => $result]);
     }
 
     private $apiBaseUrl = 'https://api.wim-bms.com/wismilakapi/Sfms';
