@@ -51,15 +51,15 @@ class File extends Controller
         {
             $sheet->setCellValue('F6', 'SKM HT');
             $sheet->mergeCells('F6:O6');
-            $sheet->setCellValue('F7', 'WD 17');
+            $sheet->setCellValue('F7', 'WD 12');
             $sheet->setCellValue('G7', 'WD 16');
             $sheet->setCellValue('H7', 'GG Surya 16');
-            $sheet->setCellValue('I7', 'GG Surya 17');
-            $sheet->setCellValue('J7', 'GG International 17');
-            $sheet->setCellValue('K7', 'GG Surya Coklat 17');
-            $sheet->setCellValue('L7', 'Djarum Super 17');
-            $sheet->setCellValue('M7', 'MGF 17');
-            $sheet->setCellValue('N7', 'Armour Filter 17');
+            $sheet->setCellValue('I7', 'GG Surya 12');
+            $sheet->setCellValue('J7', 'GG International 12');
+            $sheet->setCellValue('K7', 'GG Surya Coklat 12');
+            $sheet->setCellValue('L7', 'Djarum Super 12');
+            $sheet->setCellValue('M7', 'MGF 12');
+            $sheet->setCellValue('N7', 'Armour Filter 12');
             $sheet->setCellValue('O7', 'Gudang Baru 16');
 
             $sheet->setCellValue('P6', 'SKM LT');
@@ -68,7 +68,7 @@ class File extends Controller
             $sheet->setCellValue('R7', 'DM 16');
             $sheet->setCellValue('S7', 'Sampoerna A Mild 16');
             $sheet->setCellValue('T7', 'LA Bold 20');
-            $sheet->setCellValue('U7', 'Sampoerna A Mild 17');
+            $sheet->setCellValue('U7', 'Sampoerna A Mild 12');
             $sheet->setCellValue('V7', 'Class Mild 16');
             $sheet->setCellValue('W7', 'LA Ice Purple Boost 16');
             $sheet->setCellValue('X7', 'Ten Mild');
@@ -77,37 +77,37 @@ class File extends Controller
 
             $sheet->setCellValue('AA6', 'SKT');
             $sheet->mergeCells('AA6:AN6');
-            $sheet->setCellValue('AA7', 'GK 17');
+            $sheet->setCellValue('AA7', 'GK 12');
             $sheet->setCellValue('AB7', 'GK 10');
             $sheet->setCellValue('AC7', 'Galan Prima');
-            $sheet->setCellValue('AD7', 'WK 17');
-            $sheet->setCellValue('AE7', 'Djarum Coklat 17');
-            $sheet->setCellValue('AF7', 'Dji Sam Soe Kretek 17');
-            $sheet->setCellValue('AG7', 'Dji Sam Soe Super Premium 17');
-            $sheet->setCellValue('AH7', 'Sampoerna Hijau 17');
-            $sheet->setCellValue('AI7', 'GG Merah 17');
+            $sheet->setCellValue('AD7', 'WK 12');
+            $sheet->setCellValue('AE7', 'Djarum Coklat 12');
+            $sheet->setCellValue('AF7', 'Dji Sam Soe Kretek 12');
+            $sheet->setCellValue('AG7', 'Dji Sam Soe Super Premium 12');
+            $sheet->setCellValue('AH7', 'Sampoerna Hijau 12');
+            $sheet->setCellValue('AI7', 'GG Merah 12');
             $sheet->setCellValue('AJ7', 'Panamas');
             $sheet->setCellValue('AK7', '234 K');
-            $sheet->setCellValue('AL7', '153 Kretek 17');
-            $sheet->setCellValue('AM7', 'Mansion Kretek 17');
-            $sheet->setCellValue('AN7', 'Sampoerna Prima 17');
+            $sheet->setCellValue('AL7', '153 Kretek 12');
+            $sheet->setCellValue('AM7', 'Mansion Kretek 12');
+            $sheet->setCellValue('AN7', 'Sampoerna Prima 12');
         }
         else if ($regional == 2)
         {
             $sheet->setCellValue('F6', 'SKM HT');
             $sheet->mergeCells('F6:R6');
-            $sheet->setCellValue('F7', 'WD 17');
+            $sheet->setCellValue('F7', 'WD 12');
             $sheet->setCellValue('G7', 'WD 16');
-            $sheet->setCellValue('H7', 'GGS 17');
+            $sheet->setCellValue('H7', 'GGS 12');
             $sheet->setCellValue('I7', 'GG Surya 16');
-            $sheet->setCellValue('J7', 'GG Surya 17');
-            $sheet->setCellValue('K7', 'GG International 17');
-            $sheet->setCellValue('L7', 'GG Surya Coklat 17');
-            $sheet->setCellValue('M7', 'Djarum Super 17');
-            $sheet->setCellValue('N7', 'GG Signature 17');
+            $sheet->setCellValue('J7', 'GG Surya 12');
+            $sheet->setCellValue('K7', 'GG International 12');
+            $sheet->setCellValue('L7', 'GG Surya Coklat 12');
+            $sheet->setCellValue('M7', 'Djarum Super 12');
+            $sheet->setCellValue('N7', 'GG Signature 12');
             $sheet->setCellValue('O7', 'DJSP 16');
             $sheet->setCellValue('P7', 'On Bold');
-            $sheet->setCellValue('Q7', 'DSS MF Edisi Bintang 17');
+            $sheet->setCellValue('Q7', 'DSS MF Edisi Bintang 12');
             $sheet->setCellValue('R7', 'Aroma Bold 16');
 
             $sheet->setCellValue('S6', 'SKM LT');
@@ -116,57 +116,57 @@ class File extends Controller
             $sheet->setCellValue('T7', 'DMM 16');
             $sheet->setCellValue('U7', 'EVO 16');
             $sheet->setCellValue('V7', 'EVO 16 SE');
-            $sheet->setCellValue('W7', 'EVO 17');
+            $sheet->setCellValue('W7', 'EVO 12');
             $sheet->setCellValue('X7', 'Sampoerna A Mild 16');
             $sheet->setCellValue('Y7', 'LA Bold 20');
-            $sheet->setCellValue('Z7', 'Sampoerna A Mild 17');
+            $sheet->setCellValue('Z7', 'Sampoerna A Mild 12');
             $sheet->setCellValue('AA7', 'Class Mild 16');
             $sheet->setCellValue('AB7', 'LA Ice Purple Boost 16');
             $sheet->setCellValue('AC7', 'Neslite');
             $sheet->setCellValue('AD7', 'MG Mild 16');
             $sheet->setCellValue('AE7', 'Aroma Mile');
-            $sheet->setCellValue('AF7', 'Camel Purple 17');
+            $sheet->setCellValue('AF7', 'Camel Purple 12');
             $sheet->setCellValue('AG7', 'Camel Blue');
 
             $sheet->setCellValue('AH6', 'SKT');
             $sheet->mergeCells('AH6:AZ6');
-            $sheet->setCellValue('AH7', 'WK 17');
+            $sheet->setCellValue('AH7', 'WK 12');
             $sheet->setCellValue('AI7', 'WK SP 10');
             $sheet->setCellValue('AJ7', 'WKSL 16');
-            $sheet->setCellValue('AK7', 'GK 17');
+            $sheet->setCellValue('AK7', 'GK 12');
             $sheet->setCellValue('AL7', 'GK 10');
-            $sheet->setCellValue('AM7', 'WY 17');
+            $sheet->setCellValue('AM7', 'WY 12');
             $sheet->setCellValue('AN7', 'Arja');
-            $sheet->setCellValue('AO7', 'Djarum Coklat 17');
-            $sheet->setCellValue('AP7', 'Dji Sam Soe Kretek 17');
-            $sheet->setCellValue('AQ7', 'Dji Sam Soe Super Premium 17');
-            $sheet->setCellValue('AR7', 'Sampoerna Hijau 17');
-            $sheet->setCellValue('AS7', 'GG Merah 17');
+            $sheet->setCellValue('AO7', 'Djarum Coklat 12');
+            $sheet->setCellValue('AP7', 'Dji Sam Soe Kretek 12');
+            $sheet->setCellValue('AQ7', 'Dji Sam Soe Super Premium 12');
+            $sheet->setCellValue('AR7', 'Sampoerna Hijau 12');
+            $sheet->setCellValue('AS7', 'GG Merah 12');
             $sheet->setCellValue('AT7', 'SAH');
             $sheet->setCellValue('AU7', '234 K');
             $sheet->setCellValue('AV7', 'GGJ');
             $sheet->setCellValue('AW7', 'DJ 76 Mangga');
-            $sheet->setCellValue('AX7', 'Envio 17');
+            $sheet->setCellValue('AX7', 'Envio 12');
             $sheet->setCellValue('AY7', 'Juara Jambu');
-            $sheet->setCellValue('AZ7', 'Sampoerna Prima 17');
+            $sheet->setCellValue('AZ7', 'Sampoerna Prima 12');
         }
         else if ($regional == 3)
         {
             $sheet->setCellValue('F6', 'SKM HT');
             $sheet->mergeCells('F6:T6');
-            $sheet->setCellValue('F7', 'WD 17');
+            $sheet->setCellValue('F7', 'WD 12');
             $sheet->setCellValue('G7', 'WD 16');
             $sheet->setCellValue('H7', 'GG Surya 16');
-            $sheet->setCellValue('I7', 'GG Surya 17');
-            $sheet->setCellValue('J7', 'GG International 17');
-            $sheet->setCellValue('K7', 'GG Surya Coklat 17');
-            $sheet->setCellValue('L7', 'Djarum Super 17');
-            $sheet->setCellValue('M7', 'MGF 17');
+            $sheet->setCellValue('I7', 'GG Surya 12');
+            $sheet->setCellValue('J7', 'GG International 12');
+            $sheet->setCellValue('K7', 'GG Surya Coklat 12');
+            $sheet->setCellValue('L7', 'Djarum Super 12');
+            $sheet->setCellValue('M7', 'MGF 12');
             $sheet->setCellValue('N7', 'DJSP 16');
             $sheet->setCellValue('O7', 'Senior');
             $sheet->setCellValue('P7', 'Sukun Executive');
             $sheet->setCellValue('Q7', 'HS');
-            $sheet->setCellValue('R7', 'Gajah Baru 17');
+            $sheet->setCellValue('R7', 'Gajah Baru 12');
             $sheet->setCellValue('S7', 'Win Filter');
             $sheet->setCellValue('T7', 'Sergio');
 
@@ -175,11 +175,11 @@ class File extends Controller
             $sheet->setCellValue('U7', 'DM 16');
             $sheet->setCellValue('V7', 'DMM 16');
             $sheet->setCellValue('W7', 'EVO 16');
-            $sheet->setCellValue('X7', 'EVO 17');
+            $sheet->setCellValue('X7', 'EVO 12');
             $sheet->setCellValue('Y7', 'Actif MIL');
             $sheet->setCellValue('Z7', 'Sampoerna A Mild 16');
             $sheet->setCellValue('AA7', 'LA Bold 20');
-            $sheet->setCellValue('AB7', 'Sampoerna A Mild 17');
+            $sheet->setCellValue('AB7', 'Sampoerna A Mild 12');
             $sheet->setCellValue('AC7', 'Class Mild 16');
             $sheet->setCellValue('AD7', 'LA Ice Purple Boost 16');
             $sheet->setCellValue('AE7', 'Class Mild 16');
@@ -195,99 +195,99 @@ class File extends Controller
 
             $sheet->setCellValue('AO6', 'SKT');
             $sheet->mergeCells('AO6:BC6');
-            $sheet->setCellValue('AO7', 'WK 17');
+            $sheet->setCellValue('AO7', 'WK 12');
             $sheet->setCellValue('AP7', 'WKSL 16');
-            $sheet->setCellValue('AQ7', 'WY 17');
+            $sheet->setCellValue('AQ7', 'WY 12');
             $sheet->setCellValue('AR7', 'Arja');
-            $sheet->setCellValue('AS7', 'Djarum Coklat 17');
-            $sheet->setCellValue('AT7', 'Dji Sam Soe Kretek 17');
-            $sheet->setCellValue('AU7', 'Dji Sam Soe Super Premium 17');
-            $sheet->setCellValue('AV7', 'Sampoerna Hijau 17');
-            $sheet->setCellValue('AW7', 'GG Merah 17');
+            $sheet->setCellValue('AS7', 'Djarum Coklat 12');
+            $sheet->setCellValue('AT7', 'Dji Sam Soe Kretek 12');
+            $sheet->setCellValue('AU7', 'Dji Sam Soe Super Premium 12');
+            $sheet->setCellValue('AV7', 'Sampoerna Hijau 12');
+            $sheet->setCellValue('AW7', 'GG Merah 12');
             $sheet->setCellValue('AX7', 'SAH');
             $sheet->setCellValue('AY7', '234 K');
             $sheet->setCellValue('AZ7', 'GG Jaya');
             $sheet->setCellValue('BA7', 'GG Sriwedari');
             $sheet->setCellValue('BB7', 'DJ 76 Mangga');
-            $sheet->setCellValue('BC7', 'Sampoerna Prima 17');
+            $sheet->setCellValue('BC7', 'Sampoerna Prima 12');
         }
         else if ($regional == 4)
         {
             $sheet->setCellValue('F6', 'SKM HT');
             $sheet->mergeCells('F6:V6');
-            $sheet->setCellValue('F7', 'WD 17');
+            $sheet->setCellValue('F7', 'WD 12');
             $sheet->setCellValue('G7', 'WD 16');
             $sheet->setCellValue('H7', 'GG Surya 16');
-            $sheet->setCellValue('I7', 'GG Surya 17');
-            $sheet->setCellValue('J7', 'GG Surya 17');
-            $sheet->setCellValue('K7', 'GG International 17');
-            $sheet->setCellValue('L7', 'GG Surya Coklat 17');
-            $sheet->setCellValue('M7', 'Djarum Super 17');
-            $sheet->setCellValue('N7', 'MGF 17');
-            $sheet->setCellValue('O7', 'DJSP 17');
+            $sheet->setCellValue('I7', 'GG Surya 12');
+            $sheet->setCellValue('J7', 'GG Surya 12');
+            $sheet->setCellValue('K7', 'GG International 12');
+            $sheet->setCellValue('L7', 'GG Surya Coklat 12');
+            $sheet->setCellValue('M7', 'Djarum Super 12');
+            $sheet->setCellValue('N7', 'MGF 12');
+            $sheet->setCellValue('O7', 'DJSP 12');
             $sheet->setCellValue('P7', 'DJSP 16');
-            $sheet->setCellValue('Q7', 'Gajah Baru 17');
-            $sheet->setCellValue('R7', 'Galang Baru 17');
-            $sheet->setCellValue('S7', 'Ares Filter 17');
-            $sheet->setCellValue('T7', 'Grow Filter 17');
-            $sheet->setCellValue('U7', 'Raptor Filter 17');
-            $sheet->setCellValue('V7', 'Grendel 17');
+            $sheet->setCellValue('Q7', 'Gajah Baru 12');
+            $sheet->setCellValue('R7', 'Galang Baru 12');
+            $sheet->setCellValue('S7', 'Ares Filter 12');
+            $sheet->setCellValue('T7', 'Grow Filter 12');
+            $sheet->setCellValue('U7', 'Raptor Filter 12');
+            $sheet->setCellValue('V7', 'Grendel 12');
 
             $sheet->setCellValue('W6', 'SKM LT');
             $sheet->mergeCells('W6:AL6');
             $sheet->setCellValue('W7', 'DM 16');
             $sheet->setCellValue('X7', 'DMM 16');
             $sheet->setCellValue('Y7', 'EVO 16');
-            $sheet->setCellValue('Z7', 'EVO 17');
+            $sheet->setCellValue('Z7', 'EVO 12');
             $sheet->setCellValue('AA7', 'Sampoerna A Mild 16');
             $sheet->setCellValue('AB7', 'LA Bold 20');
             $sheet->setCellValue('AC7', 'Sampoerna A Mild 16');
             $sheet->setCellValue('AD7', 'LA Bold 20');
-            $sheet->setCellValue('AE7', 'Sampoerna A Mild 17');
+            $sheet->setCellValue('AE7', 'Sampoerna A Mild 12');
             $sheet->setCellValue('AF7', 'Class Mild 16');
             $sheet->setCellValue('AG7', 'LA Ice Purple Boost 16');
             $sheet->setCellValue('AH7', 'LA Menthol');
             $sheet->setCellValue('AI7', 'A Mild Menthol');
             $sheet->setCellValue('AJ7', 'Pro Mild');
             $sheet->setCellValue('AK7', 'Grow Mild');
-            $sheet->setCellValue('AL7', 'Camel Menthol Option Purple 17');
+            $sheet->setCellValue('AL7', 'Camel Menthol Option Purple 12');
 
             $sheet->setCellValue('AM6', 'SKT');
             $sheet->mergeCells('AM6:BB6');
-            $sheet->setCellValue('AM7', 'WK 17');
+            $sheet->setCellValue('AM7', 'WK 12');
             $sheet->setCellValue('AN7', 'WKSL 16');
-            $sheet->setCellValue('AO7', 'WY 17');
+            $sheet->setCellValue('AO7', 'WY 12');
             $sheet->setCellValue('AP7', 'Arja');
             $sheet->setCellValue('AQ7', 'SAH');
             $sheet->setCellValue('AR7', '234 K');
             $sheet->setCellValue('AS7', 'GG Jaya');
-            $sheet->setCellValue('AU7', 'Djarum Coklat 17');
-            $sheet->setCellValue('AV7', 'Dji Sam Soe Kretek 17');
-            $sheet->setCellValue('AW7', 'Dji Sam Soe Super Premium 17');
-            $sheet->setCellValue('AX7', 'Sampoerna Hijau 17');
-            $sheet->setCellValue('AY7', 'GG Merah 17');
+            $sheet->setCellValue('AU7', 'Djarum Coklat 12');
+            $sheet->setCellValue('AV7', 'Dji Sam Soe Kretek 12');
+            $sheet->setCellValue('AW7', 'Dji Sam Soe Super Premium 12');
+            $sheet->setCellValue('AX7', 'Sampoerna Hijau 12');
+            $sheet->setCellValue('AY7', 'GG Merah 12');
             $sheet->setCellValue('AZ7', 'Alami Kretek');
-            $sheet->setCellValue('BA7', 'Sampoerna Prima 17');
-            $sheet->setCellValue('BB7', 'Chief Kretek 17');
+            $sheet->setCellValue('BA7', 'Sampoerna Prima 12');
+            $sheet->setCellValue('BB7', 'Chief Kretek 12');
         }
         else if ($regional == 5)
         {
             $sheet->setCellValue('F6', 'SKM HT');
             $sheet->mergeCells('F6:S6');
-            $sheet->setCellValue('F7', 'WD 17');
+            $sheet->setCellValue('F7', 'WD 12');
             $sheet->setCellValue('G7', 'WD 16');
             $sheet->setCellValue('H7', 'GG Surya 16');
-            $sheet->setCellValue('I7', 'GG Surya 17');
-            $sheet->setCellValue('J7', 'GG International 17');
-            $sheet->setCellValue('K7', 'GG Surya Coklat 17');
-            $sheet->setCellValue('L7', 'Djarum Super 17');
-            $sheet->setCellValue('M7', 'MGF 17');
-            $sheet->setCellValue('N7', 'DJSP 17');
+            $sheet->setCellValue('I7', 'GG Surya 12');
+            $sheet->setCellValue('J7', 'GG International 12');
+            $sheet->setCellValue('K7', 'GG Surya Coklat 12');
+            $sheet->setCellValue('L7', 'Djarum Super 12');
+            $sheet->setCellValue('M7', 'MGF 12');
+            $sheet->setCellValue('N7', 'DJSP 12');
             $sheet->setCellValue('O7', 'DJSP 16');
-            $sheet->setCellValue('P7', 'Crystal Late 17');
+            $sheet->setCellValue('P7', 'Crystal Late 12');
             $sheet->setCellValue('Q7', 'GCrystal 16');
             $sheet->setCellValue('R7', 'Glory 16');
-            $sheet->setCellValue('S7', 'Raptor 17');
+            $sheet->setCellValue('S7', 'Raptor 12');
 
             $sheet->setCellValue('T6', 'SKM LT');
             $sheet->mergeCells('T6:AC6');
@@ -296,7 +296,7 @@ class File extends Controller
             $sheet->setCellValue('V7', 'EVO 16');
             $sheet->setCellValue('W7', 'Sampoerna A Mild 16');
             $sheet->setCellValue('X7', 'LA Bold 20');
-            $sheet->setCellValue('Y7', 'Sampoerna A Mild 17');
+            $sheet->setCellValue('Y7', 'Sampoerna A Mild 12');
             $sheet->setCellValue('Z7', 'Class Mild 16');
             $sheet->setCellValue('AA7', 'LA Ice Purple Boost 16');
             $sheet->setCellValue('AB7', 'LA Lights 16');
@@ -304,36 +304,36 @@ class File extends Controller
 
             $sheet->setCellValue('AD6', 'SKT');
             $sheet->mergeCells('AD6:AP6');
-            $sheet->setCellValue('AD7', 'WK 17');
+            $sheet->setCellValue('AD7', 'WK 12');
             $sheet->setCellValue('AE7', 'WKSL 16');
-            $sheet->setCellValue('AF7', 'WY 17');
+            $sheet->setCellValue('AF7', 'WY 12');
             $sheet->setCellValue('AG7', 'Arja');
-            $sheet->setCellValue('AH7', 'Djarum Coklat 17');
-            $sheet->setCellValue('AI7', 'Dji Sam Soe Kretek 17');
-            $sheet->setCellValue('AJ7', 'Dji Sam Soe Super Premium 17');
-            $sheet->setCellValue('AK7', 'Sampoerna Hijau 17');
-            $sheet->setCellValue('AL7', 'GG Merah 17');
+            $sheet->setCellValue('AH7', 'Djarum Coklat 12');
+            $sheet->setCellValue('AI7', 'Dji Sam Soe Kretek 12');
+            $sheet->setCellValue('AJ7', 'Dji Sam Soe Super Premium 12');
+            $sheet->setCellValue('AK7', 'Sampoerna Hijau 12');
+            $sheet->setCellValue('AL7', 'GG Merah 12');
             $sheet->setCellValue('AM7', 'SAH');
             $sheet->setCellValue('AN7', '234 K');
             $sheet->setCellValue('AO7', 'DJ 76 Mangga');
-            $sheet->setCellValue('AP7', 'Sampoerna Prima 17');
+            $sheet->setCellValue('AP7', 'Sampoerna Prima 12');
         }
         else if ($regional == 6)
         {
             $sheet->setCellValue('F6', 'SKM HT');
             $sheet->mergeCells('F6:R6');
-            $sheet->setCellValue('F7', 'WD 17');
+            $sheet->setCellValue('F7', 'WD 12');
             $sheet->setCellValue('G7', 'WD 16');
-            $sheet->setCellValue('H7', 'GGS 17');
+            $sheet->setCellValue('H7', 'GGS 12');
             $sheet->setCellValue('I7', 'GG Surya 16');
-            $sheet->setCellValue('J7', 'GG Surya 17');
-            $sheet->setCellValue('K7', 'GG International 17');
-            $sheet->setCellValue('L7', 'GG Surya Coklat 17');
-            $sheet->setCellValue('M7', 'Djarum Super 17');
-            $sheet->setCellValue('N7', 'GG Signature 17');
+            $sheet->setCellValue('J7', 'GG Surya 12');
+            $sheet->setCellValue('K7', 'GG International 12');
+            $sheet->setCellValue('L7', 'GG Surya Coklat 12');
+            $sheet->setCellValue('M7', 'Djarum Super 12');
+            $sheet->setCellValue('N7', 'GG Signature 12');
             $sheet->setCellValue('O7', 'DJSP 16');
             $sheet->setCellValue('P7', 'On Bold');
-            $sheet->setCellValue('Q7', 'DSS MF Edisi Bintang 17');
+            $sheet->setCellValue('Q7', 'DSS MF Edisi Bintang 12');
             $sheet->setCellValue('R7', 'Aroma Bold 16');
 
             $sheet->setCellValue('S6', 'SKM LT');
@@ -342,39 +342,39 @@ class File extends Controller
             $sheet->setCellValue('T7', 'DMM 16');
             $sheet->setCellValue('U7', 'EVO 16');
             $sheet->setCellValue('V7', 'EVO 16 SE');
-            $sheet->setCellValue('W7', 'EVO 17');
+            $sheet->setCellValue('W7', 'EVO 12');
             $sheet->setCellValue('X7', 'Sampoerna A Mild 16');
             $sheet->setCellValue('Y7', 'LA Bold 20');
-            $sheet->setCellValue('Z7', 'Sampoerna A Mild 17');
+            $sheet->setCellValue('Z7', 'Sampoerna A Mild 12');
             $sheet->setCellValue('AA7', 'Class Mild 16');
             $sheet->setCellValue('AB7', 'LA Ice Purple Boost 16');
             $sheet->setCellValue('AC7', 'Neslite');
             $sheet->setCellValue('AD7', 'MG Mild 16');
             $sheet->setCellValue('AE7', 'Aroma Mile');
-            $sheet->setCellValue('AF7', 'Camel Purple 17');
+            $sheet->setCellValue('AF7', 'Camel Purple 12');
             $sheet->setCellValue('AG7', 'Camel Blue');
 
             $sheet->setCellValue('AH6', 'SKT');
             $sheet->mergeCells('AH6:AZ6');
-            $sheet->setCellValue('AH7', 'WK 17');
+            $sheet->setCellValue('AH7', 'WK 12');
             $sheet->setCellValue('AI7', 'WK SP 10');
             $sheet->setCellValue('AJ7', 'WKSL 16');
-            $sheet->setCellValue('AK7', 'GK 17');
+            $sheet->setCellValue('AK7', 'GK 12');
             $sheet->setCellValue('AL7', 'GK 10');
-            $sheet->setCellValue('AM7', 'WY 17');
+            $sheet->setCellValue('AM7', 'WY 12');
             $sheet->setCellValue('AN7', 'Arja');
-            $sheet->setCellValue('AO7', 'Djarum Coklat 17');
-            $sheet->setCellValue('AP7', 'Dji Sam Soe Kretek 17');
-            $sheet->setCellValue('AQ7', 'Dji Sam Soe Super Premium 17');
-            $sheet->setCellValue('AR7', 'Sampoerna Hijau 17');
-            $sheet->setCellValue('AS7', 'GG Merah 17');
+            $sheet->setCellValue('AO7', 'Djarum Coklat 12');
+            $sheet->setCellValue('AP7', 'Dji Sam Soe Kretek 12');
+            $sheet->setCellValue('AQ7', 'Dji Sam Soe Super Premium 12');
+            $sheet->setCellValue('AR7', 'Sampoerna Hijau 12');
+            $sheet->setCellValue('AS7', 'GG Merah 12');
             $sheet->setCellValue('AT7', 'SAH');
             $sheet->setCellValue('AU7', '234 K');
             $sheet->setCellValue('AV7', 'GGJ');
             $sheet->setCellValue('AW7', 'DJ 76 Mangga');
-            $sheet->setCellValue('AX7', 'Envio 17');
+            $sheet->setCellValue('AX7', 'Envio 12');
             $sheet->setCellValue('AY7', 'Juara Jambu');
-            $sheet->setCellValue('AZ7', 'Sampoerna Prima 17');
+            $sheet->setCellValue('AZ7', 'Sampoerna Prima 12');
         }
 
         $startCol = Coordinate::columnIndexFromString('F');
@@ -490,7 +490,7 @@ class File extends Controller
             }
         }
 
-        return redirect()->back();
+        return redirect()->route('index_hje');
     }
 
 }

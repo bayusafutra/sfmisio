@@ -32,6 +32,7 @@ class Home extends BaseController
             ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga')
             ->join('hje_price', 'hje_price.hje_survey_id = hje_survey.id')
             ->orderBy('hje_survey.id', 'DESC')
+            ->orderBy('id', 'desc')
             ->get();
 
         $result = $query->getResultArray();
