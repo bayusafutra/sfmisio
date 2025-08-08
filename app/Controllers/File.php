@@ -6,6 +6,8 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use Config\Database;
 
 class File extends Controller
 {
@@ -409,7 +411,95 @@ class File extends Controller
 
     public function import_template_hje()
     {
+        $file = $this->request->getFile('excel_file');
 
+        if (!$file->isValid()) {
+            return $this->response->setJSON(['error' => 'Invalid file upload']);
+        }
+
+        // Load Excel
+        $spreadsheet = IOFactory::load($file->getTempName());
+        $sheet = $spreadsheet->getActiveSheet();
+
+        $db = Database::connect();
+
+        // ✅ Ambil week dari cell C4
+        $week = $sheet->getCell('C4')->getValue();
+
+        // ✅ Ambil header
+        $header1 = [];
+        $header2 = [];
+        foreach ($sheet->getColumnIterator() as $col) {
+            $colIndex = $col->getColumnIndex();
+            $header1[] = $sheet->getCell($colIndex . '6')->getValue(); // jenis produk
+            $header2[] = $sheet->getCell($colIndex . '7')->getValue(); // brand
+        }
+
+        // ✅ Gabungkan header menjadi array [index => ['jenis_produk' => ..., 'brand' => ...]]
+        $brandColumns = [];
+        $lastJenisProduk = '';
+        foreach ($header1 as $i => $h1) {
+            $h2 = $header2[$i] ?? '';
+            $jenisProduk = trim($h1);
+            $brand = trim($h2);
+
+            if ($jenisProduk !== '') {
+                $lastJenisProduk = $jenisProduk;
+            }
+
+            if ($lastJenisProduk !== '' && $brand !== '') {
+                $brandColumns[$i] = [
+                    'jenis_produk' => $lastJenisProduk,
+                    'brand'        => $brand,
+                ];
+            }
+        }
+
+        // ✅ Ambil data mulai dari row 8
+        $startRow = 8;
+        $highestRow = $sheet->getHighestRow();
+
+        for ($rowIndex = $startRow; $rowIndex <= $highestRow; $rowIndex++) {
+            $row = [];
+            foreach ($sheet->getColumnIterator() as $col) {
+                $colIndex = $col->getColumnIndex();
+                $row[] = $sheet->getCell($colIndex . $rowIndex)->getValue();
+            }
+
+            // Ambil outlet_id dari kolom C (index 2 karena index array dimulai dari 0)
+            $outletId = trim($row[2] ?? '');
+
+            // Skip baris kosong
+            if (!$outletId) {
+                continue;
+            }
+
+            // Simpan ke hje_survey
+            $db->table('hje_survey')->insert([
+                'outlet_id' => $outletId,
+                'week'      => $week,
+            ]);
+
+            $hjeSurveyId = $db->insertID();
+
+            // Loop semua kolom harga yang valid
+            foreach ($brandColumns as $colIndex => $meta) {
+                $value = $row[$colIndex] ?? null;
+
+                if (!is_numeric($value)) {
+                    continue;
+                }
+
+                $db->table('hje_price')->insert([
+                    'hje_survey_id' => $hjeSurveyId,
+                    'brand'         => $meta['brand'],
+                    'jenis_produk'  => $meta['jenis_produk'],
+                    'harga'         => $value,
+                ]);
+            }
+        }
+
+        return redirect()->back();
     }
 
 }

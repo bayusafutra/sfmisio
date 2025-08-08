@@ -17,3 +17,4 @@ $routes->get('/sfm-survey-hje', 'Home::index_survey_hje', ['as' => 'index_hje'])
 $routes->get('/sfm-list-brand', 'Home::list_brand', ['as' => 'list_brand']);
 $routes->get('/sfm-list-outlet', 'Home::list_outlet', ['as' => 'list_outlet']);
 $routes->get('/sfm-export-hje', 'File::export_template_hje', ['as' => 'export_template_hje']);
+$routes->post('/sfm-import-hje', 'File::import_template_hje', ['as' => 'import_template_hje']);

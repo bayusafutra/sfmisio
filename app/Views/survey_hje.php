@@ -68,10 +68,11 @@
         <div class="card h-100">
           <div class="card-body">
             <label class="form-label">Upload Survey HJE</label>
-            <form action="/upload-survey" method="post" enctype="multipart/form-data">
+            <form method="post" action="<?= route_to('import_template_hje') ?>" enctype="multipart/form-data">
+                  <?= csrf_field() ?>
               <div class="row align-items-center px-3">
                 <div class="border border-secondary rounded py-2 col-11">
-                  <input type="file" name="survey_file" style="border:none; padding:0; width:auto;" required>
+                  <input type="file" name="excel_file" accept=".xlsx" style="border:none; padding:0; width:auto;" required>
                 </div>
                 <div class="col-1">
                   <button type="submit" class="btn btn-success">Submit</button>
