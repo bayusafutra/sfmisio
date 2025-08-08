@@ -417,16 +417,13 @@ class File extends Controller
             return $this->response->setJSON(['error' => 'Invalid file upload']);
         }
 
-        // Load Excel
         $spreadsheet = IOFactory::load($file->getTempName());
         $sheet = $spreadsheet->getActiveSheet();
 
         $db = Database::connect();
 
-        // ✅ Ambil week dari cell C4
         $week = $sheet->getCell('C4')->getValue();
 
-        // ✅ Ambil header
         $header1 = [];
         $header2 = [];
         foreach ($sheet->getColumnIterator() as $col) {
@@ -435,7 +432,6 @@ class File extends Controller
             $header2[] = $sheet->getCell($colIndex . '7')->getValue(); // brand
         }
 
-        // ✅ Gabungkan header menjadi array [index => ['jenis_produk' => ..., 'brand' => ...]]
         $brandColumns = [];
         $lastJenisProduk = '';
         foreach ($header1 as $i => $h1) {
@@ -455,7 +451,6 @@ class File extends Controller
             }
         }
 
-        // ✅ Ambil data mulai dari row 8
         $startRow = 8;
         $highestRow = $sheet->getHighestRow();
 
@@ -466,15 +461,12 @@ class File extends Controller
                 $row[] = $sheet->getCell($colIndex . $rowIndex)->getValue();
             }
 
-            // Ambil outlet_id dari kolom C (index 2 karena index array dimulai dari 0)
             $outletId = trim($row[2] ?? '');
 
-            // Skip baris kosong
             if (!$outletId) {
                 continue;
             }
 
-            // Simpan ke hje_survey
             $db->table('hje_survey')->insert([
                 'outlet_id' => $outletId,
                 'week'      => $week,
@@ -482,7 +474,6 @@ class File extends Controller
 
             $hjeSurveyId = $db->insertID();
 
-            // Loop semua kolom harga yang valid
             foreach ($brandColumns as $colIndex => $meta) {
                 $value = $row[$colIndex] ?? null;
 
