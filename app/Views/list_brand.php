@@ -61,17 +61,17 @@
           <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
             <div class="bg-gradient-dark shadow-dark border-radius-lg pt-4 pb-3 d-flex justify-content-between align-items-center px-3">
               <h6 class="text-white text-capitalize mb-0">List Brand</h6>
-              <form class="d-flex" role="search">
+              <form class="d-flex" role="search" method="get">
                 <input 
                   name="search"
                   type="search" 
                   placeholder="Search..." 
-                  aria-label="Search"
+                  value="<?= esc($search ?? '') ?>"
                   class="form-control form-control-sm ms-2"
                   style="max-width: 200px; 
                         color: white; 
+                        background-color: transparent;
                         border: 1px solid white; 
-                        box-shadow: none;
                         border-radius: 0.5rem;">
               </form>
             </div>
@@ -90,32 +90,40 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <?php foreach ($data as $row): ?>
-                  <tr>
-                    <td>
-                      <div class="d-flex px-2 py-1">
-                        <div>
-                          <img src="../assets/img/product-logo.jpg" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                  <?php if (!empty($data)): ?>
+                    <?php foreach ($data as $row): ?>
+                    <tr>
+                      <td>
+                        <div class="d-flex px-2 py-1">
+                          <div>
+                            <img src="../assets/img/product-logo.jpg" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                          </div>
+                          <div class="d-flex flex-column justify-content-center">
+                            <p class="text-xs font-weight-bold mb-0"><?= esc($row['kodematerial'] ?? '-') ?></p>
+                          </div>
                         </div>
-                        <div class="d-flex flex-column justify-content-center">
-                          <p class="text-xs font-weight-bold mb-0"><?= esc($row['kodematerial'] ?? '-') ?></p>
+                      </td>
+                      <td class="align-left text-left text-sm">
+                        <div class="d-flex px-2 py-1">
+                          <div class="d-flex flex-column justify-content-center">
+                            <h6 class="mb-0 text-sm"><?= esc($row['desc'] ?? '-') ?></h6>
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                    <td class="align-left text-left text-sm">
-                      <div class="d-flex px-2 py-1">
-                        <div class="d-flex flex-column justify-content-center">
-                          <h6 class="mb-0 text-sm"><?= esc($row['desc'] ?? '-') ?></h6>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="align-middle">
-                      <a href="javascript:;" class="border border-secondary rounded px-3 py-2 text-secondary font-weight-bold text-xs" data-toggle="tooltip" data-original-title="Edit user">
-                        Edit
-                      </a>
-                    </td>
-                  </tr>
-                  <?php endforeach; ?>
+                      </td>
+                      <td class="align-middle">
+                        <a href="javascript:;" class="border border-secondary rounded px-3 py-2 text-secondary font-weight-bold text-xs" data-toggle="tooltip" data-original-title="Edit user">
+                          Edit
+                        </a>
+                      </td>
+                    </tr>
+                    <?php endforeach; ?>
+                  <?php else: ?>
+                    <tr>
+                      <td colspan="3" class="text-center text-muted py-4">
+                        Tidak ada data ditemukan.
+                      </td>
+                    </tr>
+                  <?php endif; ?>
                 </tbody>
               </table>
             </div>

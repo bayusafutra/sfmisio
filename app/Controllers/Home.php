@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Controllers;
+use CodeIgniter\HTTP\Client\ResponseException;
 
 class Home extends BaseController
 {
@@ -22,22 +23,6 @@ class Home extends BaseController
     public function index_dashboard(): string
     {
         return view('dashboard');
-    }
-
-    public function index_survey_hje(): string
-    {
-        $db = \Config\Database::connect();
-
-        $query = $db->table('hje_survey')
-            ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga, YEAR(hje_survey.created_at) AS tahun')
-            ->join('hje_price', 'hje_price.hje_survey_id = hje_survey.id')
-            ->orderBy('hje_survey.id', 'DESC')
-            ->orderBy('id', 'desc')
-            ->get();
-
-        $result = $query->getResultArray();
-
-        return view('survey_hje', ['data' => $result]);
     }
 
     private $apiBaseUrl = 'https://api.wim-bms.com/wismilakapi/Sfms';
@@ -78,6 +63,99 @@ class Home extends BaseController
         }
     }
 
+    public function getCustomerByCustomerno(string $customerno): string
+    {
+        $token = $this->getToken();
+
+        if (!$token) {
+            return json_encode([
+                'success' => false,
+                'message' => 'Gagal mendapatkan token',
+            ]);
+        }
+
+        $client = \Config\Services::curlrequest();
+
+        try {
+            $response = $client->get($this->apiBaseUrl . '/customer', [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . $token,
+                    'Accept' => 'application/json',
+                ],
+                'query' => [
+                    'customerno' => $customerno,
+                ],
+            ]);
+
+            $data = json_decode($response->getBody(), true);
+
+            return json_encode([
+                'success' => true,
+                'data' => $data,
+            ]);
+        } catch (ResponseException $e) {
+            $response = $e->getResponse();
+            $code = $response ? $response->getStatusCode() : 0;
+            $body = $response ? $response->getBody() : '';
+
+            return json_encode([
+                'success' => false,
+                'code' => $code,
+                'message' => 'Authentication failed or API error',
+                'response' => json_decode($body, true),
+            ]);
+        } catch (\Exception $e) {
+            return json_encode([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    public function index_survey_hje(): string
+    {
+        $db = \Config\Database::connect();
+
+        $query = $db->table('hje_survey')
+            ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga, YEAR(hje_survey.created_at) AS tahun')
+            ->join('hje_price', 'hje_price.hje_survey_id = hje_survey.id')
+            ->orderBy('hje_survey.id', 'DESC')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        $result = $query->getResultArray();
+
+        $customerCache = [];
+
+        foreach ($result as &$row) {
+            $outletId = $row['outlet_id'] ?? null;
+
+            if ($outletId) {
+                if (!isset($customerCache[$outletId])) {
+                    $jsonCustomer = $this->getCustomerByCustomerno($outletId);
+                    $customerData = json_decode($jsonCustomer, true);
+
+                    if ($customerData['success'] ?? false) {
+                        $customerCache[$outletId] = $customerData['data'][0] ?? null;
+                    } else {
+                        // API gagal, simpan null biar gak request terus
+                        $customerCache[$outletId] = null;
+                    }
+                }
+
+                $row['customer_api'] = $customerCache[$outletId];
+            } else {
+                $row['customer_api'] = null;
+            }
+        }
+        unset($row); // putus referensi
+
+        return view('survey_hje', [
+            'data' => $result,
+            'error' => null,
+        ]);
+    }
+
     public function list_brand(): string
     {
         $token = $this->getToken();
@@ -85,11 +163,13 @@ class Home extends BaseController
         if (!$token) {
             return view('list_brand', [
                 'error' => 'Gagal mendapatkan token',
-                'data' => []
+                'data' => [],
+                'search' => ''
             ]);
         }
 
         $client = \Config\Services::curlrequest();
+        $search = $this->request->getGet('search');
 
         try {
             $response = $client->get($this->apiBaseUrl . '/materialgroup', [
@@ -100,7 +180,30 @@ class Home extends BaseController
             ]);
 
             $data = json_decode($response->getBody(), true);
-            return view('list_brand', ['data' => $data, 'error' => null]);
+
+            // Pastikan data array
+            if (!is_array($data)) {
+                $data = [];
+            }
+
+            if (!empty($search)) {
+                $search = strtolower($search);
+
+                $data = array_filter($data, function ($item) use ($search) {
+                    $desc = strtolower($item['desc'] ?? '');
+                    $kode = strtolower($item['kodematerial'] ?? '');
+                    return strpos($desc, $search) !== false || strpos($kode, $search) !== false;
+                });
+
+                $data = array_values($data);
+            }
+
+            return view('list_brand', [
+                'data' => $data,
+                'error' => null,
+                'search' => $search
+            ]);
+
         } catch (\Exception $e) {
             if ($e instanceof \CodeIgniter\HTTP\Exceptions\HTTPException) {
                 log_message('error', 'HTTPException: ' . $e->getMessage());
@@ -110,7 +213,8 @@ class Home extends BaseController
 
             return view('list_brand', [
                 'error' => $e->getMessage(),
-                'data' => []
+                'data' => [],
+                'search' => $search ?? ''
             ]);
         }
     }

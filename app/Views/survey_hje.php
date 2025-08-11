@@ -167,8 +167,8 @@
                         <td class="align-left text-left text-sm">
                           <div class="d-flex px-2 py-1">
                             <div class="d-flex flex-column justify-content-center">
-                              <h6 class="mb-0 text-sm">Outlet 1</h6>
-                              <p class="text-xs text-secondary mb-0">Region 4 || Surabaya</p>
+                              <h6 class="mb-0 text-sm"><?= esc($row['customer_api']['name'] ?? '-') ?></h6>
+                              <p class="text-xs text-secondary mb-0"><?= esc($row['customer_api']['regional'] ?? '-') ?> || <?= esc($row['customer_api']['salesoffice'] ?? '-') ?></p>
                             </div>
                           </div>
                         </td>

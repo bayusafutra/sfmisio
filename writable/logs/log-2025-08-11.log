@@ -1,0 +1,339 @@
+DEBUG - 2025-08-11 01:00:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:00:59 --> HTTPException: 22 : The requested URL returned error: 401
+DEBUG - 2025-08-11 01:01:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:07:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:07:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:07:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:09:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:09:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:09:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:10:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:11:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:12:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:12:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:12:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:14:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:14:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:14:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:14:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:16:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:17:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:17:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:17:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:18:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:18:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:18:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:19:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:19:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:22:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:22:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:22:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:22:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:22:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:23:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:23:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:24:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 01:34:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:34:32 --> API Exception: 22 : The requested URL returned error: 412
+CRITICAL - 2025-08-11 01:34:32 --> ErrorException: Undefined array key "customer_api"
+[Method: GET, Route: sfm-survey-hje]
+in APPPATH\Views\survey_hje.php on line 170.
+ 1 APPPATH\Views\survey_hje.php(170): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "customer_api"', 'C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php', 170)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('survey_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(130): view('survey_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 01:35:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:35:28 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+CRITICAL - 2025-08-11 01:35:28 --> ErrorException: Undefined array key "customer_api"
+[Method: GET, Route: sfm-survey-hje]
+in APPPATH\Views\survey_hje.php on line 170.
+ 1 APPPATH\Views\survey_hje.php(170): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "customer_api"', 'C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php', 170)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('survey_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(129): view('survey_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 01:36:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:36:49 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+CRITICAL - 2025-08-11 01:36:49 --> ErrorException: Undefined array key "customer_api"
+[Method: GET, Route: sfm-survey-hje]
+in APPPATH\Views\survey_hje.php on line 172.
+ 1 APPPATH\Views\survey_hje.php(172): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "customer_api"', 'C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php', 172)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('survey_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(129): view('survey_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 01:37:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:37:18 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 01:38:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:38:25 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+CRITICAL - 2025-08-11 01:38:25 --> ErrorException: Undefined array key "customer_api"
+[Method: GET, Route: sfm-survey-hje]
+in APPPATH\Views\survey_hje.php on line 168.
+ 1 APPPATH\Views\survey_hje.php(168): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "customer_api"', 'C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php', 168)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('survey_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(129): view('survey_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 01:41:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:41:01 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 01:41:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:41:23 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 01:41:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:41:27 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 01:42:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:42:52 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 01:46:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:46:41 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 01:46:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:46:43 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 01:47:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:47:17 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 01:47:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:47:41 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 01:48:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:48:32 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 01:51:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:51:32 --> getCombinedCustomerData API Error: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 01:53:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:53:04 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:04 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:04 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:04 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:04 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:04 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:04 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:04 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:05 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:05 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+DEBUG - 2025-08-11 01:53:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:53:51 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:51 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:51 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:51 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:51 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:52 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:52 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:52 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:52 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:53:52 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+CRITICAL - 2025-08-11 01:53:52 --> Error: Undefined constant "App\Controllers\customerApiData"
+[Method: GET, Route: sfm-survey-hje]
+in APPPATH\Controllers\Home.php on line 131.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 01:54:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:54:58 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+CRITICAL - 2025-08-11 01:54:58 --> Error: Undefined constant "App\Controllers\customerApiData"
+[Method: GET, Route: sfm-survey-hje]
+in APPPATH\Controllers\Home.php on line 125.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 01:57:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:57:12 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:12 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:12 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:12 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:12 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:12 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:13 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:13 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:13 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:13 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+CRITICAL - 2025-08-11 01:57:13 --> ErrorException: Undefined variable $customer
+[Method: GET, Route: sfm-survey-hje]
+in APPPATH\Views\survey_hje.php on line 170.
+ 1 APPPATH\Views\survey_hje.php(170): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $customer', 'C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php', 170)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('survey_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(133): view('survey_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 01:57:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:57:39 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:39 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:40 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:40 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:40 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:40 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:40 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:40 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:40 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:57:41 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+CRITICAL - 2025-08-11 01:57:41 --> ErrorException: Undefined array key "name"
+[Method: GET, Route: sfm-survey-hje]
+in APPPATH\Views\survey_hje.php on line 170.
+ 1 APPPATH\Views\survey_hje.php(170): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "name"', 'C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php', 170)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('survey_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(133): view('survey_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 01:58:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:58:48 --> API error for 3000414850: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:58:48 --> API error for 3000414847: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:58:49 --> API error for 3000414847: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:58:49 --> API error for 3000414847: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:58:49 --> API error for 3000414847: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:58:49 --> API error for 3000414847: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:58:49 --> API error for 3000414847: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:58:49 --> API error for 3000414847: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:58:49 --> API error for 3000414847: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:58:50 --> API error for 3000414847: 22 : The requested URL returned error: 404
+CRITICAL - 2025-08-11 01:58:50 --> ErrorException: Trying to access array offset on value of type null
+[Method: GET, Route: sfm-survey-hje]
+in APPPATH\Views\survey_hje.php on line 170.
+ 1 APPPATH\Views\survey_hje.php(170): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php', 170)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('survey_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(147): view('survey_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 01:59:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 01:59:13 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:59:13 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:59:13 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:59:13 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:59:13 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:59:13 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:59:13 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:59:14 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:59:14 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+ERROR - 2025-08-11 01:59:14 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+CRITICAL - 2025-08-11 01:59:14 --> ErrorException: Trying to access array offset on value of type null
+[Method: GET, Route: sfm-survey-hje]
+in APPPATH\Views\survey_hje.php on line 170.
+ 1 APPPATH\Views\survey_hje.php(170): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php', 170)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\survey_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('survey_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(133): view('survey_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 02:05:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 02:05:31 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+DEBUG - 2025-08-11 02:11:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 02:11:02 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+DEBUG - 2025-08-11 02:11:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 02:11:42 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+DEBUG - 2025-08-11 02:12:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 02:12:55 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+DEBUG - 2025-08-11 02:13:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 02:13:06 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+DEBUG - 2025-08-11 02:14:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 02:14:52 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+DEBUG - 2025-08-11 02:19:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 02:19:30 --> Error getCombinedCustomerDataByCustomerNo: 22 : The requested URL returned error: 404
+CRITICAL - 2025-08-11 02:20:28 --> Error: Call to undefined method App\Controllers\Home::getCombinedCustomerDataByCustomerNo()
+[Method: GET, Route: tes-customer/3000382524]
+in APPPATH\Controllers\Home.php on line 116.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->tes_customer('3000382524')
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 02:20:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:28:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:28:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:28:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-11 02:28:40 --> Error getCombinedCustomerData: 22 : The requested URL returned error: 412
+DEBUG - 2025-08-11 02:30:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-08-11 02:30:03 --> Error: Call to undefined method CodeIgniter\HTTP\Exceptions\HTTPException::getResponse()
+[Method: GET, Route: tes-customer/3300009851]
+in APPPATH\Controllers\Home.php on line 96.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->getCustomerByCustomerno('3300009851')
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 02:30:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-08-11 02:30:13 --> Error: Call to undefined method CodeIgniter\HTTP\Exceptions\HTTPException::getResponse()
+[Method: GET, Route: tes-customer/3300009851]
+in APPPATH\Controllers\Home.php on line 96.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->getCustomerByCustomerno('3300009851')
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-11 02:31:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:32:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:32:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:32:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:32:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:32:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:32:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:33:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:33:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:33:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:34:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:37:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:38:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:38:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-11 02:38:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
