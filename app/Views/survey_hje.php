@@ -108,7 +108,7 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="submit" class="btn btn-success">Submit</button>
+          <button type="submit" class="btn btn-success">Ok</button>
         </div>
       </div>
     </form>
@@ -168,8 +168,8 @@
                         <td class="align-left text-left text-sm">
                           <div class="d-flex px-2 py-1">
                             <div class="d-flex flex-column justify-content-center">
-                              <h6 class="mb-0 text-sm"><?= esc($row['customer_api']['name'] ?? '-') ?></h6>
-                              <p class="text-xs text-secondary mb-0"><?= esc($row['customer_api']['regional'] ?? '-') ?> || <?= esc($row['customer_api']['salesoffice'] ?? '-') ?></p>
+                              <h6 class="mb-0 text-sm"><?= esc($row['nama']) ?></h6>
+                              <p class="text-xs text-secondary mb-0">Regional <?= esc($row['regional']) ?> || <?= esc($row['area']) ?></p>
                             </div>
                           </div>
                         </td>

@@ -57,9 +57,10 @@ class Auth extends Controller
 
         if ($user && password_verify($password, $user['password'])) {
             $session->set([
-                'user_id'    => $user['id'],
-                'email'   => $user['email'],
-                'isLoggedIn' => true,
+                'user_id'      => $user['id'],
+                'email'        => $user['email'],
+                'isLoggedIn'   => true,
+                'last_activity' => time(),
             ]);
 
             return redirect()->route('index_dashboard');

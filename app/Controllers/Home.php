@@ -116,7 +116,7 @@ class Home extends BaseController
     {
         $db = \Config\Database::connect();
 
-        $search = $this->request->getGet('search'); // Ambil nilai search dari query parameter
+        $search = $this->request->getGet('search');
 
         $builder = $db->table('hje_survey')
             ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga, YEAR(hje_survey.created_at) AS tahun')
@@ -127,6 +127,10 @@ class Home extends BaseController
                 ->like('hje_price.brand', $search)
                 ->orLike('hje_price.jenis_produk', $search)
                 ->orLike('hje_survey.outlet_id', $search)
+                ->orLike('hje_survey.nama', $search)
+                ->orLike('hje_survey.area', $search)
+                ->orLike('hje_survey.rayon', $search)
+                ->orLike('hje_survey.zona', $search)
                 ->groupEnd();
         }
 
@@ -155,12 +159,12 @@ class Home extends BaseController
                 $row['customer_api'] = null;
             }
         }
-        unset($row); // putus referensi
+        unset($row);
 
         return view('survey_hje', [
             'data' => $result,
             'error' => null,
-            'search' => $search // kirim ke view biar input tetap
+            'search' => $search 
         ]);
     }
 

@@ -462,6 +462,11 @@ class File extends Controller
             }
 
             $outletId = trim($row[2] ?? '');
+            $nama_outlet = trim($row[3] ?? '');
+            $area_outlet = $sheet->getCell('C3')->getValue();
+            $rayon_outlet = trim($row[1] ?? '');
+            $zona_outlet = trim($row[4] ?? '');
+            $regional_outlet = $sheet->getCell('C2')->getValue();
 
             if (!$outletId) {
                 continue;
@@ -470,6 +475,11 @@ class File extends Controller
             $db->table('hje_survey')->insert([
                 'outlet_id' => $outletId,
                 'week'      => $week,
+                'nama'      => $nama_outlet,
+                'area'      => $area_outlet,
+                'rayon'     => $rayon_outlet,
+                'zona'      => $zona_outlet,
+                'regional'  => $regional_outlet,
             ]);
 
             $hjeSurveyId = $db->insertID();
