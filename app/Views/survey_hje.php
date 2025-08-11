@@ -122,12 +122,13 @@
           <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
             <div class="bg-gradient-dark shadow-dark border-radius-lg pt-4 pb-3 d-flex justify-content-between align-items-center px-3">
               <h6 class="text-white text-capitalize mb-0">Hasil Survey HJE</h6>
-              <form class="d-flex" role="search">
+              <form class="d-flex" role="search" method="get">
                 <input 
                   name="search"
                   type="search" 
                   placeholder="Search..." 
                   aria-label="Search"
+                  value="<?= esc($search ?? '') ?>"
                   class="form-control form-control-sm ms-2"
                   style="max-width: 200px; 
                         color: white; 

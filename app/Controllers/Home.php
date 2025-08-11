@@ -116,13 +116,23 @@ class Home extends BaseController
     {
         $db = \Config\Database::connect();
 
-        $query = $db->table('hje_survey')
-            ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga, YEAR(hje_survey.created_at) AS tahun')
-            ->join('hje_price', 'hje_price.hje_survey_id = hje_survey.id')
-            ->orderBy('hje_survey.id', 'DESC')
-            ->orderBy('id', 'desc')
-            ->get();
+        $search = $this->request->getGet('search'); // Ambil nilai search dari query parameter
 
+        $builder = $db->table('hje_survey')
+            ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga, YEAR(hje_survey.created_at) AS tahun')
+            ->join('hje_price', 'hje_price.hje_survey_id = hje_survey.id');
+
+        if (!empty($search)) {
+            $builder->groupStart()
+                ->like('hje_price.brand', $search)
+                ->orLike('hje_price.jenis_produk', $search)
+                ->orLike('hje_survey.outlet_id', $search)
+                ->groupEnd();
+        }
+
+        $builder->orderBy('hje_survey.id', 'DESC');
+
+        $query = $builder->get();
         $result = $query->getResultArray();
 
         $customerCache = [];
@@ -135,12 +145,9 @@ class Home extends BaseController
                     $jsonCustomer = $this->getCustomerByCustomerno($outletId);
                     $customerData = json_decode($jsonCustomer, true);
 
-                    if ($customerData['success'] ?? false) {
-                        $customerCache[$outletId] = $customerData['data'][0] ?? null;
-                    } else {
-                        // API gagal, simpan null biar gak request terus
-                        $customerCache[$outletId] = null;
-                    }
+                    $customerCache[$outletId] = $customerData['success'] ?? false
+                        ? $customerData['data'][0] ?? null
+                        : null;
                 }
 
                 $row['customer_api'] = $customerCache[$outletId];
@@ -153,6 +160,7 @@ class Home extends BaseController
         return view('survey_hje', [
             'data' => $result,
             'error' => null,
+            'search' => $search // kirim ke view biar input tetap
         ]);
     }
 
@@ -181,7 +189,6 @@ class Home extends BaseController
 
             $data = json_decode($response->getBody(), true);
 
-            // Pastikan data array
             if (!is_array($data)) {
                 $data = [];
             }
