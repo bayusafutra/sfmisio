@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Controllers;
-use CodeIgniter\HTTP\Client\ResponseException;
 
 class Home extends BaseController
 {
@@ -77,32 +76,33 @@ class Home extends BaseController
         $client = \Config\Services::curlrequest();
 
         try {
-            $response = $client->get($this->apiBaseUrl . '/customer', [
-                'headers' => [
-                    'Authorization' => 'Bearer ' . $token,
-                    'Accept' => 'application/json',
-                ],
-                'query' => [
-                    'customerno' => $customerno,
-                ],
-            ]);
+            if($customerno && substr($customerno, 0, 4) === "3000")
+                $response = $client->get($this->apiBaseUrl . '/customer', [
+                    'headers' => [
+                        'Authorization' => 'Bearer ' . $token,
+                        'Accept' => 'application/json',
+                    ],
+                    'query' => [
+                        'customerno' => $customerno,
+                    ],
+                ]);
+            else {
+                $response = $client->get($this->apiBaseUrl . '/customermimos', [
+                    'headers' => [
+                        'Authorization' => 'Bearer ' . $token,
+                        'Accept' => 'application/json',
+                    ],
+                    'query' => [
+                        'customerno' => $customerno,
+                    ],
+                ]);
+            }
 
             $data = json_decode($response->getBody(), true);
 
             return json_encode([
                 'success' => true,
                 'data' => $data,
-            ]);
-        } catch (ResponseException $e) {
-            $response = $e->getResponse();
-            $code = $response ? $response->getStatusCode() : 0;
-            $body = $response ? $response->getBody() : '';
-
-            return json_encode([
-                'success' => false,
-                'code' => $code,
-                'message' => 'Authentication failed or API error',
-                'response' => json_decode($body, true),
             ]);
         } catch (\Exception $e) {
             return json_encode([
