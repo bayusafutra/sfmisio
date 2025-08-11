@@ -78,6 +78,9 @@
                   <button type="submit" class="btn btn-success">Submit</button>
                 </div>
               </div>
+              <?php if (session()->getFlashdata('error')): ?>
+                <label style="color: red;"><?= session()->getFlashdata('error') ?></label>
+              <?php endif; ?>
             </form>
           </div>
         </div>

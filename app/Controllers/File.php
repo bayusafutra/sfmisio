@@ -7,6 +7,10 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Style\Color;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Style;
 use Config\Database;
 
 class File extends Controller
@@ -385,6 +389,15 @@ class File extends Controller
             $sheet->getColumnDimension($columnLetter)->setWidth(15);
         }
 
+        $styleArray = [
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => Border::BORDER_THIN,
+                    'color' => ['argb' => 'FF000000'],
+                ],
+            ],
+        ];
+
         $sheet->getColumnDimension('A')->setWidth(5);
         $sheet->getColumnDimension('B')->setWidth(15);
         $sheet->getColumnDimension('C')->setWidth(15);
@@ -392,6 +405,23 @@ class File extends Controller
         $sheet->getColumnDimension('E')->setWidth(15);
         $sheet->getStyle('A6:BC7')->getAlignment()->setWrapText(true);
         $sheet->getStyle('A1:BC7')->getFont()->setBold(true);
+        $sheet->getStyle('A2:A4')->getFill()->setFillType(Fill::FILL_SOLID);
+        $sheet->getStyle('A2:A4')->getFill()->getStartColor()->setARGB('FFE0FFE0');
+        $sheet->getStyle('A6:E7')->getFill()->setFillType(Fill::FILL_SOLID);
+        $sheet->getStyle('A6:E7')->getFill()->getStartColor()->setARGB('FF0E4C92');
+        $sheet->getStyle('A6:E7')->getFont()->setColor(new Color('FFFFFFFF'));
+        $sheet->getStyle('F6:BC6')->getFont()->setColor(new Color('FFFFFFFF'));
+        $sheet->getStyle('AO7:BC7')->getFill()->setFillType(Fill::FILL_SOLID);
+        $sheet->getStyle('AO7:BC7')->getFill()->getStartColor()->setARGB('FF9DC183');
+        $sheet->getStyle('U7:AN7')->getFill()->setFillType(Fill::FILL_SOLID);
+        $sheet->getStyle('U7:AN7')->getFill()->getStartColor()->setARGB('FF74C365');
+        $sheet->getStyle('F7:T7')->getFill()->setFillType(Fill::FILL_SOLID);
+        $sheet->getStyle('F7:T7')->getFill()->getStartColor()->setARGB('FFA8E4A0');
+        $sheet->getStyle('F6:BC6')->getFill()->setFillType(Fill::FILL_SOLID);
+        $sheet->getStyle('F6:BC6')->getFill()->getStartColor()->setARGB('FF000000');
+        $sheet->getStyle('A2:C4')->applyFromArray($styleArray);
+        $sheet->getStyle('A6:BC7')->applyFromArray($styleArray);
+
 
         $sheet->getStyle('A6:BC7')->getAlignment()
         ->setHorizontal(Alignment::HORIZONTAL_CENTER)
@@ -412,6 +442,7 @@ class File extends Controller
     public function import_template_hje()
     {
         $file = $this->request->getFile('excel_file');
+        $session = session();
 
         if (!$file->isValid()) {
             return $this->response->setJSON(['error' => 'Invalid file upload']);
@@ -423,84 +454,92 @@ class File extends Controller
         $db = Database::connect();
 
         $week = $sheet->getCell('C4')->getValue();
+        $area_outlet = $sheet->getCell('C3')->getValue();
+        $regional_outlet = $sheet->getCell('C2')->getValue();
 
-        $header1 = [];
-        $header2 = [];
-        foreach ($sheet->getColumnIterator() as $col) {
-            $colIndex = $col->getColumnIndex();
-            $header1[] = $sheet->getCell($colIndex . '6')->getValue(); // jenis produk
-            $header2[] = $sheet->getCell($colIndex . '7')->getValue(); // brand
-        }
-
-        $brandColumns = [];
-        $lastJenisProduk = '';
-        foreach ($header1 as $i => $h1) {
-            $h2 = $header2[$i] ?? '';
-            $jenisProduk = trim($h1);
-            $brand = trim($h2);
-
-            if ($jenisProduk !== '') {
-                $lastJenisProduk = $jenisProduk;
-            }
-
-            if ($lastJenisProduk !== '' && $brand !== '') {
-                $brandColumns[$i] = [
-                    'jenis_produk' => $lastJenisProduk,
-                    'brand'        => $brand,
-                ];
-            }
-        }
-
-        $startRow = 8;
-        $highestRow = $sheet->getHighestRow();
-
-        for ($rowIndex = $startRow; $rowIndex <= $highestRow; $rowIndex++) {
-            $row = [];
+        if(!empty($week) && !empty($area_outlet) && !empty($regional_outlet))
+        {
+            $header1 = [];
+            $header2 = [];
             foreach ($sheet->getColumnIterator() as $col) {
                 $colIndex = $col->getColumnIndex();
-                $row[] = $sheet->getCell($colIndex . $rowIndex)->getValue();
+                $header1[] = $sheet->getCell($colIndex . '6')->getValue();
+                $header2[] = $sheet->getCell($colIndex . '7')->getValue();
             }
 
-            $outletId = trim($row[2] ?? '');
-            $nama_outlet = trim($row[3] ?? '');
-            $area_outlet = $sheet->getCell('C3')->getValue();
-            $rayon_outlet = trim($row[1] ?? '');
-            $zona_outlet = trim($row[4] ?? '');
-            $regional_outlet = $sheet->getCell('C2')->getValue();
+            $brandColumns = [];
+            $lastJenisProduk = '';
+            foreach ($header1 as $i => $h1) {
+                $h2 = $header2[$i] ?? '';
+                $jenisProduk = trim($h1);
+                $brand = trim($h2);
 
-            if (!$outletId) {
-                continue;
+                if ($jenisProduk !== '') {
+                    $lastJenisProduk = $jenisProduk;
+                }
+
+                if ($lastJenisProduk !== '' && $brand !== '') {
+                    $brandColumns[$i] = [
+                        'jenis_produk' => $lastJenisProduk,
+                        'brand'        => $brand,
+                    ];
+                }
             }
 
-            $db->table('hje_survey')->insert([
-                'outlet_id' => $outletId,
-                'week'      => $week,
-                'nama'      => $nama_outlet,
-                'area'      => $area_outlet,
-                'rayon'     => $rayon_outlet,
-                'zona'      => $zona_outlet,
-                'regional'  => $regional_outlet,
-            ]);
+            $startRow = 8;
+            $highestRow = $sheet->getHighestRow();
 
-            $hjeSurveyId = $db->insertID();
+            for ($rowIndex = $startRow; $rowIndex <= $highestRow; $rowIndex++) {
+                $row = [];
+                foreach ($sheet->getColumnIterator() as $col) {
+                    $colIndex = $col->getColumnIndex();
+                    $row[] = $sheet->getCell($colIndex . $rowIndex)->getValue();
+                }
 
-            foreach ($brandColumns as $colIndex => $meta) {
-                $value = $row[$colIndex] ?? null;
+                $outletId = trim($row[2] ?? '');
+                $nama_outlet = trim($row[3] ?? '');
+                $rayon_outlet = trim($row[1] ?? '');
+                $zona_outlet = trim($row[4] ?? '');
 
-                if (!is_numeric($value)) {
+                if (!$outletId) {
                     continue;
                 }
 
-                $db->table('hje_price')->insert([
-                    'hje_survey_id' => $hjeSurveyId,
-                    'brand'         => $meta['brand'],
-                    'jenis_produk'  => $meta['jenis_produk'],
-                    'harga'         => $value,
+                $db->table('hje_survey')->insert([
+                    'outlet_id' => $outletId,
+                    'week'      => $week,
+                    'nama'      => $nama_outlet,
+                    'area'      => $area_outlet,
+                    'rayon'     => $rayon_outlet,
+                    'zona'      => $zona_outlet,
+                    'regional'  => $regional_outlet,
                 ]);
-            }
-        }
 
-        return redirect()->route('index_hje');
+                $hjeSurveyId = $db->insertID();
+
+                foreach ($brandColumns as $colIndex => $meta) {
+                    $value = $row[$colIndex] ?? null;
+
+                    if (!is_numeric($value)) {
+                        continue;
+                    }
+
+                    $db->table('hje_price')->insert([
+                        'hje_survey_id' => $hjeSurveyId,
+                        'brand'         => $meta['brand'],
+                        'jenis_produk'  => $meta['jenis_produk'],
+                        'harga'         => $value,
+                    ]);
+                }
+            }
+
+            return redirect()->route('index_hje');
+        }
+        else
+        {
+            $session->setFlashdata('error', 'Invalid data!');
+            return redirect()->route('index_hje')->withInput();
+        }
     }
 
 }

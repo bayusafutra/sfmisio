@@ -19,5 +19,3 @@ $routes->get('/sfm-list-outlet', 'Home::list_outlet', ['as' => 'list_outlet']);
 $routes->get('/sfm-export-hje', 'File::export_template_hje', ['as' => 'export_template_hje']);
 $routes->post('/sfm-import-hje', 'File::import_template_hje', ['as' => 'import_template_hje']);
 
-$routes->get('/tes-customer/(:segment)', 'Home::getCustomerByCustomerno/$1');
-
