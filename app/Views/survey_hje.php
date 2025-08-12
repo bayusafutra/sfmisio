@@ -220,17 +220,12 @@
       </div>
     </div>
   </div>
+  
+<script>
+  const areaData = <?= json_encode($areaData ?? []) ?>;
+</script>
 
-  <script>
-  const areaData = {
-    1: ['Medan', 'Siantar', 'Sidimpuan', 'Bengkulu', 'Sumbagut'],
-    2: ['Jakarta 1', 'Jakarta 2', 'Tangerang', 'Sumbagsel'],
-    3: ['Semarang', 'Tegal', 'Pati', 'Solo', 'Yogyakarta', 'Purwokerto'],
-    4: ['Surabaya', 'Jombang', 'Malang', 'Kediri', 'Jember', 'Pamekasan'],
-    5: ['Banjarmasin', 'Kalimantan', 'IBT', 'Sulawesi'],
-    6: ['Bogor', 'Bandung', 'Cirebon']
-  };
-
+<script>
   document.getElementById('regional').addEventListener('change', function () {
     const selectedRegion = this.value;
     const areaSelect = document.getElementById('area');

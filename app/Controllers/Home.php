@@ -137,12 +137,12 @@ class Home extends BaseController
 
         $search = $this->request->getGet('search');
 
-        $builder = $db->table('hje_survey')
+        $hje_survey = $db->table('hje_survey')
             ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga, YEAR(hje_survey.created_at) AS tahun')
             ->join('hje_price', 'hje_price.hje_survey_id = hje_survey.id');
 
         if (!empty($search)) {
-            $builder->groupStart()
+            $hje_survey->groupStart()
                 ->like('hje_price.brand', $search)
                 ->orLike('hje_price.jenis_produk', $search)
                 ->orLike('hje_survey.outlet_id', $search)
@@ -153,15 +153,26 @@ class Home extends BaseController
                 ->groupEnd();
         }
 
-        $builder->orderBy('hje_survey.id', 'DESC');
+        $hje_survey->orderBy('hje_survey.id', 'DESC');
 
-        $query = $builder->get();
+        $query = $hje_survey->get();
         $result = $query->getResultArray();
+
+        $area = $db->table('area')->select('regional_id, nama')->get();
+        $results = $area->getResultArray();
+
+        $areaData = [];
+        foreach ($results as $row) {
+            $region = $row['regional_id'];
+            $name = $row['nama'];
+            $areaData[$region][] = $name;
+        }
 
         return view('survey_hje', [
             'data' => $result,
             'error' => null,
-            'search' => $search 
+            'search' => $search,
+            'areaData' => $areaData 
         ]);
     }
 
