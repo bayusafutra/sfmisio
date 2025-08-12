@@ -2193,3 +2193,387 @@ DEBUG - 2025-08-12 09:08:51 --> Session: Class initialized using 'CodeIgniter\Se
 DEBUG - 2025-08-12 09:14:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2025-08-12 09:14:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2025-08-12 09:24:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-12 09:26:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-12 09:26:01 --> HTTPException: 22 : The requested URL returned error: 500
+DEBUG - 2025-08-12 09:26:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-12 09:26:04 --> HTTPException: 22 : The requested URL returned error: 500
+DEBUG - 2025-08-12 09:26:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-12 09:26:05 --> HTTPException: 22 : The requested URL returned error: 500
+CRITICAL - 2025-08-12 09:32:06 --> ErrorException: Cannot redeclare App\Controllers\Home::hargaTerbanyakPerBrand()
+[Method: GET, Route: sfm-survey-hje]
+in APPPATH\Controllers\Home.php on line 112.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+DEBUG - 2025-08-12 09:32:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-12 09:32:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-12 09:35:27 --> mysqli_sql_exception: Unknown column 'regional' in 'field list' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n            S...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n            S...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n            S...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(116): CodeIgniter\Database\BaseConnection->query('\r\n            S...')
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->hargaTerbanyakPerReg()
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#11 {main}
+CRITICAL - 2025-08-12 09:35:27 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'regional' in 'field list'
+[Method: GET, Route: coba]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\Home.php(116): CodeIgniter\Database\BaseConnection->query('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY regional, harga
+                ) AS sub
+                GROUP BY regional
+            ) AS hp2
+            ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC
+        ')
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->hargaTerbanyakPerReg()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-08-12 09:35:27 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'regional' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY regional, harga
+                ) AS sub
+                GROUP BY regional
+            ) AS hp2
+            ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY regional, harga
+                ) AS sub
+                GROUP BY regional
+            ) AS hp2
+            ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC
+        ')
+ 3 APPPATH\Controllers\Home.php(116): CodeIgniter\Database\BaseConnection->query('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY regional, harga
+                ) AS sub
+                GROUP BY regional
+            ) AS hp2
+            ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC
+        ')
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->hargaTerbanyakPerReg()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-08-12 09:35:27 --> [Caused by] mysqli_sql_exception: Unknown column 'regional' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY regional, harga
+                ) AS sub
+                GROUP BY regional
+            ) AS hp2
+            ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC
+        ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY regional, harga
+                ) AS sub
+                GROUP BY regional
+            ) AS hp2
+            ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY regional, harga
+                ) AS sub
+                GROUP BY regional
+            ) AS hp2
+            ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC
+        ')
+ 4 APPPATH\Controllers\Home.php(116): CodeIgniter\Database\BaseConnection->query('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY regional, harga
+                ) AS sub
+                GROUP BY regional
+            ) AS hp2
+            ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC
+        ')
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->hargaTerbanyakPerReg()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+ERROR - 2025-08-12 09:36:30 --> mysqli_sql_exception: Unknown column 'regional' in 'field list' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n            S...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n            S...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n            S...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(116): CodeIgniter\Database\BaseConnection->query('\r\n            S...')
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->hargaTerbanyakPerReg()
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#11 {main}
+CRITICAL - 2025-08-12 09:36:30 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'regional' in 'field list'
+[Method: GET, Route: coba]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\Home.php(116): CodeIgniter\Database\BaseConnection->query('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY brand, regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY brand, regional, harga
+                ) AS sub
+                GROUP BY brand, regional
+            ) AS hp2
+            ON hp1.brand = hp2.brand AND hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC, hp1.brand ASC
+        ')
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->hargaTerbanyakPerReg()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-08-12 09:36:30 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'regional' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY brand, regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY brand, regional, harga
+                ) AS sub
+                GROUP BY brand, regional
+            ) AS hp2
+            ON hp1.brand = hp2.brand AND hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC, hp1.brand ASC
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY brand, regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY brand, regional, harga
+                ) AS sub
+                GROUP BY brand, regional
+            ) AS hp2
+            ON hp1.brand = hp2.brand AND hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC, hp1.brand ASC
+        ')
+ 3 APPPATH\Controllers\Home.php(116): CodeIgniter\Database\BaseConnection->query('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY brand, regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY brand, regional, harga
+                ) AS sub
+                GROUP BY brand, regional
+            ) AS hp2
+            ON hp1.brand = hp2.brand AND hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC, hp1.brand ASC
+        ')
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->hargaTerbanyakPerReg()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-08-12 09:36:30 --> [Caused by] mysqli_sql_exception: Unknown column 'regional' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY brand, regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY brand, regional, harga
+                ) AS sub
+                GROUP BY brand, regional
+            ) AS hp2
+            ON hp1.brand = hp2.brand AND hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC, hp1.brand ASC
+        ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY brand, regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY brand, regional, harga
+                ) AS sub
+                GROUP BY brand, regional
+            ) AS hp2
+            ON hp1.brand = hp2.brand AND hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC, hp1.brand ASC
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY brand, regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY brand, regional, harga
+                ) AS sub
+                GROUP BY brand, regional
+            ) AS hp2
+            ON hp1.brand = hp2.brand AND hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC, hp1.brand ASC
+        ')
+ 4 APPPATH\Controllers\Home.php(116): CodeIgniter\Database\BaseConnection->query('
+            SELECT hp1.brand, hp1.regional, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, regional, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY brand, regional, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, regional, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY brand, regional, harga
+                ) AS sub
+                GROUP BY brand, regional
+            ) AS hp2
+            ON hp1.brand = hp2.brand AND hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC, hp1.brand ASC
+        ')
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->hargaTerbanyakPerReg()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')

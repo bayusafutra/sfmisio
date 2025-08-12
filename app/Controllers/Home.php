@@ -81,6 +81,83 @@ class Home extends BaseController
         return view('dashboard_hje', $data);
     }
 
+    public function hargaTerbanyakPerBrand()
+    {
+        $db = \Config\Database::connect();
+
+        $query = $db->query("
+            SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
+                SELECT brand, harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY brand, harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT brand, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT brand, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY brand, harga
+                ) AS sub
+                GROUP BY brand
+            ) AS hp2
+            ON hp1.brand = hp2.brand AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.brand ASC
+        ");
+
+        $data['harga_terbanyak_brand'] = $query->getResultArray();
+
+        dd($data);
+    }
+
+    public function hargaTerbanyakNasional()
+    {
+        $db = \Config\Database::connect();
+
+        $query = $db->query("
+            SELECT harga, COUNT(*) AS jumlah
+            FROM hje_price
+            GROUP BY harga
+            ORDER BY jumlah DESC
+            LIMIT 5
+        ");
+
+        $data['harga_terbanyak_nasional'] = $query->getResultArray();
+
+        dd($data);
+    }
+
+    public function hargaTerbanyakPerReg()
+    {
+        $db = \Config\Database::connect();
+
+        $query = $db->query("
+            SELECT hp1.regional, hp1.harga, hp1.jumlah
+            FROM (
+                SELECT hs.regional, hp.harga, COUNT(*) AS jumlah
+                FROM hje_price hp
+                JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                GROUP BY hs.regional, hp.harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT regional, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT hs.regional, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    GROUP BY hs.regional, hp.harga
+                ) AS sub
+                GROUP BY regional
+            ) AS hp2
+            ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.regional ASC
+        ");
+
+        $data['harga_terbanyak_reg'] = $query->getResultArray();
+
+        dd($data);
+    }
+
+
     public function getCustomerByCustomerno(string $customerno): string
     {
         $token = $this->getToken();
