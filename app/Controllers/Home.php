@@ -62,6 +62,25 @@ class Home extends BaseController
         }
     }
 
+    public function dashboard_hje(): string
+    {
+        $db = \Config\Database::connect();
+
+        $builder = $db->table('hje_survey');
+        $builder->select('COUNT(DISTINCT outlet_id) as total_outlet');
+        $query = $builder->get();
+
+        $data['total_outlet'] = $query->getRow()->total_outlet;
+
+        $builder = $db->table('hje_price');
+        $builder->select('COUNT(DISTINCT brand) as total_brand');
+        $query = $builder->get();
+
+        $data['total_brand'] = $query->getRow()->total_brand;
+
+        return view('dashboard_hje', $data);
+    }
+
     public function getCustomerByCustomerno(string $customerno): string
     {
         $token = $this->getToken();
@@ -138,28 +157,6 @@ class Home extends BaseController
 
         $query = $builder->get();
         $result = $query->getResultArray();
-
-        $customerCache = [];
-
-        foreach ($result as &$row) {
-            $outletId = $row['outlet_id'] ?? null;
-
-            if ($outletId) {
-                if (!isset($customerCache[$outletId])) {
-                    $jsonCustomer = $this->getCustomerByCustomerno($outletId);
-                    $customerData = json_decode($jsonCustomer, true);
-
-                    $customerCache[$outletId] = $customerData['success'] ?? false
-                        ? $customerData['data'][0] ?? null
-                        : null;
-                }
-
-                $row['customer_api'] = $customerCache[$outletId];
-            } else {
-                $row['customer_api'] = null;
-            }
-        }
-        unset($row);
 
         return view('survey_hje', [
             'data' => $result,

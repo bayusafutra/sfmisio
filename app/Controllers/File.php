@@ -448,98 +448,123 @@ class File extends Controller
             return $this->response->setJSON(['error' => 'Invalid file upload']);
         }
 
+        ini_set('max_execution_time', 300); // 5 menit
+
         $spreadsheet = IOFactory::load($file->getTempName());
         $sheet = $spreadsheet->getActiveSheet();
-
         $db = Database::connect();
 
+        // Ambil metadata
         $week = $sheet->getCell('C4')->getValue();
-        $area_outlet = $sheet->getCell('C3')->getValue();
-        $regional_outlet = $sheet->getCell('C2')->getValue();
+        $area = $sheet->getCell('C3')->getValue();
+        $regional = $sheet->getCell('C2')->getValue();
 
-        if(!empty($week) && !empty($area_outlet) && !empty($regional_outlet))
-        {
-            $header1 = [];
-            $header2 = [];
-            foreach ($sheet->getColumnIterator() as $col) {
-                $colIndex = $col->getColumnIndex();
-                $header1[] = $sheet->getCell($colIndex . '6')->getValue();
-                $header2[] = $sheet->getCell($colIndex . '7')->getValue();
-            }
-
-            $brandColumns = [];
-            $lastJenisProduk = '';
-            foreach ($header1 as $i => $h1) {
-                $h2 = $header2[$i] ?? '';
-                $jenisProduk = trim($h1);
-                $brand = trim($h2);
-
-                if ($jenisProduk !== '') {
-                    $lastJenisProduk = $jenisProduk;
-                }
-
-                if ($lastJenisProduk !== '' && $brand !== '') {
-                    $brandColumns[$i] = [
-                        'jenis_produk' => $lastJenisProduk,
-                        'brand'        => $brand,
-                    ];
-                }
-            }
-
-            $startRow = 8;
-            $highestRow = $sheet->getHighestRow();
-
-            for ($rowIndex = $startRow; $rowIndex <= $highestRow; $rowIndex++) {
-                $row = [];
-                foreach ($sheet->getColumnIterator() as $col) {
-                    $colIndex = $col->getColumnIndex();
-                    $row[] = $sheet->getCell($colIndex . $rowIndex)->getValue();
-                }
-
-                $outletId = trim($row[2] ?? '');
-                $nama_outlet = trim($row[3] ?? '');
-                $rayon_outlet = trim($row[1] ?? '');
-                $zona_outlet = trim($row[4] ?? '');
-
-                if (!$outletId) {
-                    continue;
-                }
-
-                $db->table('hje_survey')->insert([
-                    'outlet_id' => $outletId,
-                    'week'      => $week,
-                    'nama'      => $nama_outlet,
-                    'area'      => $area_outlet,
-                    'rayon'     => $rayon_outlet,
-                    'zona'      => $zona_outlet,
-                    'regional'  => $regional_outlet,
-                ]);
-
-                $hjeSurveyId = $db->insertID();
-
-                foreach ($brandColumns as $colIndex => $meta) {
-                    $value = $row[$colIndex] ?? null;
-
-                    if (!is_numeric($value)) {
-                        continue;
-                    }
-
-                    $db->table('hje_price')->insert([
-                        'hje_survey_id' => $hjeSurveyId,
-                        'brand'         => $meta['brand'],
-                        'jenis_produk'  => $meta['jenis_produk'],
-                        'harga'         => $value,
-                    ]);
-                }
-            }
-
-            return redirect()->route('index_hje');
-        }
-        else
-        {
+        if (empty($week) || empty($area) || empty($regional)) {
             $session->setFlashdata('error', 'Invalid data!');
             return redirect()->route('index_hje')->withInput();
         }
+
+        $header1 = [];
+        $header2 = [];
+        foreach ($sheet->getColumnIterator() as $col) {
+            $colIndex = $col->getColumnIndex();
+            $header1[] = $sheet->getCell($colIndex . '6')->getValue();
+            $header2[] = $sheet->getCell($colIndex . '7')->getValue();
+        }
+
+        $brandColumns = [];
+        $lastJenisProduk = '';
+        foreach ($header1 as $i => $h1) {
+            $h2 = $header2[$i] ?? '';
+            $jenisProduk = trim($h1);
+            $brand = trim($h2);
+
+            if ($jenisProduk !== '') {
+                $lastJenisProduk = $jenisProduk;
+            }
+
+            if ($lastJenisProduk !== '' && $brand !== '') {
+                $brandColumns[$i] = [
+                    'jenis_produk' => $lastJenisProduk,
+                    'brand'        => $brand,
+                ];
+            }
+        }
+
+        $startRow = 8;
+        $highestRow = $sheet->getHighestRow();
+
+        $surveyData = [];
+        $surveyIndexToOutlet = [];
+
+        for ($rowIndex = $startRow; $rowIndex <= $highestRow; $rowIndex++) {
+            $row = [];
+            foreach ($sheet->getColumnIterator() as $col) {
+                $colIndex = $col->getColumnIndex();
+                $row[] = $sheet->getCell($colIndex . $rowIndex)->getValue();
+            }
+
+            $outletId = trim($row[2] ?? '');
+            $nama = trim($row[3] ?? '');
+            $rayon = trim($row[1] ?? '');
+            $zona = trim($row[4] ?? '');
+
+            if (!$outletId) {
+                continue;
+            }
+
+            $surveyData[] = [
+                'outlet_id' => $outletId,
+                'week'      => $week,
+                'nama'      => $nama,
+                'area'      => $area,
+                'rayon'     => $rayon,
+                'zona'      => $zona,
+                'regional'  => $regional,
+            ];
+
+            $surveyIndexToOutlet[] = $rowIndex; // Simpan barisnya untuk mapping harga
+        }
+
+        $db->transStart();
+
+        $db->table('hje_survey')->insertBatch($surveyData);
+
+        $firstId = $db->insertID();
+        $priceData = [];
+
+        foreach ($surveyIndexToOutlet as $i => $rowIndex) {
+            $row = [];
+            foreach ($sheet->getColumnIterator() as $col) {
+                $colIndex = $col->getColumnIndex();
+                $row[] = $sheet->getCell($colIndex . $rowIndex)->getValue();
+            }
+
+            $hjeSurveyId = $firstId + $i;
+
+            foreach ($brandColumns as $colIndex => $meta) {
+                $value = $row[$colIndex] ?? null;
+
+                if (!is_numeric($value)) {
+                    continue;
+                }
+
+                $priceData[] = [
+                    'hje_survey_id' => $hjeSurveyId,
+                    'brand'         => $meta['brand'],
+                    'jenis_produk'  => $meta['jenis_produk'],
+                    'harga'         => $value,
+                ];
+            }
+        }
+
+        if (!empty($priceData)) {
+            $db->table('hje_price')->insertBatch($priceData);
+        }
+
+        $db->transComplete();
+
+        return redirect()->route('index_hje');
     }
 
 }
