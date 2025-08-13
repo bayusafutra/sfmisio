@@ -215,7 +215,7 @@ class File extends Controller
 
         $writer = new Xlsx($spreadsheet);
 
-        $filename = 'Survey_HJE_R'.$regional.'.xlsx';
+        $filename = 'Survey_HJE_R'.$regional.'_'.$area.'_W'.$week.'.xlsx';
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header("Content-Disposition: attachment; filename=\"$filename\"");
         header('Cache-Control: max-age=0');
