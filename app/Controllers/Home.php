@@ -66,17 +66,136 @@ class Home extends BaseController
     {
         $db = \Config\Database::connect();
 
-        $builder = $db->table('hje_survey');
-        $builder->select('COUNT(DISTINCT outlet_id) as total_outlet');
-        $query = $builder->get();
+        $filter_brand = $this->request->getGet('filter_brand');
+        $data['filter_brand'] = $filter_brand;
 
-        $data['total_outlet'] = $query->getRow()->total_outlet;
+        if ($filter_brand) {
+            $builder = $db->table('hje_price hp');
+            $builder->join('hje_survey hs', 'hp.hje_survey_id = hs.id');
+            $builder->select('COUNT(DISTINCT hs.outlet_id) as total_outlet');
+            $builder->where('hp.brand', $filter_brand);
+            $query1 = $builder->get();
+        } else {
+            $builder = $db->table('hje_survey');
+            $builder->select('COUNT(DISTINCT outlet_id) as total_outlet');
+            $query1 = $builder->get();
+        }
+        $data['total_outlet'] = $query1->getRow()->total_outlet;
 
-        $builder = $db->table('hje_price');
-        $builder->select('COUNT(DISTINCT brand) as total_brand');
-        $query = $builder->get();
+        if ($filter_brand) {
+            $data['total_brand'] = 1; 
+        } else {
+            $builder = $db->table('hje_price');
+            $builder->select('COUNT(DISTINCT brand) as total_brand');
+            $query2 = $builder->get();
+            $data['total_brand'] = $query2->getRow()->total_brand;
+        }
 
-        $data['total_brand'] = $query->getRow()->total_brand;
+        if ($filter_brand) {
+            $query2 = $db->query("
+                SELECT harga, COUNT(*) AS jumlah
+                FROM hje_price
+                WHERE brand = ?
+                GROUP BY harga
+                ORDER BY jumlah DESC
+                LIMIT 5
+            ", [$filter_brand]);
+        } else {
+            $query2 = $db->query("
+                SELECT harga, COUNT(*) AS jumlah
+                FROM hje_price
+                GROUP BY harga
+                ORDER BY jumlah DESC
+                LIMIT 5
+            ");
+        }
+        $data['harga_terbanyak_nasional'] = $query2->getResultArray();
+
+        if ($filter_brand) {
+            $query3 = $db->query("
+                SELECT harga, COUNT(*) AS jumlah
+                FROM hje_price
+                WHERE brand = ?
+                GROUP BY harga
+                ORDER BY jumlah DESC
+                LIMIT 5
+            ", [$filter_brand]);
+
+            $data['harga_terbanyak_brand'] = [['brand' => $filter_brand, 'harga' => '-', 'jumlah' => '-']] + $query3->getResultArray();
+        } else {
+            // query original yang menampilkan semua brand
+            $query3 = $db->query("
+                SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
+                    SELECT brand, harga, COUNT(*) AS jumlah
+                    FROM hje_price
+                    GROUP BY brand, harga
+                ) AS hp1
+                INNER JOIN (
+                    SELECT brand, MAX(jumlah) AS max_jumlah
+                    FROM (
+                        SELECT brand, harga, COUNT(*) AS jumlah
+                        FROM hje_price
+                        GROUP BY brand, harga
+                    ) AS sub
+                    GROUP BY brand
+                ) AS hp2
+                ON hp1.brand = hp2.brand AND hp1.jumlah = hp2.max_jumlah
+                ORDER BY hp1.brand ASC
+            ");
+            $data['harga_terbanyak_brand'] = $query3->getResultArray();
+        }
+
+        if ($filter_brand) {
+            $query4 = $db->query("
+                SELECT hp1.regional, hp1.harga, hp1.jumlah
+                FROM (
+                    SELECT hs.regional, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    WHERE hp.brand = ?
+                    GROUP BY hs.regional, hp.harga
+                ) AS hp1
+                INNER JOIN (
+                    SELECT regional, MAX(jumlah) AS max_jumlah
+                    FROM (
+                        SELECT hs.regional, hp.harga, COUNT(*) AS jumlah
+                        FROM hje_price hp
+                        JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                        WHERE hp.brand = ?
+                        GROUP BY hs.regional, hp.harga
+                    ) AS sub
+                    GROUP BY regional
+                ) AS hp2
+                ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+                ORDER BY hp1.regional ASC
+            ", [$filter_brand, $filter_brand]);
+        } else {
+            $query4 = $db->query("
+                SELECT hp1.regional, hp1.harga, hp1.jumlah
+                FROM (
+                    SELECT hs.regional, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    GROUP BY hs.regional, hp.harga
+                ) AS hp1
+                INNER JOIN (
+                    SELECT regional, MAX(jumlah) AS max_jumlah
+                    FROM (
+                        SELECT hs.regional, hp.harga, COUNT(*) AS jumlah
+                        FROM hje_price hp
+                        JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                        GROUP BY hs.regional, hp.harga
+                    ) AS sub
+                    GROUP BY regional
+                ) AS hp2
+                ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
+                ORDER BY hp1.regional ASC
+            ");
+        }
+        $data['harga_terbanyak_reg'] = $query4->getResultArray();
+
+        $list_brand = $db->query("SELECT DISTINCT brand FROM hje_price ORDER BY brand ASC")->getResultArray();
+        $data['list_brand'] = $list_brand;
 
         return view('dashboard_hje', $data);
     }
@@ -105,8 +224,6 @@ class Home extends BaseController
         ");
 
         $data['harga_terbanyak_brand'] = $query->getResultArray();
-
-        dd($data);
     }
 
     public function hargaTerbanyakNasional()
@@ -122,8 +239,6 @@ class Home extends BaseController
         ");
 
         $data['harga_terbanyak_nasional'] = $query->getResultArray();
-
-        dd($data);
     }
 
     public function hargaTerbanyakPerReg()

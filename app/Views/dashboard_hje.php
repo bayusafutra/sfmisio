@@ -54,109 +54,275 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
-    <div class="container-fluid py-2">
-      <div class="row">
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <div class="card-header p-2 ps-3">
-              <div class="d-flex justify-content-between">
-                <div>
-                  <p class="text-sm mb-0 text-capitalize">Total N Outlet</p>
-                  <h4 class="mb-0"><?= esc($total_outlet) ?></h4>
-                </div>
-                <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
-                  <i class="material-symbols-rounded opacity-10">weekend</i>
-                </div>
+  <form method="GET" action="">
+    <div class="row mb-xl-2">
+      <div class="col-12">
+        <div class="card h-100">
+          <div class="card-header p-3">
+            <p class="text-bold mb-2 text-capitalize">Filter by Brand:</p>
+            <div class="row g-2">
+              <!-- Dropdown full width (col-10) -->
+              <div class="col-md-10 col-12">
+                <select name="filter" id="filter" class="form-select border border-secondary rounded" style="height: 40px;">
+                  <option value="">-- Pilih Brand --</option>
+                  <?php foreach ($list_brand as $brand): ?>
+                <option value="<?= $brand['brand'] ?>" <?= ($brand['brand'] == $filter_brand) ? 'selected' : '' ?>>
+                  <?= $brand['brand'] ?>
+                </option>
+              <?php endforeach; ?>
+                </select>
+              </div>
+
+              <!-- Tombol OK (col-2) -->
+              <div class="col-md-2 col-12">
+                <button type="submit" class="btn btn-success w-100" style="height: 40px;">OK</button>
               </div>
             </div>
-            <hr class="dark horizontal my-0">
-            <div class="card-footer p-2 ps-3">
-              <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value) </span>(keterangan)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+    <div class="row">
+      <div class="col-md-6 d-flex flex-column">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <div class="card h-100">
+              <div class="card-header p-2 ps-3">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <p class="text-sm mb-0 text-capitalize">Total N Outlet</p>
+                    <h4 class="mb-0"><?= esc($total_outlet) ?></h4>
+                  </div>
+                  <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
+                    <i class="material-symbols-rounded opacity-10">weekend</i>
+                  </div>
+                </div>
+              </div>
+              <hr class="dark horizontal my-0">
+              <div class="card-footer p-2 ps-3">
+                <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
+              </div>
             </div>
           </div>
 
-          <div class="card mt-4">
+          <div class="col-md-6 mb-3">
+            <div class="card h-100">
+              <div class="card-header p-2 ps-3">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <p class="text-sm mb-0 text-capitalize">Total Brand</p>
+                    <h4 class="mb-0"><?= esc($total_brand) ?></h4>
+                  </div>
+                  <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
+                    <i class="material-symbols-rounded opacity-10">person</i>
+                  </div>
+                </div>
+              </div>
+              <hr class="dark horizontal my-0">
+              <div class="card-footer p-2 ps-3">
+                <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="card">
             <div class="card-body">
               <h6 class="mb-0">HJE by Regional</h6>
               <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
-              <div class="pe-2">
-                <div class="chart">
-                  <canvas id="chart-bars" class="chart-canvas" height="170"></canvas>
-                </div>
+              <div class="chart">
+                <canvas id="chart-bars" class="chart-canvas" height="170"></canvas>
               </div>
               <hr class="dark horizontal">
               <div class="d-flex">
                 <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-                <p class="mb-0 text-sm">(last updated/keterangan lain)</p>
+                <p class="mb-0 text-sm">(last updated)</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="mb-3">
           <div class="card">
-            <div class="card-header p-2 ps-3">
-              <div class="d-flex justify-content-between">
-                <div>
-                  <p class="text-sm mb-0 text-capitalize">Total Brand</p>
-                  <h4 class="mb-0"><?= esc($total_brand) ?></h4>
-                </div>
-                <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
-                  <i class="material-symbols-rounded opacity-10">person</i>
-                </div>
-              </div>
-            </div>
-            <hr class="dark horizontal my-0">
-            <div class="card-footer p-2 ps-3">
-              <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value) </span>(keterangan)</p>
-            </div>
-          </div>
-
-          <div class="card mt-4">
             <div class="card-body">
               <h6 class="mb-0">HJE by Brand</h6>
               <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
-              <div class="pe-2">
-                <div class="chart">
-                  <canvas id="chart-line-tasks" class="chart-canvas" height="170"></canvas>
-                </div>
+              <div class="chart">
+                <canvas id="chart-line-brand" class="chart-canvas" height="170"></canvas>
               </div>
               <hr class="dark horizontal">
               <div class="d-flex">
                 <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-                <p class="mb-0 text-sm">(last updated/keterangan lain)</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <div class="card-header p-2 ps-3">
-              <div class="d-flex justify-content-between">
-                <div class="w-100">
-                  <h6 class="mb-0">HJE Nasional</h6>
-                  <p class="text-sm">Harga terbanyak</p>
-                  <div class="chart">
-                    <canvas id="chart-line" class="chart-canvas" height="320"></canvas>
-                  </div>
-                  <hr class="dark horizontal">
-                  <div class="d-flex">
-                    <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-                    <p class="mb-0 text-sm">(last updated)</p>
-                  </div>
-                </div>
+                <p class="mb-0 text-sm">(last updated)</p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="row">
-        <!-- ... kode berikutnya ... -->
+      <div class="col-md-6 mb-3">
+        <div class="card">
+          <div class="card-header p-2 ps-3">
+            <h6 class="mb-0">HJE Nasional</h6>
+            <p class="text-sm">Harga terbanyak</p>
+            <div class="chart">
+              <canvas id="chart-pie-nasional" class="chart-canvas" height="540"></canvas>
+            </div>
+            <hr class="dark horizontal">
+            <div class="d-flex">
+              <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+              <p class="mb-0 text-sm">(last updated)</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const hargaLabels = <?= json_encode(array_column($harga_terbanyak_nasional, 'harga')) ?>;
+  const jumlahData = <?= json_encode(array_column($harga_terbanyak_nasional, 'jumlah')) ?>;
+  const brandLabels = <?= json_encode(array_column($harga_terbanyak_brand, 'brand')) ?>;
+  const hargaValues = <?= json_encode(array_column($harga_terbanyak_brand, 'harga')) ?>;
+  const regionalLabels = <?= json_encode(array_column($harga_terbanyak_reg, 'regional')) ?>;
+  const hargaValuesRegional = <?= json_encode(array_column($harga_terbanyak_reg, 'harga')) ?>;
+</script>
+<script>
+  const ctx = document.getElementById('chart-pie-nasional').getContext('2d');
 
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: hargaLabels,
+      datasets: [{
+        label: 'Jumlah',
+        data: jumlahData,
+        backgroundColor: [
+          '#FF6384',
+          '#36A2EB',
+          '#FFCE56',
+          '#4BC0C0',
+          '#9966FF'
+        ],
+        hoverOffset: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return `${context.label}: ${context.raw}`;
+            }
+          }
+        }
+      }
+    }
+  });
+
+  const ctxBrand = document.getElementById('chart-line-brand').getContext('2d');
+
+  new Chart(ctxBrand, {
+    type: 'line',
+    data: {
+      labels: brandLabels,
+      datasets: [{
+        label: 'Harga Terbanyak',
+        data: hargaValues,
+        fill: false,
+        borderColor: '#36A2EB',
+        backgroundColor: '#36A2EB',
+        tension: 0.3,
+        pointRadius: 4,
+        pointHoverRadius: 6,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return `Harga: ${context.raw}`;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          title: {
+            display: true,
+            text: 'Harga'
+          }
+        },
+        x: {
+          title: {
+            display: true,
+            text: 'Brand'
+          }
+        }
+      }
+    }
+  });
+
+  const ctxBar = document.getElementById('chart-bars').getContext('2d');
+
+  new Chart(ctxBar, {
+    type: 'bar',
+    data: {
+      labels: regionalLabels,
+      datasets: [{
+        label: 'Harga Terbanyak',
+        data: hargaValuesRegional,
+        backgroundColor: '#4BC0C0',
+        borderRadius: 4,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return `Harga: ${context.raw}`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: 'Regional'
+          }
+        },
+        y: {
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: 'Harga'
+          }
+        }
+      }
+    }
+  });
+</script>
 <?= $this->endSection() ?>
 
