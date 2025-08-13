@@ -61,9 +61,8 @@
           <div class="card-header p-3">
             <p class="text-bold mb-2 text-capitalize">Filter by Brand:</p>
             <div class="row g-2">
-              <!-- Dropdown full width (col-10) -->
               <div class="col-md-10 col-12">
-                <select name="filter" id="filter" class="form-select border border-secondary rounded" style="height: 40px;">
+                <select name="filter_brand" id="filter_brand" class="form-select border border-secondary rounded" style="height: 40px;">
                   <option value="">-- Pilih Brand --</option>
                   <?php foreach ($list_brand as $brand): ?>
                 <option value="<?= $brand['brand'] ?>" <?= ($brand['brand'] == $filter_brand) ? 'selected' : '' ?>>
@@ -72,8 +71,6 @@
               <?php endforeach; ?>
                 </select>
               </div>
-
-              <!-- Tombol OK (col-2) -->
               <div class="col-md-2 col-12">
                 <button type="submit" class="btn btn-success w-100" style="height: 40px;">OK</button>
               </div>
