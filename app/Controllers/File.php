@@ -12,6 +12,9 @@ use PhpOffice\PhpSpreadsheet\Style\Color;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Style;
 use Config\Database;
+use \DateTime;
+use \DateInterval;
+use \DatePeriod;
 
 class File extends Controller
 {
@@ -630,7 +633,7 @@ class File extends Controller
                 'jenis'     => 'grosir',
             ];
 
-            $surveyIndexToOutlet[] = $rowIndex; // Simpan barisnya untuk mapping harga
+            $surveyIndexToOutlet[] = $rowIndex;
         }
 
         $db->transStart();
@@ -672,6 +675,53 @@ class File extends Controller
         $db->transComplete();
 
         return redirect()->route('index_hje');
+    }
+
+    public function export_hasil_survey()
+    {
+        $request = \Config\Services::request();
+
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+
+        $date_from = $request->getGet('date_from');
+        $date_to = $request->getGet('date_to');
+
+        $sheet->setCellValue('B2', 'SURVEY HJE BY CYCLE'); 
+        $sheet->setCellValue('B4', 'Nasional'); 
+        $sheet->setCellValue('B5', 'N Outlet Survey :'); 
+        $sheet->setCellValue('B6', 'CATEGORY'); 
+        $sheet->mergeCells('B6:B7'); 
+        $sheet->setCellValue('C6', 'BRAND'); 
+        $sheet->mergeCells('C6:C7'); 
+        $sheet->setCellValue('D6', 'N OUTLET SURVEY HJE'); 
+        $sheet->mergeCells('D6:D7'); 
+        $sheet->setCellValue('E6', 'N OUTLET HJE TERBANYAK'); 
+        $sheet->mergeCells('E6:E7');
+        
+        if ($date_from && $date_to) {
+            $start = new \DateTime($date_from);
+            $end = new \DateTime($date_to);
+            $end->modify('first day of next month');
+
+            $interval = new \DateInterval('P1M');
+            $period = new \DatePeriod($start, $interval, $end);
+
+            $columnIndex = 6;
+
+            foreach ($period as $month) {
+                $startCol = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($columnIndex);
+                $endCol = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($columnIndex + 1);
+
+                $sheet->mergeCells("{$startCol}6:{$endCol}6");
+                $sheet->setCellValue("{$startCol}6", strtoupper($month->format('F Y')));
+
+                $sheet->setCellValue("{$startCol}7", 'HARGA');
+                $sheet->setCellValue("{$endCol}7", '%');
+
+                $columnIndex += 2;
+            }
+        }
     }
 
 }

@@ -171,6 +171,45 @@
   </div>
 </div>
 
+<div class="modal fade" id="templateFilter" tabindex="-1" aria-labelledby="templateFilterLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="get" action="<?= route_to('export_template_hje') ?>">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="templateModalLabel">Jenis Survey</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="form-group">
+              <select name="jenis_survey" id="jenis_survey" class="form-select border border-secondary rounded px-3 py-2">
+                <option disabled selected value="">-- Pilih Jenis Survey --</option>
+                <option value="All">All</option>
+                <option value="Retail">Retail</option>
+                <option value="Grosir">Grosir</option>
+              </select>
+            </div>
+          </div>
+          <br>
+          <div class="row">
+            <div class="form-group">
+              <label>Periode</label>
+              <div class="d-flex align-items-center">
+                <input type="date" name="date_from" class="form-control me-2 border border-secondary rounded px-3 py-2">
+                <span class="mx-1">-</span>
+                <input type="date" name="date_to" class="form-control ms-2 border border-secondary rounded px-3 py-2">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Ok</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
   <div class="container-fluid py-2">
     <div class="row">
       <div class="col-12">
@@ -188,7 +227,7 @@
                 </a>
                 <a href="#" 
                   data-bs-toggle="modal" 
-                  data-bs-target="#templateModal" 
+                  data-bs-target="#templateFilter" 
                   class="text-white me-3" 
                   style="font-size: 1.4rem;" 
                   title="Filter">
