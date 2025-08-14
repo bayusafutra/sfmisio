@@ -42,3 +42,215 @@ DEBUG - 2025-08-14 06:33:22 --> Session: Class initialized using 'CodeIgniter\Se
 DEBUG - 2025-08-14 06:33:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2025-08-14 06:33:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2025-08-14 06:34:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-14 07:45:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-14 07:47:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-14 08:27:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-14 08:30:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-14 08:31:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-14 08:31:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-14 08:31:48 --> mysqli_sql_exception: Unknown column 'hje_survey.jenis_survey' in 'where clause' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `hje_sur...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `hje_sur...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `hje_sur...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `hje_sur...', Array, false)
+#4 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(291): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#12 {main}
+CRITICAL - 2025-08-14 08:31:48 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'hje_survey.jenis_survey' in 'where clause'
+[Method: GET, Route: sfm-survey-hje]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= :hje_survey.created_at:
+AND `hje_survey`.`created_at` <= :hje_survey.created_at.1:
+AND `hje_survey`.`jenis_survey` = :hje_survey.jenis_survey:
+ORDER BY `hje_survey`.`id` DESC', [...], false)
+ 2 APPPATH\Controllers\Home.php(291): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 4 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 5 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-08-14 08:31:48 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'hje_survey.jenis_survey' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= \'2025-08-01\'
+AND `hje_survey`.`created_at` <= \'2025-12-31\'
+AND `hje_survey`.`jenis_survey` = \'Retail\'
+ORDER BY `hje_survey`.`id` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= \'2025-08-01\'
+AND `hje_survey`.`created_at` <= \'2025-12-31\'
+AND `hje_survey`.`jenis_survey` = \'Retail\'
+ORDER BY `hje_survey`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= :hje_survey.created_at:
+AND `hje_survey`.`created_at` <= :hje_survey.created_at.1:
+AND `hje_survey`.`jenis_survey` = :hje_survey.jenis_survey:
+ORDER BY `hje_survey`.`id` DESC', [...], false)
+ 4 APPPATH\Controllers\Home.php(291): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-08-14 08:31:48 --> [Caused by] mysqli_sql_exception: Unknown column 'hje_survey.jenis_survey' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= \'2025-08-01\'
+AND `hje_survey`.`created_at` <= \'2025-12-31\'
+AND `hje_survey`.`jenis_survey` = \'Retail\'
+ORDER BY `hje_survey`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= \'2025-08-01\'
+AND `hje_survey`.`created_at` <= \'2025-12-31\'
+AND `hje_survey`.`jenis_survey` = \'Retail\'
+ORDER BY `hje_survey`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= \'2025-08-01\'
+AND `hje_survey`.`created_at` <= \'2025-12-31\'
+AND `hje_survey`.`jenis_survey` = \'Retail\'
+ORDER BY `hje_survey`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= :hje_survey.created_at:
+AND `hje_survey`.`created_at` <= :hje_survey.created_at.1:
+AND `hje_survey`.`jenis_survey` = :hje_survey.jenis_survey:
+ORDER BY `hje_survey`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Home.php(291): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+ERROR - 2025-08-14 08:32:13 --> mysqli_sql_exception: Unknown column 'hje_survey.jenis_survey' in 'where clause' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `hje_sur...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `hje_sur...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `hje_sur...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `hje_sur...', Array, false)
+#4 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(291): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#9 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#12 {main}
+CRITICAL - 2025-08-14 08:32:13 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'hje_survey.jenis_survey' in 'where clause'
+[Method: GET, Route: sfm-survey-hje]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= :hje_survey.created_at:
+AND `hje_survey`.`created_at` <= :hje_survey.created_at.1:
+AND `hje_survey`.`jenis_survey` = :hje_survey.jenis_survey:
+ORDER BY `hje_survey`.`id` DESC', [...], false)
+ 2 APPPATH\Controllers\Home.php(291): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 4 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 5 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-08-14 08:32:13 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'hje_survey.jenis_survey' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= \'2025-08-01\'
+AND `hje_survey`.`created_at` <= \'2025-12-31\'
+AND `hje_survey`.`jenis_survey` = \'Retail\'
+ORDER BY `hje_survey`.`id` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= \'2025-08-01\'
+AND `hje_survey`.`created_at` <= \'2025-12-31\'
+AND `hje_survey`.`jenis_survey` = \'Retail\'
+ORDER BY `hje_survey`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= :hje_survey.created_at:
+AND `hje_survey`.`created_at` <= :hje_survey.created_at.1:
+AND `hje_survey`.`jenis_survey` = :hje_survey.jenis_survey:
+ORDER BY `hje_survey`.`id` DESC', [...], false)
+ 4 APPPATH\Controllers\Home.php(291): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-08-14 08:32:13 --> [Caused by] mysqli_sql_exception: Unknown column 'hje_survey.jenis_survey' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= \'2025-08-01\'
+AND `hje_survey`.`created_at` <= \'2025-12-31\'
+AND `hje_survey`.`jenis_survey` = \'Retail\'
+ORDER BY `hje_survey`.`id` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= \'2025-08-01\'
+AND `hje_survey`.`created_at` <= \'2025-12-31\'
+AND `hje_survey`.`jenis_survey` = \'Retail\'
+ORDER BY `hje_survey`.`id` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= \'2025-08-01\'
+AND `hje_survey`.`created_at` <= \'2025-12-31\'
+AND `hje_survey`.`jenis_survey` = \'Retail\'
+ORDER BY `hje_survey`.`id` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `hje_survey`.*, `hje_price`.`brand`, `hje_price`.`jenis_produk`, `hje_price`.`harga`, YEAR(hje_survey.created_at) AS tahun
+FROM `hje_survey`
+JOIN `hje_price` ON `hje_price`.`hje_survey_id` = `hje_survey`.`id`
+WHERE `hje_survey`.`created_at` >= :hje_survey.created_at:
+AND `hje_survey`.`created_at` <= :hje_survey.created_at.1:
+AND `hje_survey`.`jenis_survey` = :hje_survey.jenis_survey:
+ORDER BY `hje_survey`.`id` DESC', [...], false)
+ 5 APPPATH\Controllers\Home.php(291): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->index_survey_hje()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-14 08:33:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-14 08:33:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

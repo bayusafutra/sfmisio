@@ -255,6 +255,9 @@ class Home extends BaseController
         $db = \Config\Database::connect();
 
         $search = $this->request->getGet('search');
+        $jenis_survey = $this->request->getGet('jenis_survey');
+        $date_from = $this->request->getGet('date_from');
+        $date_to = $this->request->getGet('date_to');
 
         $hje_survey = $db->table('hje_survey')
             ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga, YEAR(hje_survey.created_at) AS tahun')
@@ -272,10 +275,17 @@ class Home extends BaseController
                 ->groupEnd();
         }
 
-        $hje_survey->orderBy('hje_survey.id', 'DESC');
+        if (!empty($date_from) && !empty($date_to)) {
+            $hje_survey->where('hje_survey.created_at >=', $date_from)
+                    ->where('hje_survey.created_at <=', $date_to);
+        }
 
-        $query = $hje_survey->get();
-        $result = $query->getResultArray();
+        if (!empty($jenis_survey) && $jenis_survey !== 'All') {
+            $hje_survey->where('hje_survey.jenis', $jenis_survey);
+        }
+
+        $hje_survey->orderBy('hje_survey.id', 'DESC');
+        $result = $hje_survey->get()->getResultArray();
 
         $area = $db->table('area')->select('regional_id, nama')->get();
         $results = $area->getResultArray();
@@ -291,7 +301,10 @@ class Home extends BaseController
             'data' => $result,
             'error' => null,
             'search' => $search,
-            'areaData' => $areaData 
+            'jenis_survey' => $jenis_survey,
+            'date_from' => $date_from,
+            'date_to' => $date_to,
+            'areaData' => $areaData
         ]);
     }
 

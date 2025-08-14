@@ -173,7 +173,7 @@
 
 <div class="modal fade" id="templateFilter" tabindex="-1" aria-labelledby="templateFilterLabel" aria-hidden="true">
   <div class="modal-dialog">
-    <form method="get" action="<?= route_to('export_template_hje') ?>">
+    <form method="get" action="">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="templateModalLabel">Jenis Survey</h5>
@@ -183,10 +183,10 @@
           <div class="row">
             <div class="form-group">
               <select name="jenis_survey" id="jenis_survey" class="form-select border border-secondary rounded px-3 py-2">
-                <option disabled selected value="">-- Pilih Jenis Survey --</option>
-                <option value="All">All</option>
-                <option value="Retail">Retail</option>
-                <option value="Grosir">Grosir</option>
+                <option disabled selected value="" <?= empty($jenis_survey) ? 'selected' : '' ?>>-- Pilih Jenis Survey --</option>
+                <option value="All" <?= $jenis_survey === 'All' ? 'selected' : '' ?>>All</option>
+                <option value="Retail" <?= $jenis_survey === 'Retail' ? 'selected' : '' ?>>Retail</option>
+                <option value="Grosir" <?= $jenis_survey === 'Grosir' ? 'selected' : '' ?>>Grosir</option>
               </select>
             </div>
           </div>
@@ -195,9 +195,9 @@
             <div class="form-group">
               <label>Periode</label>
               <div class="d-flex align-items-center">
-                <input type="date" name="date_from" class="form-control me-2 border border-secondary rounded px-3 py-2">
+                <input type="date" name="date_from" class="form-control me-2 border border-secondary rounded px-3 py-2" value="<?= esc($date_from ?? '') ?>">
                 <span class="mx-1">-</span>
-                <input type="date" name="date_to" class="form-control ms-2 border border-secondary rounded px-3 py-2">
+                <input type="date" name="date_to" class="form-control ms-2 border border-secondary rounded px-3 py-2" value="<?= esc($date_to ?? '') ?>">
               </div>
             </div>
           </div>
@@ -219,7 +219,11 @@
               <h6 class="text-white text-capitalize mb-0">Hasil Survey HJE</h6>
 
               <form class="d-flex align-items-center" role="search" method="get">
-                <a href="<?= route_to('export_excel_hje') ?>" 
+                <a href="<?= route_to('export_hasil_survey') 
+                            . '?search=' . urlencode($search ?? '') 
+                            . '&jenis_survey=' . urlencode($jenis_survey ?? '') 
+                            . '&date_from=' . urlencode($date_from ?? '') 
+                            . '&date_to=' . urlencode($date_to ?? '') ?>"
                   class="text-white me-3" 
                   style="font-size: 1.4rem;" 
                   title="Export to Excel">
