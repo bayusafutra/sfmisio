@@ -723,6 +723,17 @@ class File extends Controller
             }
         }
 
+        $sheet->getStyle('B6:AZ7')->getAlignment()
+            ->setHorizontal(Alignment::HORIZONTAL_CENTER)
+            ->setVertical(Alignment::VERTICAL_CENTER)
+            ->setWrapText(true);
+
+        $sheet->getStyle('A1:AZ7')->getFont()->setBold(true);
+        $sheet->getColumnDimension('B')->setWidth(13);
+        $sheet->getColumnDimension('C')->setWidth(30);
+        $sheet->getColumnDimension('D')->setWidth(15);
+        $sheet->getColumnDimension('E')->setWidth(15);
+
         $writer = new Xlsx($spreadsheet);
 
         $filename = 'Survey_HJE_Nasional_'.$date_from.'_'.$date_to.'.xlsx';
