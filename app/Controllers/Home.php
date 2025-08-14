@@ -276,8 +276,15 @@ class Home extends BaseController
         }
 
         if (!empty($date_from) && !empty($date_to)) {
-            $hje_survey->where('hje_survey.created_at >=', $date_from)
-                    ->where('hje_survey.created_at <=', $date_to);
+            try {
+                $start = (new \DateTime($date_from))->setTime(0, 0, 0)->format('Y-m-d H:i:s');
+                $end = (new \DateTime($date_to))->setTime(23, 59, 59)->format('Y-m-d H:i:s');
+
+                $hje_survey->where('hje_survey.created_at >=', $start)
+                        ->where('hje_survey.created_at <=', $end);
+            } catch (\Exception $e) {
+                // Jika date tidak valid, skip filter
+            }
         }
 
         if (!empty($jenis_survey) && $jenis_survey !== 'All') {
@@ -289,6 +296,8 @@ class Home extends BaseController
 
         $area = $db->table('area')->select('regional_id, nama')->get();
         $results = $area->getResultArray();
+
+        $isEmpty = count($result) === 0;
 
         $areaData = [];
         foreach ($results as $row) {
@@ -304,7 +313,8 @@ class Home extends BaseController
             'jenis_survey' => $jenis_survey,
             'date_from' => $date_from,
             'date_to' => $date_to,
-            'areaData' => $areaData
+            'areaData' => $areaData,
+            'isEmpty'   => $isEmpty,
         ]);
     }
 

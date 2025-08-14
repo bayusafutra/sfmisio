@@ -265,48 +265,54 @@
                     <th class="text-secondary opacity-7"></th>
                   </tr>
                 </thead>
-                <tbody>
-                  <?php if (!empty($data)): ?>
-                    <?php foreach ($data as $row): ?>
-                      <tr>
-                        <td>
-                          <div class="d-flex px-2 py-1">
-                            <div>
-                              <img src="../assets/img/outlet-logo.png" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                <?php if ($isEmpty): ?>
+                    <div class="alert alert-warning text-center my-4" role="alert">
+                        Tidak ada data pada periode dan jenis survey yang dipilih.
+                    </div>
+                <?php else: ?>
+                  <tbody>
+                    <?php if (!empty($data)): ?>
+                      <?php foreach ($data as $row): ?>
+                        <tr>
+                          <td>
+                            <div class="d-flex px-2 py-1">
+                              <div>
+                                <img src="../assets/img/outlet-logo.png" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                              </div>
+                              <div class="d-flex flex-column justify-content-center">
+                                <p class="text-xs font-weight-bold mb-0"><?= esc($row['outlet_id']) ?></p>
+                              </div>
                             </div>
-                            <div class="d-flex flex-column justify-content-center">
-                              <p class="text-xs font-weight-bold mb-0"><?= esc($row['outlet_id']) ?></p>
+                          </td>
+                          <td class="align-left text-left text-sm">
+                            <div class="d-flex px-2 py-1">
+                              <div class="d-flex flex-column justify-content-center">
+                                <h6 class="mb-0 text-sm"><?= esc($row['nama']) ?></h6>
+                                <p class="text-xs text-secondary mb-0">Regional <?= esc($row['regional']) ?> || <?= esc($row['area']) ?></p>
+                              </div>
                             </div>
-                          </div>
-                        </td>
-                        <td class="align-left text-left text-sm">
-                          <div class="d-flex px-2 py-1">
-                            <div class="d-flex flex-column justify-content-center">
-                              <h6 class="mb-0 text-sm"><?= esc($row['nama']) ?></h6>
-                              <p class="text-xs text-secondary mb-0">Regional <?= esc($row['regional']) ?> || <?= esc($row['area']) ?></p>
-                            </div>
-                          </div>
-                        </td>
-                        <td>
-                          <p class="text-xs font-weight-bold mb-0"><?= esc($row['brand']) ?></p>
-                        </td>
-                        <td class="align-middle text-center text-sm">
-                          <p class="text-xs font-weight-bold mb-0"><?= esc($row['harga']) ?></p>
-                        </td>
-                        <td class="align-middle text-center">
-                          <span class="text-secondary text-xs font-weight-bold"><?= esc($row['week']) ?> (<?= esc($row['tahun']) ?>)</span>
-                        </td>
-                        <td class="align-middle">
-                          <a href="javascript:;" class="border border-secondary rounded px-3 py-2 text-secondary font-weight-bold text-xs" data-toggle="tooltip" data-original-title="Edit user">
-                            Edit
-                          </a>
-                        </td>
-                      </tr>
-                    <?php endforeach; ?>
-                    <?php else: ?>
-                      <tr><td colspan="5">Tidak ada data.</td></tr>
-                  <?php endif; ?>
-                </tbody>
+                          </td>
+                          <td>
+                            <p class="text-xs font-weight-bold mb-0"><?= esc($row['brand']) ?></p>
+                          </td>
+                          <td class="align-middle text-center text-sm">
+                            <p class="text-xs font-weight-bold mb-0"><?= esc($row['harga']) ?></p>
+                          </td>
+                          <td class="align-middle text-center">
+                            <span class="text-secondary text-xs font-weight-bold"><?= esc($row['week']) ?> (<?= esc($row['tahun']) ?>)</span>
+                          </td>
+                          <td class="align-middle">
+                            <a href="javascript:;" class="border border-secondary rounded px-3 py-2 text-secondary font-weight-bold text-xs" data-toggle="tooltip" data-original-title="Edit user">
+                              Edit
+                            </a>
+                          </td>
+                        </tr>
+                      <?php endforeach; ?>
+                      <?php else: ?>
+                        <tr><td colspan="5">Tidak ada data.</td></tr>
+                    <?php endif; ?>
+                  </tbody>
+                <?php endif; ?>
               </table>
             </div>
           </div>
