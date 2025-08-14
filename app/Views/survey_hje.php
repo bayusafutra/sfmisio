@@ -64,15 +64,36 @@
           </div>
         </div>
       </div>
-      <div style="flex: 10.9">
-        <div class="card h-100">
+      <div style="flex: 5.4">
+        <div class="card h-100 me-2">
           <div class="card-body">
-            <label class="form-label">Upload Survey HJE</label>
+            <label class="form-label">Upload Survey Retail</label>
             <form method="post" action="<?= route_to('import_template_hje') ?>" enctype="multipart/form-data">
               <?= csrf_field() ?>
               <div class="row align-items-center px-3">
-                <div class="border border-secondary rounded py-2 col-11">
+                <div class="border border-secondary rounded py-2 col-10">
                   <input type="file" name="excel_file" accept=".xlsx" style="border:none; padding:0; width:auto;" required>
+                </div>
+                <div class="col-1">
+                  <button type="submit" class="btn btn-success">Submit</button>
+                </div>
+              </div>
+              <?php if (session()->getFlashdata('error')): ?>
+                <label style="color: red;"><?= session()->getFlashdata('error') ?></label>
+              <?php endif; ?>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div style="flex: 5.45">
+        <div class="card h-100">
+          <div class="card-body">
+            <label class="form-label">Upload Suvey Grosir</label>
+            <form method="post" action="<?= route_to('import_template_hje_grosir') ?>" enctype="multipart/form-data">
+              <?= csrf_field() ?>
+              <div class="row align-items-center px-3">
+                <div class="border border-secondary rounded py-2 col-10">
+                  <input type="file" name="excel_file_grosir" accept=".xlsx" style="border:none; padding:0; width:auto;" required>
                 </div>
                 <div class="col-1">
                   <button type="submit" class="btn btn-success">Submit</button>
@@ -93,37 +114,53 @@
     <form method="get" action="<?= route_to('export_template_hje') ?>">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="templateModalLabel">Pilih Regional</h5>
+          <h5 class="modal-title" id="templateModalLabel">Template Survey</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
         <div class="modal-body">
           <div class="row">
             <div class="form-group">
-              <select name="regional" id="regional" class="form-select border border-secondary rounded px-3 py-2" required>
-                <option disabled selected value="">-- Pilih Region --</option>
-                <option value="1">Region 1</option>
-                <option value="2">Region 2</option>
-                <option value="3">Region 3</option>
-                <option value="4">Region 4</option>
-                <option value="5">Region 5</option>
-                <option value="6">Region 6</option>
+              <select name="janis_survey" id="jenis_survey" class="form-select border border-secondary rounded px-3 py-2" required>
+                <option disabled selected value="">-- Pilih Survey --</option>
+                <option value="Retail">Retail</option>
+                <option value="Grosir">Grosir</option>
               </select>
             </div>
           </div>
           <br>
-          <div class="row">
-            <div class="form-group">
-              <select name="area" id="area" class="form-select border border-secondary rounded px-3 py-2" required>
-                <option disabled selected value="">-- Pilih Area --</option>
-              </select>
+          <div id="region-container">
+            <div class="row">
+              <div class="form-group">
+                <select name="regional" id="regional" class="form-select border border-secondary rounded px-3 py-2" required>
+                  <option disabled selected value="">-- Pilih Region --</option>
+                  <option value="1">Region 1</option>
+                  <option value="2">Region 2</option>
+                  <option value="3">Region 3</option>
+                  <option value="4">Region 4</option>
+                  <option value="5">Region 5</option>
+                  <option value="6">Region 6</option>
+                </select>
+              </div>
             </div>
+            <br>
           </div>
-          <br>
-          <div class="row">
-            <div class="form-group input-group input-group-outline">
-              <label class="form-label">Week</label>
+          <div id="area-container">
+            <div class="row">
+              <div class="form-group">
+                <select name="area" id="area" class="form-select border border-secondary rounded px-3 py-2" required>
+                  <option disabled selected value="">-- Pilih Area --</option>
+                </select>
+              </div>
+            </div>
+            <br>
+          </div>
+          <div id="week-container">
+            <div class="row">
+              <div class="form-group input-group input-group-outline">
+                <label class="form-label">Week</label>
                 <input type="number" class="form-control" name="week" id="week" required>
               </div>
+            </div>
           </div>
         </div>
         <div class="modal-footer">
@@ -141,14 +178,29 @@
           <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
             <div class="bg-gradient-dark shadow-dark border-radius-lg pt-4 pb-3 d-flex justify-content-between align-items-center px-3">
               <h6 class="text-white text-capitalize mb-0">Hasil Survey HJE</h6>
-              <form class="d-flex" role="search" method="get">
+
+              <form class="d-flex align-items-center" role="search" method="get">
+                <a href="<?= route_to('export_excel_hje') ?>" 
+                  class="text-white me-3" 
+                  style="font-size: 1.4rem;" 
+                  title="Export to Excel">
+                  <i class="fas fa-file-excel"></i>
+                </a>
+                <a href="#" 
+                  data-bs-toggle="modal" 
+                  data-bs-target="#templateModal" 
+                  class="text-white me-3" 
+                  style="font-size: 1.4rem;" 
+                  title="Filter">
+                  <i class="fas fa-filter"></i>
+                </a>
                 <input 
                   name="search"
                   type="search" 
                   placeholder="Search..." 
                   aria-label="Search"
                   value="<?= esc($search ?? '') ?>"
-                  class="form-control form-control-sm ms-2"
+                  class="form-control form-control-sm"
                   style="max-width: 200px; 
                         color: white; 
                         border: 1px solid white; 
@@ -241,6 +293,58 @@
     }
   });
 </script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const jenisSurvey = document.getElementById('jenis_survey');
+    const regionContainer = document.getElementById('region-container');
+    const areaContainer = document.getElementById('area-container');
+    const weekContainer = document.getElementById('week-container');
+
+    const regionalSelect = document.getElementById('regional');
+    const areaSelect = document.getElementById('area');
+    const weekInput = document.getElementById('week');
+
+    function toggleFields() {
+      const selected = jenisSurvey.value;
+
+      if (selected === '') {
+        regionContainer.style.display = 'none';
+        areaContainer.style.display = 'none';
+        weekContainer.style.display = 'none';
+
+        regionalSelect.removeAttribute('required');
+        areaSelect.removeAttribute('required');
+        weekInput.removeAttribute('required');
+      }
+      else if (selected === 'Grosir') {
+        regionContainer.style.display = 'block';
+        areaContainer.style.display = 'none';
+        weekContainer.style.display = 'block';
+
+        regionalSelect.setAttribute('required', 'required');
+        areaSelect.removeAttribute('required');
+        weekInput.setAttribute('required', 'required');
+      }
+      else if (selected === 'Retail') {
+        regionContainer.style.display = 'block';
+        areaContainer.style.display = 'block';
+        weekContainer.style.display = 'block';
+
+        regionalSelect.setAttribute('required', 'required');
+        areaSelect.setAttribute('required', 'required');
+        weekInput.setAttribute('required', 'required');
+      }
+    }
+
+    // Initial on load
+    toggleFields();
+
+    // On change
+    jenisSurvey.addEventListener('change', toggleFields);
+  });
+</script>
+
 <?= $this->endSection() ?>
 
 
