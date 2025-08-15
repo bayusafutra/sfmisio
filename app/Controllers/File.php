@@ -432,13 +432,12 @@ class File extends Controller
 
         ini_set('max_execution_time', 300); // 5 menit
 
-        $spreadsheet = IOFactory::load($file->getTempName());
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($file->getTempName());
         $sheet = $spreadsheet->getActiveSheet();
-        $db = Database::connect();
+        $db = \Config\Database::connect();
 
-        // Ambil metadata
-        $week = $sheet->getCell('C4')->getValue();
-        $area = $sheet->getCell('C3')->getValue();
+        $week     = $sheet->getCell('C4')->getValue();
+        $area     = $sheet->getCell('C3')->getValue();
         $regional = $sheet->getCell('C2')->getValue();
 
         if (empty($week) || empty($area) || empty($regional)) {
@@ -446,30 +445,29 @@ class File extends Controller
             return redirect()->route('index_hje')->withInput();
         }
 
-        $header1 = [];
-        $header2 = [];
-        foreach ($sheet->getColumnIterator() as $col) {
-            $colIndex = $col->getColumnIndex();
-            $header1[] = $sheet->getCell($colIndex . '6')->getValue();
-            $header2[] = $sheet->getCell($colIndex . '7')->getValue();
-        }
-
         $brandColumns = [];
-        $lastJenisProduk = '';
-        foreach ($header1 as $i => $h1) {
-            $h2 = $header2[$i] ?? '';
-            $jenisProduk = trim($h1);
-            $brand = trim($h2);
 
-            if ($jenisProduk !== '') {
-                $lastJenisProduk = $jenisProduk;
-            }
+        foreach ($sheet->getColumnIterator() as $col) {
+            $colIndex  = $col->getColumnIndex();
+            $colNumber = Coordinate::columnIndexFromString($colIndex);
 
-            if ($lastJenisProduk !== '' && $brand !== '') {
-                $brandColumns[$i] = [
-                    'jenis_produk' => $lastJenisProduk,
-                    'brand'        => $brand,
-                ];
+            $brand = trim($sheet->getCell($colIndex . '7')->getValue());
+
+            if ($brand) {
+                $brandRow = $db->table('brand')
+                    ->select('kategori')
+                    ->where('nama', $brand)
+                    ->get()
+                    ->getRow();
+
+                if ($brandRow) {
+                    $brandColumns[$colNumber - 1] = [
+                        'jenis_produk' => $brandRow->kategori,
+                        'brand'        => $brand,
+                    ];
+                } else {
+                    log_message('warning', "Brand not found in DB: $brand");
+                }
             }
         }
 
@@ -487,9 +485,9 @@ class File extends Controller
             }
 
             $outletId = trim($row[2] ?? '');
-            $nama = trim($row[3] ?? '');
-            $rayon = trim($row[1] ?? '');
-            $zona = trim($row[4] ?? '');
+            $nama     = trim($row[3] ?? '');
+            $rayon    = trim($row[1] ?? '');
+            $zona     = trim($row[4] ?? '');
 
             if (!$outletId) {
                 continue;
@@ -510,10 +508,9 @@ class File extends Controller
         }
 
         $db->transStart();
-
         $db->table('hje_survey')->insertBatch($surveyData);
-
         $firstId = $db->insertID();
+
         $priceData = [];
 
         foreach ($surveyIndexToOutlet as $i => $rowIndex) {
@@ -559,7 +556,7 @@ class File extends Controller
             return $this->response->setJSON(['error' => 'Invalid file upload']);
         }
 
-        ini_set('max_execution_time', 300); // 5 menit
+        ini_set('max_execution_time', 300);
 
         $spreadsheet = IOFactory::load($file->getTempName());
         $sheet = $spreadsheet->getActiveSheet();
@@ -680,8 +677,11 @@ class File extends Controller
     public function export_hasil_survey()
     {
         $request = \Config\Services::request();
+        $db = \Config\Database::connect();
 
-        $spreadsheet = new Spreadsheet();
+        $jenis_survey = $request->getGet('jenis_survey');
+
+        $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
 
         $date_from = $request->getGet('date_from');
@@ -698,49 +698,99 @@ class File extends Controller
         $sheet->mergeCells('D6:D7'); 
         $sheet->setCellValue('E6', 'N OUTLET HJE TERBANYAK'); 
         $sheet->mergeCells('E6:E7');
-        
+
         if ($date_from && $date_to) {
             $start = new \DateTime($date_from);
             $end = new \DateTime($date_to);
             $end->modify('first day of next month');
-
             $interval = new \DateInterval('P1M');
             $period = new \DatePeriod($start, $interval, $end);
-
             $columnIndex = 6;
+            $monthMap = [];
 
             foreach ($period as $month) {
+                $monthKey = $month->format('Y-m');
                 $startCol = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($columnIndex);
                 $endCol = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($columnIndex + 1);
-
                 $sheet->mergeCells("{$startCol}6:{$endCol}6");
                 $sheet->setCellValue("{$startCol}6", strtoupper($month->format('F Y')));
-
                 $sheet->setCellValue("{$startCol}7", 'HARGA');
                 $sheet->setCellValue("{$endCol}7", '%');
-
+                $monthMap[$monthKey] = [$startCol, $endCol, $month->format('Y'), $month->format('n')];
                 $columnIndex += 2;
+            }
+
+            $brands = $db->query("
+                SELECT DISTINCT brand, jenis_produk
+                FROM hje_price
+                ORDER BY jenis_produk, brand
+            ")->getResult();
+
+            $row = 8;
+
+            foreach ($brands as $brand) {
+                $sheet->setCellValue("B{$row}", $brand->jenis_produk);
+                $sheet->setCellValue("C{$row}", $brand->brand);
+
+                $totalOutletResult = $db->query("
+                    SELECT COUNT(DISTINCT s.outlet_id) AS total
+                    FROM hje_price p
+                    JOIN hje_survey s ON p.hje_survey_id = s.id
+                    WHERE p.brand = ?
+                ", [$brand->brand])->getRow();
+                $totalOutlet = $totalOutletResult ? $totalOutletResult->total : 0;
+                $sheet->setCellValue("D{$row}", $totalOutlet);
+
+                $outletMaxTotal = 0;
+
+                foreach ($monthMap as $monthKey => [$colHarga, $colPersen, $year, $monthNum]) {
+                    $data = $db->query("
+                        SELECT p.harga, COUNT(DISTINCT s.outlet_id) AS jumlah
+                        FROM hje_price p
+                        JOIN hje_survey s ON p.hje_survey_id = s.id
+                        WHERE p.brand = ?
+                        AND YEAR(s.created_at) = ?
+                        AND MONTH(s.created_at) = ?
+                        GROUP BY p.harga
+                        ORDER BY jumlah DESC
+                        LIMIT 1
+                    ", [$brand->brand, $year, $monthNum])->getRow();
+
+                    if ($data) {
+                        $harga = $data->harga;
+                        $jumlah = $data->jumlah;
+                        $persen = $totalOutlet > 0 ? ($jumlah / $totalOutlet) * 100 : 0;
+
+                        $sheet->setCellValue("{$colHarga}{$row}", $harga);
+                        $sheet->setCellValue("{$colPersen}{$row}", round($persen, 2));
+                        $outletMaxTotal += $jumlah;
+                    } else {
+                        $sheet->setCellValue("{$colHarga}{$row}", '-');
+                        $sheet->setCellValue("{$colPersen}{$row}", '-');
+                    }
+                }
+
+                $sheet->setCellValue("E{$row}", $outletMaxTotal);
+                $row++;
             }
         }
 
         $sheet->getStyle('B6:AZ7')->getAlignment()
-            ->setHorizontal(Alignment::HORIZONTAL_CENTER)
-            ->setVertical(Alignment::VERTICAL_CENTER)
+            ->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER)
+            ->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER)
             ->setWrapText(true);
-
         $sheet->getStyle('A1:AZ7')->getFont()->setBold(true);
         $sheet->getColumnDimension('B')->setWidth(13);
         $sheet->getColumnDimension('C')->setWidth(30);
-        $sheet->getColumnDimension('D')->setWidth(15);
-        $sheet->getColumnDimension('E')->setWidth(15);
+        $sheet->getColumnDimension('D')->setWidth(20);
+        $sheet->getColumnDimension('E')->setWidth(25);
 
-        $writer = new Xlsx($spreadsheet);
+        $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
+        $filename = 'Survey_HJE_Nasional_' . $date_from . '_' . $date_to . '.xlsx';
 
-        $filename = 'Survey_HJE_Nasional_'.$date_from.'_'.$date_to.'.xlsx';
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header("Content-Disposition: attachment; filename=\"$filename\"");
         header('Cache-Control: max-age=0');
-
         $writer->save('php://output');
         exit;
     }

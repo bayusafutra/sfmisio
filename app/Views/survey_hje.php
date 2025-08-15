@@ -120,7 +120,7 @@
         <div class="modal-body">
           <div class="row">
             <div class="form-group">
-              <select name="janis_survey" id="jenis_survey" class="form-select border border-secondary rounded px-3 py-2" required>
+              <select name="jenis_survey" id="jenis_survey" class="form-select border border-secondary rounded px-3 py-2" required>
                 <option disabled selected value="">-- Pilih Survey --</option>
                 <option value="Retail">Retail</option>
                 <option value="Grosir">Grosir</option>
