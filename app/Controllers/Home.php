@@ -123,7 +123,6 @@ class Home extends BaseController
 
             $data['harga_terbanyak_brand'] = [['brand' => $filter_brand, 'harga' => '-', 'jumlah' => '-']] + $query3->getResultArray();
         } else {
-            // query original yang menampilkan semua brand
             $query3 = $db->query("
                 SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
                     SELECT brand, harga, COUNT(*) AS jumlah

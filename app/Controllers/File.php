@@ -679,14 +679,13 @@ class File extends Controller
         $request = \Config\Services::request();
         $db = \Config\Database::connect();
 
-        $jenis_survey = $request->getGet('jenis_survey'); // "retail" atau "grosir"
+        $jenis_survey = $request->getGet('jenis_survey');
         $date_from = $request->getGet('date_from');
         $date_to = $request->getGet('date_to');
 
         $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
 
-        // Header
         $sheet->setCellValue('B2', 'SURVEY HJE BY CYCLE');
         $sheet->setCellValue('B4', 'Nasional');
         $sheet->setCellValue('B5', 'N Outlet Survey :');
@@ -722,7 +721,6 @@ class File extends Controller
                 $columnIndex += 2;
             }
 
-            // Ambil semua brand unik
             $brands = $db->query("
                 SELECT DISTINCT p.brand, p.jenis_produk
                 FROM hje_price p
@@ -737,7 +735,6 @@ class File extends Controller
                 $sheet->setCellValue("B{$row}", $brand->jenis_produk);
                 $sheet->setCellValue("C{$row}", $brand->brand);
 
-                // Total Outlet Survey HJE
                 $totalOutletResult = $db->query("
                     SELECT COUNT(DISTINCT s.outlet_id) AS total
                     FROM hje_price p
@@ -749,7 +746,6 @@ class File extends Controller
 
                 $outletMaxTotal = 0;
 
-                // Per bulan
                 foreach ($monthMap as $monthKey => [$colHarga, $colPersen, $year, $monthNum]) {
                     $data = $db->query("
                         SELECT p.harga, COUNT(DISTINCT s.outlet_id) AS jumlah
