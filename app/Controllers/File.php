@@ -679,32 +679,34 @@ class File extends Controller
         $request = \Config\Services::request();
         $db = \Config\Database::connect();
 
-        $jenis_survey = $request->getGet('jenis_survey');
+        $jenis_survey = $request->getGet('jenis_survey'); // "retail" atau "grosir"
+        $date_from = $request->getGet('date_from');
+        $date_to = $request->getGet('date_to');
 
         $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
 
-        $date_from = $request->getGet('date_from');
-        $date_to = $request->getGet('date_to');
-
-        $sheet->setCellValue('B2', 'SURVEY HJE BY CYCLE'); 
-        $sheet->setCellValue('B4', 'Nasional'); 
-        $sheet->setCellValue('B5', 'N Outlet Survey :'); 
-        $sheet->setCellValue('B6', 'CATEGORY'); 
-        $sheet->mergeCells('B6:B7'); 
-        $sheet->setCellValue('C6', 'BRAND'); 
-        $sheet->mergeCells('C6:C7'); 
-        $sheet->setCellValue('D6', 'N OUTLET SURVEY HJE'); 
-        $sheet->mergeCells('D6:D7'); 
-        $sheet->setCellValue('E6', 'N OUTLET HJE TERBANYAK'); 
+        // Header
+        $sheet->setCellValue('B2', 'SURVEY HJE BY CYCLE');
+        $sheet->setCellValue('B4', 'Nasional');
+        $sheet->setCellValue('B5', 'N Outlet Survey :');
+        $sheet->setCellValue('B6', 'CATEGORY');
+        $sheet->mergeCells('B6:B7');
+        $sheet->setCellValue('C6', 'BRAND');
+        $sheet->mergeCells('C6:C7');
+        $sheet->setCellValue('D6', 'N OUTLET SURVEY HJE');
+        $sheet->mergeCells('D6:D7');
+        $sheet->setCellValue('E6', 'N OUTLET HJE TERBANYAK');
         $sheet->mergeCells('E6:E7');
 
         if ($date_from && $date_to) {
             $start = new \DateTime($date_from);
             $end = new \DateTime($date_to);
             $end->modify('first day of next month');
+
             $interval = new \DateInterval('P1M');
             $period = new \DatePeriod($start, $interval, $end);
+
             $columnIndex = 6;
             $monthMap = [];
 
@@ -720,11 +722,14 @@ class File extends Controller
                 $columnIndex += 2;
             }
 
+            // Ambil semua brand unik
             $brands = $db->query("
-                SELECT DISTINCT brand, jenis_produk
-                FROM hje_price
-                ORDER BY jenis_produk, brand
-            ")->getResult();
+                SELECT DISTINCT p.brand, p.jenis_produk
+                FROM hje_price p
+                JOIN hje_survey s ON p.hje_survey_id = s.id
+                WHERE s.jenis = ?
+                ORDER BY p.jenis_produk, p.brand
+            ", [$jenis_survey])->getResult();
 
             $row = 8;
 
@@ -732,17 +737,19 @@ class File extends Controller
                 $sheet->setCellValue("B{$row}", $brand->jenis_produk);
                 $sheet->setCellValue("C{$row}", $brand->brand);
 
+                // Total Outlet Survey HJE
                 $totalOutletResult = $db->query("
                     SELECT COUNT(DISTINCT s.outlet_id) AS total
                     FROM hje_price p
                     JOIN hje_survey s ON p.hje_survey_id = s.id
-                    WHERE p.brand = ?
-                ", [$brand->brand])->getRow();
+                    WHERE p.brand = ? AND s.jenis = ?
+                ", [$brand->brand, $jenis_survey])->getRow();
                 $totalOutlet = $totalOutletResult ? $totalOutletResult->total : 0;
                 $sheet->setCellValue("D{$row}", $totalOutlet);
 
                 $outletMaxTotal = 0;
 
+                // Per bulan
                 foreach ($monthMap as $monthKey => [$colHarga, $colPersen, $year, $monthNum]) {
                     $data = $db->query("
                         SELECT p.harga, COUNT(DISTINCT s.outlet_id) AS jumlah
@@ -751,10 +758,11 @@ class File extends Controller
                         WHERE p.brand = ?
                         AND YEAR(s.created_at) = ?
                         AND MONTH(s.created_at) = ?
+                        AND s.jenis = ?
                         GROUP BY p.harga
                         ORDER BY jumlah DESC
                         LIMIT 1
-                    ", [$brand->brand, $year, $monthNum])->getRow();
+                    ", [$brand->brand, $year, $monthNum, $jenis_survey])->getRow();
 
                     if ($data) {
                         $harga = $data->harga;
@@ -779,6 +787,7 @@ class File extends Controller
             ->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER)
             ->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER)
             ->setWrapText(true);
+
         $sheet->getStyle('A1:AZ7')->getFont()->setBold(true);
         $sheet->getColumnDimension('B')->setWidth(13);
         $sheet->getColumnDimension('C')->setWidth(30);
@@ -786,7 +795,7 @@ class File extends Controller
         $sheet->getColumnDimension('E')->setWidth(25);
 
         $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
-        $filename = 'Survey_HJE_Nasional_' . $date_from . '_' . $date_to . '.xlsx';
+        $filename = 'Survey_HJE_Nasional_' . $jenis_survey . '_' . $date_from . '_' . $date_to . '.xlsx';
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header("Content-Disposition: attachment; filename=\"$filename\"");
