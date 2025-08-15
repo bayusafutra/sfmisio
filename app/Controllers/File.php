@@ -430,7 +430,7 @@ class File extends Controller
             return $this->response->setJSON(['error' => 'Invalid file upload']);
         }
 
-        ini_set('max_execution_time', 300); // 5 menit
+        ini_set('max_execution_time', 300);
 
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($file->getTempName());
         $sheet = $spreadsheet->getActiveSheet();

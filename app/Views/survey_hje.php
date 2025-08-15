@@ -386,10 +386,8 @@
       }
     }
 
-    // Initial on load
     toggleFields();
 
-    // On change
     jenisSurvey.addEventListener('change', toggleFields);
   });
 </script>
