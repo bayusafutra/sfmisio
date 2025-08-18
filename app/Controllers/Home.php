@@ -67,13 +67,21 @@ class Home extends BaseController
         $db = \Config\Database::connect();
 
         $filter_brand = $this->request->getGet('filter_brand');
-        $data['filter_brand'] = $filter_brand;
+        $filter_kategori = $this->request->getGet('filter_kategori');
 
-        if ($filter_brand) {
+        $data['filter_brand'] = $filter_brand;
+        $data['filter_kategori'] = $filter_kategori;
+
+        if ($filter_brand || $filter_kategori) {
             $builder = $db->table('hje_price hp');
             $builder->join('hje_survey hs', 'hp.hje_survey_id = hs.id');
             $builder->select('COUNT(DISTINCT hs.outlet_id) as total_outlet');
-            $builder->where('hp.brand', $filter_brand);
+            if ($filter_brand) {
+                $builder->where('hp.brand', $filter_brand);
+            }
+            if ($filter_kategori) {
+                $builder->where('hp.jenis_produk', $filter_kategori);
+            }
             $query1 = $builder->get();
         } else {
             $builder = $db->table('hje_survey');
@@ -83,23 +91,34 @@ class Home extends BaseController
         $data['total_outlet'] = $query1->getRow()->total_outlet;
 
         if ($filter_brand) {
-            $data['total_brand'] = 1; 
+            $data['total_brand'] = 1;
         } else {
             $builder = $db->table('hje_price');
             $builder->select('COUNT(DISTINCT brand) as total_brand');
+            if ($filter_kategori) {
+                $builder->where('jenis_produk', $filter_kategori);
+            }
             $query2 = $builder->get();
             $data['total_brand'] = $query2->getRow()->total_brand;
         }
 
-        if ($filter_brand) {
-            $query2 = $db->query("
+        if ($filter_brand || $filter_kategori) {
+            $sql = "
                 SELECT harga, COUNT(*) AS jumlah
                 FROM hje_price
-                WHERE brand = ?
-                GROUP BY harga
-                ORDER BY jumlah DESC
-                LIMIT 5
-            ", [$filter_brand]);
+                WHERE 1=1
+            ";
+            $params = [];
+            if ($filter_brand) {
+                $sql .= " AND brand = ?";
+                $params[] = $filter_brand;
+            }
+            if ($filter_kategori) {
+                $sql .= " AND jenis_produk = ?";
+                $params[] = $filter_kategori;
+            }
+            $sql .= " GROUP BY harga ORDER BY jumlah DESC LIMIT 5";
+            $query2 = $db->query($sql, $params);
         } else {
             $query2 = $db->query("
                 SELECT harga, COUNT(*) AS jumlah
@@ -112,21 +131,25 @@ class Home extends BaseController
         $data['harga_terbanyak_nasional'] = $query2->getResultArray();
 
         if ($filter_brand) {
-            $query3 = $db->query("
+            $sql = "
                 SELECT harga, COUNT(*) AS jumlah
                 FROM hje_price
                 WHERE brand = ?
-                GROUP BY harga
-                ORDER BY jumlah DESC
-                LIMIT 5
-            ", [$filter_brand]);
-
-            $data['harga_terbanyak_brand'] = [['brand' => $filter_brand, 'harga' => '-', 'jumlah' => '-']] + $query3->getResultArray();
+            ";
+            $params = [$filter_brand];
+            if ($filter_kategori) {
+                $sql .= " AND jenis_produk = ?";
+                $params[] = $filter_kategori;
+            }
+            $sql .= " GROUP BY harga ORDER BY jumlah DESC LIMIT 5";
+            $query3 = $db->query($sql, $params);
+            $data['harga_terbanyak_brand'] = $query3->getResultArray();
         } else {
             $query3 = $db->query("
                 SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
                     SELECT brand, harga, COUNT(*) AS jumlah
                     FROM hje_price
+                    " . ($filter_kategori ? "WHERE jenis_produk = ?" : "") . "
                     GROUP BY brand, harga
                 ) AS hp1
                 INNER JOIN (
@@ -134,24 +157,37 @@ class Home extends BaseController
                     FROM (
                         SELECT brand, harga, COUNT(*) AS jumlah
                         FROM hje_price
+                        " . ($filter_kategori ? "WHERE jenis_produk = ?" : "") . "
                         GROUP BY brand, harga
                     ) AS sub
                     GROUP BY brand
                 ) AS hp2
                 ON hp1.brand = hp2.brand AND hp1.jumlah = hp2.max_jumlah
                 ORDER BY hp1.brand ASC
-            ");
+            ", $filter_kategori ? [$filter_kategori, $filter_kategori] : []);
             $data['harga_terbanyak_brand'] = $query3->getResultArray();
         }
 
-        if ($filter_brand) {
+        if ($filter_brand || $filter_kategori) {
+            $where = "";
+            $params = [];
+
+            if ($filter_brand) {
+                $where .= " AND hp.brand = ?";
+                $params[] = $filter_brand;
+            }
+            if ($filter_kategori) {
+                $where .= " AND hp.jenis_produk = ?";
+                $params[] = $filter_kategori;
+            }
+
             $query4 = $db->query("
                 SELECT hp1.regional, hp1.harga, hp1.jumlah
                 FROM (
                     SELECT hs.regional, hp.harga, COUNT(*) AS jumlah
                     FROM hje_price hp
                     JOIN hje_survey hs ON hp.hje_survey_id = hs.id
-                    WHERE hp.brand = ?
+                    WHERE 1=1 $where
                     GROUP BY hs.regional, hp.harga
                 ) AS hp1
                 INNER JOIN (
@@ -160,14 +196,14 @@ class Home extends BaseController
                         SELECT hs.regional, hp.harga, COUNT(*) AS jumlah
                         FROM hje_price hp
                         JOIN hje_survey hs ON hp.hje_survey_id = hs.id
-                        WHERE hp.brand = ?
+                        WHERE 1=1 $where
                         GROUP BY hs.regional, hp.harga
                     ) AS sub
                     GROUP BY regional
                 ) AS hp2
                 ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
                 ORDER BY hp1.regional ASC
-            ", [$filter_brand, $filter_brand]);
+            ", array_merge($params, $params));
         } else {
             $query4 = $db->query("
                 SELECT hp1.regional, hp1.harga, hp1.jumlah
@@ -193,8 +229,16 @@ class Home extends BaseController
         }
         $data['harga_terbanyak_reg'] = $query4->getResultArray();
 
-        $list_brand = $db->query("SELECT DISTINCT brand FROM hje_price ORDER BY brand ASC")->getResultArray();
+        if ($filter_kategori) {
+            $list_brand = $db->query("SELECT DISTINCT brand FROM hje_price WHERE jenis_produk = ? ORDER BY brand ASC", [$filter_kategori])->getResultArray();
+        } else {
+            $list_brand = $db->query("SELECT DISTINCT brand FROM hje_price ORDER BY brand ASC")->getResultArray();
+        }
         $data['list_brand'] = $list_brand;
+
+        // List Kategori (semua)
+        $list_kategori = $db->query("SELECT DISTINCT jenis_produk FROM hje_price ORDER BY jenis_produk ASC")->getResultArray();
+        $data['list_kategori'] = $list_kategori;
 
         return view('dashboard_hje', $data);
     }

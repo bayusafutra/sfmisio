@@ -59,16 +59,26 @@
       <div class="col-12">
         <div class="card h-100">
           <div class="card-header p-3">
-            <p class="text-bold mb-2 text-capitalize">Filter by Brand:</p>
+            <p class="text-bold mb-0 text-capitalize">Filter by:</p>
             <div class="row g-2">
-              <div class="col-md-10 col-12">
-                <select name="filter_brand" id="filter_brand" class="form-select border border-secondary rounded" style="height: 40px;">
-                  <option value="">-- Pilih Brand --</option>
+              <div class="col-md-5 col-12">
+                <select name="filter_kategori" id="filter_kategori" class="form-select select2-no-search" style="width: 100%;">
+                  <option value="">-- Kategori --</option>
+                  <?php foreach ($list_kategori as $kategori): ?>
+                    <option value="<?= $kategori['jenis_produk'] ?>" <?= ($kategori['jenis_produk'] == $filter_kategori) ? 'selected' : '' ?>>
+                      <?= $kategori['jenis_produk'] ?>
+                    </option>
+                  <?php endforeach; ?>
+                </select>
+              </div>
+              <div class="col-md-5 col-12">
+                <select name="filter_brand" id="filter_brand" class="form-select select2" style="width: 100%;">
+                  <option value="">-- Brand --</option>
                   <?php foreach ($list_brand as $brand): ?>
-                <option value="<?= $brand['brand'] ?>" <?= ($brand['brand'] == $filter_brand) ? 'selected' : '' ?>>
-                  <?= $brand['brand'] ?>
-                </option>
-              <?php endforeach; ?>
+                    <option value="<?= $brand['brand'] ?>" <?= ($brand['brand'] == $filter_brand) ? 'selected' : '' ?>>
+                      <?= $brand['brand'] ?>
+                    </option>
+                  <?php endforeach; ?>
                 </select>
               </div>
               <div class="col-md-2 col-12">
@@ -318,6 +328,22 @@
         }
       }
     }
+  });
+</script>
+
+<script>
+  $(document).ready(function() {
+    $('#filter_brand').select2({
+      placeholder: "-- Brand --",
+      allowClear: true,
+      width: '100%'
+    });
+
+    $('#filter_kategori').select2({
+      placeholder: "-- Kategori --",
+      minimumResultsForSearch: Infinity,
+      width: 'resolve'
+    });
   });
 </script>
 <?= $this->endSection() ?>
