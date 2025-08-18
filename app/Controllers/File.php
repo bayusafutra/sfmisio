@@ -38,8 +38,10 @@ class File extends Controller
         $area = $request->getGet('area');
         $week = $request->getGet('week');
 
-        if($jenis_survey == 'Retail')
-        {
+        if ($jenis_survey == 'Retail') {
+            $spreadsheet = new Spreadsheet();
+            $sheet = $spreadsheet->getActiveSheet();
+
             $sheet->setCellValue('A1', 'SURVEY HJE RETAIL BY RAYON');
             $sheet->setCellValue('A2', 'Regional :');
             $sheet->mergeCells('A2:B2');
@@ -62,126 +64,47 @@ class File extends Controller
             $sheet->setCellValue('E6', 'ZONA');
             $sheet->mergeCells('E6:E7');
 
-            $sheet->setCellValue('F6', 'SKM HT');
-            $sheet->mergeCells('F6:AP6');
-            $sheet->setCellValue('F7', 'AG 12');
-            $sheet->setCellValue('G7', 'AL 12');
-            $sheet->setCellValue('H7', 'MA 12');
-            $sheet->setCellValue('I7', 'WA 12');
-            $sheet->setCellValue('J7', 'WA 16');
-            $sheet->setCellValue('K7', 'WD 12');
-            $sheet->setCellValue('L7', 'WD 16');
-            $sheet->setCellValue('M7', 'Ares Filter 12');
-            $sheet->setCellValue('N7', 'Armour Filter 12');
-            $sheet->setCellValue('O7', 'Aroma Bold 12');
-            $sheet->setCellValue('P7', 'Crystal 16');
-            $sheet->setCellValue('Q7', 'Crystal Latte 12');
-            $sheet->setCellValue('R7', 'Djarum Super 12');
-            $sheet->setCellValue('S7', 'DJSP 12');
-            $sheet->setCellValue('T7', 'DJSP 16');
-            $sheet->setCellValue('U7', 'DSS MF Edisi Bintang 12');
-            $sheet->setCellValue('V7', 'Gajah Baru 12');
-            $sheet->setCellValue('W7', 'Galang Baru 12');
-            $sheet->setCellValue('X7', 'GG International 12');
-            $sheet->setCellValue('Y7', 'GG Signature 12');
-            $sheet->setCellValue('Z7', 'GG Surya 12');
-            $sheet->setCellValue('AA7', 'GG Surya 16');
-            $sheet->setCellValue('AB7', 'GG Surya Coklat 12');
-            $sheet->setCellValue('AC7', 'GGS 12');
-            $sheet->setCellValue('AD7', 'Glory 16');
-            $sheet->setCellValue('AE7', 'Grendel 12');
-            $sheet->setCellValue('AF7', 'Grow Filter 12');
-            $sheet->setCellValue('AG7', 'Gudang Baru 16');
-            $sheet->setCellValue('AH7', 'HS');
-            $sheet->setCellValue('AI7', 'MGF 12');
-            $sheet->setCellValue('AJ7', 'On Bold');
-            $sheet->setCellValue('AK7', 'Raptor 12');
-            $sheet->setCellValue('AL7', 'Raptor Filter 12');
-            $sheet->setCellValue('AM7', 'Senior');
-            $sheet->setCellValue('AN7', 'Sergio');
-            $sheet->setCellValue('AO7', 'Sukun Executive');
-            $sheet->setCellValue('AP7', 'WIN Filter');
+            $db = db_connect();
 
-            $sheet->setCellValue('AQ6', 'SKM HT');
-            $sheet->mergeCells('AQ6:BZ6');
-            $sheet->setCellValue('AQ7', 'Actif MIL');
-            $sheet->setCellValue('AR7', 'DM 16');
-            $sheet->setCellValue('AS7', 'DMB 12');
-            $sheet->setCellValue('AT7', 'DMB 16');
-            $sheet->setCellValue('AU7', 'DMM 16');
-            $sheet->setCellValue('AV7', 'EB 12');
-            $sheet->setCellValue('AW7', 'EB 16');
-            $sheet->setCellValue('AX7', 'EM 12');
-            $sheet->setCellValue('AY7', 'EM 16');
-            $sheet->setCellValue('AZ7', 'EVO 12');
-            $sheet->setCellValue('BA7', 'EVO 16');
-            $sheet->setCellValue('BB7', 'EVO 16 SE');
-            $sheet->setCellValue('BC7', 'Aroma Mile');
-            $sheet->setCellValue('BD7', 'Camel Blue');
-            $sheet->setCellValue('BE7', 'Camel Menthol Option 12 Purple');
-            $sheet->setCellValue('BF7', 'Camel Purple 12');
-            $sheet->setCellValue('BG7', 'Class Mild 16');
-            $sheet->setCellValue('BH7', 'ESSE');
-            $sheet->setCellValue('BI7', 'Grow Mild');
-            $sheet->setCellValue('BJ7', 'Insta Mild 16');
-            $sheet->setCellValue('BK7', 'LA Berry');
-            $sheet->setCellValue('BL7', 'LA Bold 20');
-            $sheet->setCellValue('BM7', 'LA Ice Purple Boost 16');
-            $sheet->setCellValue('BN7', 'LA Lights 16');
-            $sheet->setCellValue('BO7', 'LA Mangga');
-            $sheet->setCellValue('BP7', 'LA Menthol');
-            $sheet->setCellValue('BQ7', 'LA Mild Menthol');
-            $sheet->setCellValue('BR7', 'Marcopolo Mild 16');
-            $sheet->setCellValue('BS7', 'MG Mild 16');
-            $sheet->setCellValue('BT7', 'Neslite');
-            $sheet->setCellValue('BU7', 'PRO Mild');
-            $sheet->setCellValue('BV7', 'Saat Mild');
-            $sheet->setCellValue('BW7', 'Sampoerna Mild 12');
-            $sheet->setCellValue('BX7', 'Sampoerna Mild 16');
-            $sheet->setCellValue('BY7', 'Ten Mild');
-            $sheet->setCellValue('BZ7', 'WIN Mild');
+            $query = $db->query("
+                SELECT nama, kategori, jenis 
+                FROM brand
+                ORDER BY 
+                    FIELD(kategori, 'SKM HT', 'SKM LT', 'SKT'),
+                    FIELD(jenis, 'wismilak', 'kompetitor'),
+                    nama ASC
+            ");
+            $brands = $query->getResultArray();
 
-            $sheet->setCellValue('CA6', 'SKT');
-            $sheet->mergeCells('CA6:DE6');
-            $sheet->setCellValue('CA7', 'GK 10');
-            $sheet->setCellValue('CB7', 'GK 12');
-            $sheet->setCellValue('CC7', 'GP 12');
-            $sheet->setCellValue('CD7', 'WA 12');
-            $sheet->setCellValue('CE7', 'WK HP 10');
-            $sheet->setCellValue('CF7', 'WK HP 12');
-            $sheet->setCellValue('CG7', 'WK SP 10');
-            $sheet->setCellValue('CH7', 'WK SP 12');
-            $sheet->setCellValue('CI7', 'WKSL 16');
-            $sheet->setCellValue('CJ7', 'WY 12');
-            $sheet->setCellValue('CK7', 'WY 16');
-            $sheet->setCellValue('CL7', 'WY HP 12');
-            $sheet->setCellValue('CM7', 'WY HP 16');
-            $sheet->setCellValue('CN7', '153 Kretek 12');
-            $sheet->setCellValue('CO7', '234 K');
-            $sheet->setCellValue('CP7', 'Alami Kretek');
-            $sheet->setCellValue('CQ7', 'Arja');
-            $sheet->setCellValue('CR7', 'Chief Kretek');
-            $sheet->setCellValue('CS7', 'DJ 76 Mangga');
-            $sheet->setCellValue('CT7', 'Djarum Coklat 12');
-            $sheet->setCellValue('CU7', 'Dji Sam Soe Kretek 12');
-            $sheet->setCellValue('CV7', 'Dji Sam Soe Super Premium 12');
-            $sheet->setCellValue('CW7', 'Envio 12');
-            $sheet->setCellValue('CX7', 'GG Merah 12');
-            $sheet->setCellValue('CY7', 'GGJ');
-            $sheet->setCellValue('CZ7', 'Juara Jambu');
-            $sheet->setCellValue('DA7', 'Mansion Kretek 12');
-            $sheet->setCellValue('DB7', 'Panamas');
-            $sheet->setCellValue('DC7', 'SAH');
-            $sheet->setCellValue('DD7', 'Sampoerna Hijau 12');
-            $sheet->setCellValue('DE7', 'Sampoerna Prima 12');
+            $startColIndex = Coordinate::columnIndexFromString('F');
+            $currentCol = $startColIndex;
+            $prevKategori = '';
+            $kategoriStartCol = $currentCol;
 
-            $startCol = Coordinate::columnIndexFromString('F');
-            $endCol   = Coordinate::columnIndexFromString('DE');
+            foreach ($brands as $brand) {
+                $colLetter = Coordinate::stringFromColumnIndex($currentCol);
+                $sheet->setCellValue($colLetter . '7', $brand['nama']);
 
-            for ($col = $startCol; $col <= $endCol; $col++) {
-                $columnLetter = Coordinate::stringFromColumnIndex($col);
-                $sheet->getColumnDimension($columnLetter)->setWidth(15);
+                if ($brand['kategori'] !== $prevKategori && $prevKategori !== '') {
+                    $startLetter = Coordinate::stringFromColumnIndex($kategoriStartCol);
+                    $endLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
+                    $sheet->setCellValue($startLetter . '6', $prevKategori);
+                    $sheet->mergeCells("$startLetter" . "6:$endLetter" . "6");
+                    $kategoriStartCol = $currentCol;
+                }
+
+                $prevKategori = $brand['kategori'];
+                $currentCol++;
             }
+
+            if ($prevKategori !== '') {
+                $startLetter = Coordinate::stringFromColumnIndex($kategoriStartCol);
+                $endLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
+                $sheet->setCellValue($startLetter . '6', $prevKategori);
+                $sheet->mergeCells("$startLetter" . "6:$endLetter" . "6");
+            }
+
+            $endColLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
 
             $styleArray = [
                 'borders' => [
@@ -192,37 +115,38 @@ class File extends Controller
                 ],
             ];
 
-            $sheet->getStyle('A6:DE7')->getAlignment()
-            ->setHorizontal(Alignment::HORIZONTAL_CENTER)
-            ->setVertical(Alignment::VERTICAL_CENTER)
-            ->setWrapText(true);
+            $sheet->getStyle("A6:$endColLetter" . "7")->applyFromArray($styleArray);
+            $sheet->getStyle("A6:$endColLetter" . "7")->getAlignment()
+                ->setHorizontal(Alignment::HORIZONTAL_CENTER)
+                ->setVertical(Alignment::VERTICAL_CENTER)
+                ->setWrapText(true);
+            $sheet->getStyle("A1:$endColLetter" . "7")->getFont()->setBold(true);
+
+            $sheet->getStyle('A2:A4')->getFill()->setFillType(Fill::FILL_SOLID)
+                ->getStartColor()->setARGB('FFE0FFE0');
+
+            $sheet->getStyle('A6:E7')->getFill()->setFillType(Fill::FILL_SOLID)
+                ->getStartColor()->setARGB('FF0E4C92');
+            $sheet->getStyle('A6:E7')->getFont()->setColor(new Color('FFFFFFFF'));
+
+            $sheet->getStyle("F6:$endColLetter" . "6")->getFill()->setFillType(Fill::FILL_SOLID)
+                ->getStartColor()->setARGB('FF000000');
+            $sheet->getStyle("F6:$endColLetter" . "6")->getFont()->setColor(new Color('FFFFFFFF'));
 
             $sheet->getColumnDimension('A')->setWidth(5);
             $sheet->getColumnDimension('B')->setWidth(15);
             $sheet->getColumnDimension('C')->setWidth(15);
             $sheet->getColumnDimension('D')->setWidth(30);
             $sheet->getColumnDimension('E')->setWidth(15);
-            $sheet->getStyle('A6:DE7')->getAlignment()->setWrapText(true);
-            $sheet->getStyle('A1:DE7')->getFont()->setBold(true);
-            $sheet->getStyle('A2:A4')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('A2:A4')->getFill()->getStartColor()->setARGB('FFE0FFE0');
-            $sheet->getStyle('A6:E7')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('A6:E7')->getFill()->getStartColor()->setARGB('FF0E4C92');
-            $sheet->getStyle('A6:E7')->getFont()->setColor(new Color('FFFFFFFF'));
-            $sheet->getStyle('F6:DE6')->getFont()->setColor(new Color('FFFFFFFF'));
-            $sheet->getStyle('F6:DE6')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('F6:DE6')->getFill()->getStartColor()->setARGB('FF000000');
-            $sheet->getStyle('A6:DE7')->applyFromArray($styleArray);
-            $sheet->getStyle('F7:AP7')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('F7:AP7')->getFill()->getStartColor()->setARGB('FF9DC183');
-            $sheet->getStyle('AQ7:BZ7')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('AQ7:BZ7')->getFill()->getStartColor()->setARGB('FF74C365');
-            $sheet->getStyle('CA7:DE7')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('CA7:DE7')->getFill()->getStartColor()->setARGB('FFA8E4A0');
+
+            for ($col = $startColIndex; $col < $currentCol; $col++) {
+                $colLetter = Coordinate::stringFromColumnIndex($col);
+                $sheet->getColumnDimension($colLetter)->setWidth(15);
+            }
 
             $writer = new Xlsx($spreadsheet);
+            $filename = 'Survey_HJE_Retail_R' . $regional . '_' . $area . '_W' . $week . '.xlsx';
 
-            $filename = 'Survey_HJE_Retail_R'.$regional.'_'.$area.'_W'.$week.'.xlsx';
             header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
             header("Content-Disposition: attachment; filename=\"$filename\"");
             header('Cache-Control: max-age=0');
@@ -251,126 +175,47 @@ class File extends Controller
             $sheet->setCellValue('E6', 'ZONA');
             $sheet->mergeCells('E6:E7');
 
-            $sheet->setCellValue('F6', 'SKM HT');
-            $sheet->mergeCells('F6:AP6');
-            $sheet->setCellValue('F7', 'AG 12');
-            $sheet->setCellValue('G7', 'AL 12');
-            $sheet->setCellValue('H7', 'MA 12');
-            $sheet->setCellValue('I7', 'WA 12');
-            $sheet->setCellValue('J7', 'WA 16');
-            $sheet->setCellValue('K7', 'WD 12');
-            $sheet->setCellValue('L7', 'WD 16');
-            $sheet->setCellValue('M7', 'Ares Filter 12');
-            $sheet->setCellValue('N7', 'Armour Filter 12');
-            $sheet->setCellValue('O7', 'Aroma Bold 12');
-            $sheet->setCellValue('P7', 'Crystal 16');
-            $sheet->setCellValue('Q7', 'Crystal Latte 12');
-            $sheet->setCellValue('R7', 'Djarum Super 12');
-            $sheet->setCellValue('S7', 'DJSP 12');
-            $sheet->setCellValue('T7', 'DJSP 16');
-            $sheet->setCellValue('U7', 'DSS MF Edisi Bintang 12');
-            $sheet->setCellValue('V7', 'Gajah Baru 12');
-            $sheet->setCellValue('W7', 'Galang Baru 12');
-            $sheet->setCellValue('X7', 'GG International 12');
-            $sheet->setCellValue('Y7', 'GG Signature 12');
-            $sheet->setCellValue('Z7', 'GG Surya 12');
-            $sheet->setCellValue('AA7', 'GG Surya 16');
-            $sheet->setCellValue('AB7', 'GG Surya Coklat 12');
-            $sheet->setCellValue('AC7', 'GGS 12');
-            $sheet->setCellValue('AD7', 'Glory 16');
-            $sheet->setCellValue('AE7', 'Grendel 12');
-            $sheet->setCellValue('AF7', 'Grow Filter 12');
-            $sheet->setCellValue('AG7', 'Gudang Baru 16');
-            $sheet->setCellValue('AH7', 'HS');
-            $sheet->setCellValue('AI7', 'MGF 12');
-            $sheet->setCellValue('AJ7', 'On Bold');
-            $sheet->setCellValue('AK7', 'Raptor 12');
-            $sheet->setCellValue('AL7', 'Raptor Filter 12');
-            $sheet->setCellValue('AM7', 'Senior');
-            $sheet->setCellValue('AN7', 'Sergio');
-            $sheet->setCellValue('AO7', 'Sukun Executive');
-            $sheet->setCellValue('AP7', 'WIN Filter');
+            $db = db_connect();
 
-            $sheet->setCellValue('AQ6', 'SKM HT');
-            $sheet->mergeCells('AQ6:BZ6');
-            $sheet->setCellValue('AQ7', 'Actif MIL');
-            $sheet->setCellValue('AR7', 'DM 16');
-            $sheet->setCellValue('AS7', 'DMB 12');
-            $sheet->setCellValue('AT7', 'DMB 16');
-            $sheet->setCellValue('AU7', 'DMM 16');
-            $sheet->setCellValue('AV7', 'EB 12');
-            $sheet->setCellValue('AW7', 'EB 16');
-            $sheet->setCellValue('AX7', 'EM 12');
-            $sheet->setCellValue('AY7', 'EM 16');
-            $sheet->setCellValue('AZ7', 'EVO 12');
-            $sheet->setCellValue('BA7', 'EVO 16');
-            $sheet->setCellValue('BB7', 'EVO 16 SE');
-            $sheet->setCellValue('BC7', 'Aroma Mile');
-            $sheet->setCellValue('BD7', 'Camel Blue');
-            $sheet->setCellValue('BE7', 'Camel Menthol Option 12 Purple');
-            $sheet->setCellValue('BF7', 'Camel Purple 12');
-            $sheet->setCellValue('BG7', 'Class Mild 16');
-            $sheet->setCellValue('BH7', 'ESSE');
-            $sheet->setCellValue('BI7', 'Grow Mild');
-            $sheet->setCellValue('BJ7', 'Insta Mild 16');
-            $sheet->setCellValue('BK7', 'LA Berry');
-            $sheet->setCellValue('BL7', 'LA Bold 20');
-            $sheet->setCellValue('BM7', 'LA Ice Purple Boost 16');
-            $sheet->setCellValue('BN7', 'LA Lights 16');
-            $sheet->setCellValue('BO7', 'LA Mangga');
-            $sheet->setCellValue('BP7', 'LA Menthol');
-            $sheet->setCellValue('BQ7', 'LA Mild Menthol');
-            $sheet->setCellValue('BR7', 'Marcopolo Mild 16');
-            $sheet->setCellValue('BS7', 'MG Mild 16');
-            $sheet->setCellValue('BT7', 'Neslite');
-            $sheet->setCellValue('BU7', 'PRO Mild');
-            $sheet->setCellValue('BV7', 'Saat Mild');
-            $sheet->setCellValue('BW7', 'Sampoerna Mild 12');
-            $sheet->setCellValue('BX7', 'Sampoerna Mild 16');
-            $sheet->setCellValue('BY7', 'Ten Mild');
-            $sheet->setCellValue('BZ7', 'WIN Mild');
+            $query = $db->query("
+                SELECT nama, kategori, jenis 
+                FROM brand
+                ORDER BY 
+                    FIELD(kategori, 'SKM HT', 'SKM LT', 'SKT'),
+                    FIELD(jenis, 'wismilak', 'kompetitor'),
+                    nama ASC
+            ");
+            $brands = $query->getResultArray();
 
-            $sheet->setCellValue('CA6', 'SKT');
-            $sheet->mergeCells('CA6:DE6');
-            $sheet->setCellValue('CA7', 'GK 10');
-            $sheet->setCellValue('CB7', 'GK 12');
-            $sheet->setCellValue('CC7', 'GP 12');
-            $sheet->setCellValue('CD7', 'WA 12');
-            $sheet->setCellValue('CE7', 'WK HP 10');
-            $sheet->setCellValue('CF7', 'WK HP 12');
-            $sheet->setCellValue('CG7', 'WK SP 10');
-            $sheet->setCellValue('CH7', 'WK SP 12');
-            $sheet->setCellValue('CI7', 'WKSL 16');
-            $sheet->setCellValue('CJ7', 'WY 12');
-            $sheet->setCellValue('CK7', 'WY 16');
-            $sheet->setCellValue('CL7', 'WY HP 12');
-            $sheet->setCellValue('CM7', 'WY HP 16');
-            $sheet->setCellValue('CN7', '153 Kretek 12');
-            $sheet->setCellValue('CO7', '234 K');
-            $sheet->setCellValue('CP7', 'Alami Kretek');
-            $sheet->setCellValue('CQ7', 'Arja');
-            $sheet->setCellValue('CR7', 'Chief Kretek');
-            $sheet->setCellValue('CS7', 'DJ 76 Mangga');
-            $sheet->setCellValue('CT7', 'Djarum Coklat 12');
-            $sheet->setCellValue('CU7', 'Dji Sam Soe Kretek 12');
-            $sheet->setCellValue('CV7', 'Dji Sam Soe Super Premium 12');
-            $sheet->setCellValue('CW7', 'Envio 12');
-            $sheet->setCellValue('CX7', 'GG Merah 12');
-            $sheet->setCellValue('CY7', 'GGJ');
-            $sheet->setCellValue('CZ7', 'Juara Jambu');
-            $sheet->setCellValue('DA7', 'Mansion Kretek 12');
-            $sheet->setCellValue('DB7', 'Panamas');
-            $sheet->setCellValue('DC7', 'SAH');
-            $sheet->setCellValue('DD7', 'Sampoerna Hijau 12');
-            $sheet->setCellValue('DE7', 'Sampoerna Prima 12');
+            $startColIndex = Coordinate::columnIndexFromString('F');
+            $currentCol = $startColIndex;
+            $prevKategori = '';
+            $kategoriStartCol = $currentCol;
 
-            $startCol = Coordinate::columnIndexFromString('F');
-            $endCol   = Coordinate::columnIndexFromString('DE');
+            foreach ($brands as $brand) {
+                $colLetter = Coordinate::stringFromColumnIndex($currentCol);
+                $sheet->setCellValue($colLetter . '7', $brand['nama']);
 
-            for ($col = $startCol; $col <= $endCol; $col++) {
-                $columnLetter = Coordinate::stringFromColumnIndex($col);
-                $sheet->getColumnDimension($columnLetter)->setWidth(15);
+                if ($brand['kategori'] !== $prevKategori && $prevKategori !== '') {
+                    $startLetter = Coordinate::stringFromColumnIndex($kategoriStartCol);
+                    $endLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
+                    $sheet->setCellValue($startLetter . '6', $prevKategori);
+                    $sheet->mergeCells("$startLetter" . "6:$endLetter" . "6");
+                    $kategoriStartCol = $currentCol;
+                }
+
+                $prevKategori = $brand['kategori'];
+                $currentCol++;
             }
+
+            if ($prevKategori !== '') {
+                $startLetter = Coordinate::stringFromColumnIndex($kategoriStartCol);
+                $endLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
+                $sheet->setCellValue($startLetter . '6', $prevKategori);
+                $sheet->mergeCells("$startLetter" . "6:$endLetter" . "6");
+            }
+
+            $endColLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
 
             $styleArray = [
                 'borders' => [
@@ -381,37 +226,38 @@ class File extends Controller
                 ],
             ];
 
-            $sheet->getStyle('A6:DE7')->getAlignment()
-            ->setHorizontal(Alignment::HORIZONTAL_CENTER)
-            ->setVertical(Alignment::VERTICAL_CENTER)
-            ->setWrapText(true);
+            $sheet->getStyle("A6:$endColLetter" . "7")->applyFromArray($styleArray);
+            $sheet->getStyle("A6:$endColLetter" . "7")->getAlignment()
+                ->setHorizontal(Alignment::HORIZONTAL_CENTER)
+                ->setVertical(Alignment::VERTICAL_CENTER)
+                ->setWrapText(true);
+            $sheet->getStyle("A1:$endColLetter" . "7")->getFont()->setBold(true);
+
+            $sheet->getStyle('A2:A4')->getFill()->setFillType(Fill::FILL_SOLID)
+                ->getStartColor()->setARGB('FFE0FFE0');
+
+            $sheet->getStyle('A6:E7')->getFill()->setFillType(Fill::FILL_SOLID)
+                ->getStartColor()->setARGB('FF0E4C92');
+            $sheet->getStyle('A6:E7')->getFont()->setColor(new Color('FFFFFFFF'));
+
+            $sheet->getStyle("F6:$endColLetter" . "6")->getFill()->setFillType(Fill::FILL_SOLID)
+                ->getStartColor()->setARGB('FF000000');
+            $sheet->getStyle("F6:$endColLetter" . "6")->getFont()->setColor(new Color('FFFFFFFF'));
 
             $sheet->getColumnDimension('A')->setWidth(5);
             $sheet->getColumnDimension('B')->setWidth(15);
             $sheet->getColumnDimension('C')->setWidth(15);
             $sheet->getColumnDimension('D')->setWidth(30);
             $sheet->getColumnDimension('E')->setWidth(15);
-            $sheet->getStyle('A6:DE7')->getAlignment()->setWrapText(true);
-            $sheet->getStyle('A1:DE7')->getFont()->setBold(true);
-            $sheet->getStyle('A2:A3')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('A2:A3')->getFill()->getStartColor()->setARGB('FFE0FFE0');
-            $sheet->getStyle('A6:E7')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('A6:E7')->getFill()->getStartColor()->setARGB('FF0E4C92');
-            $sheet->getStyle('A6:E7')->getFont()->setColor(new Color('FFFFFFFF'));
-            $sheet->getStyle('F6:DE6')->getFont()->setColor(new Color('FFFFFFFF'));
-            $sheet->getStyle('F6:DE6')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('F6:DE6')->getFill()->getStartColor()->setARGB('FF000000');
-            $sheet->getStyle('A6:DE7')->applyFromArray($styleArray);
-            $sheet->getStyle('F7:AP7')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('F7:AP7')->getFill()->getStartColor()->setARGB('FF9DC183');
-            $sheet->getStyle('AQ7:BZ7')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('AQ7:BZ7')->getFill()->getStartColor()->setARGB('FF74C365');
-            $sheet->getStyle('CA7:DE7')->getFill()->setFillType(Fill::FILL_SOLID);
-            $sheet->getStyle('CA7:DE7')->getFill()->getStartColor()->setARGB('FFA8E4A0');
+
+            for ($col = $startColIndex; $col < $currentCol; $col++) {
+                $colLetter = Coordinate::stringFromColumnIndex($col);
+                $sheet->getColumnDimension($colLetter)->setWidth(15);
+            }
 
             $writer = new Xlsx($spreadsheet);
-
             $filename = 'Survey_HJE_Grosir_R'.$regional.'_W'.$week.'.xlsx';
+
             header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
             header("Content-Disposition: attachment; filename=\"$filename\"");
             header('Cache-Control: max-age=0');
