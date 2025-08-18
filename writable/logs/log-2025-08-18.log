@@ -700,3 +700,18 @@ in APPPATH\Views\dashboard_hje.php on line 123.
 10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
 11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
 12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-08-18 09:06:46 --> ErrorException: Undefined variable $hasBrand
+[Method: GET, Route: sfm-dashboard/hje]
+in APPPATH\Views\dashboard_hje.php on line 95.
+ 1 APPPATH\Views\dashboard_hje.php(95): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $hasBrand', 'C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\dashboard_hje.php', 95)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\dashboard_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('dashboard_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(243): view('dashboard_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
