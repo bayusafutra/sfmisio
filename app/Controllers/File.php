@@ -277,7 +277,6 @@ class File extends Controller
         }
 
         ini_set('max_execution_time', 300);
-
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($file->getTempName());
         $sheet = $spreadsheet->getActiveSheet();
         $db = \Config\Database::connect();
@@ -291,11 +290,12 @@ class File extends Controller
             return redirect()->route('index_hje')->withInput();
         }
 
+        $userId = $session->get('user_id');
         $brandColumns = [];
 
         foreach ($sheet->getColumnIterator() as $col) {
             $colIndex  = $col->getColumnIndex();
-            $colNumber = Coordinate::columnIndexFromString($colIndex);
+            $colNumber = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::columnIndexFromString($colIndex);
 
             $brand = trim($sheet->getCell($colIndex . '7')->getValue());
 
@@ -348,9 +348,29 @@ class File extends Controller
                 'zona'      => $zona,
                 'regional'  => $regional,
                 'jenis'     => 'retail',
+                'user_id'   => $userId,
             ];
 
             $surveyIndexToOutlet[] = $rowIndex;
+        }
+
+        // Ambil harga terakhir untuk outlet & brand
+        $outletIds = array_column($surveyData, 'outlet_id');
+        $brandNames = array_column($brandColumns, 'brand');
+        $existingPrices = [];
+
+        if (!empty($outletIds) && !empty($brandNames)) {
+            $query = $db->table('hje_survey hs')
+                ->select('hs.outlet_id, hp.brand, MAX(hp.harga) as last_price')
+                ->join('hje_price hp', 'hs.id = hp.hje_survey_id')
+                ->whereIn('hs.outlet_id', $outletIds)
+                ->whereIn('hp.brand', $brandNames)
+                ->groupBy(['hs.outlet_id', 'hp.brand'])
+                ->get();
+
+            foreach ($query->getResult() as $row) {
+                $existingPrices[$row->outlet_id][$row->brand] = $row->last_price;
+            }
         }
 
         $db->transStart();
@@ -358,6 +378,7 @@ class File extends Controller
         $firstId = $db->insertID();
 
         $priceData = [];
+        $errors = [];
 
         foreach ($surveyIndexToOutlet as $i => $rowIndex) {
             $row = [];
@@ -367,21 +388,65 @@ class File extends Controller
             }
 
             $hjeSurveyId = $firstId + $i;
+            $outletId = $row[2] ?? '';
 
             foreach ($brandColumns as $colIndex => $meta) {
                 $value = $row[$colIndex] ?? null;
 
-                if (!is_numeric($value)) {
-                    continue;
-                }
+                if (!is_null($value)) {
+                    $strVal = trim((string) $value);
 
-                $priceData[] = [
-                    'hje_survey_id' => $hjeSurveyId,
-                    'brand'         => $meta['brand'],
-                    'jenis_produk'  => $meta['jenis_produk'],
-                    'harga'         => $value,
-                ];
+                    if (strlen($strVal) > 5) {
+                        $errors[] = [
+                            'outlet_id' => $outletId,
+                            'brand'     => $meta['brand'],
+                            'value'     => $strVal,
+                            'error'     => 'Harga lebih dari 5 karakter',
+                        ];
+                        continue;
+                    }
+
+                    if (is_numeric($value)) {
+                        $brandName = $meta['brand'];
+                        $lastPrice = $existingPrices[$outletId][$brandName] ?? null;
+
+                        if ($lastPrice !== null && $value < $lastPrice) {
+                            $errors[] = [
+                                'outlet_id'   => $outletId,
+                                'brand'       => $brandName,
+                                'value'       => $value,
+                                'last_price'  => $lastPrice,
+                                'error'       => 'Harga lebih rendah dari sebelumnya',
+                            ];
+                            continue;
+                        }
+
+                        $priceData[] = [
+                            'hje_survey_id' => $hjeSurveyId,
+                            'brand'         => $brandName,
+                            'jenis_produk'  => $meta['jenis_produk'],
+                            'harga'         => $value,
+                        ];
+                    }
+                }
             }
+        }
+
+        if (!empty($errors)) {
+            $db->transRollback();
+
+            $message = '';
+            foreach ($errors as $error) {
+                $msg = "- Outlet ID: {$error['outlet_id']}, Brand: {$error['brand']}, Nilai: {$error['value']}, Error: {$error['error']}";
+                if (isset($error['last_price'])) {
+                    $msg .= ", Harga Tercatat: {$error['last_price']}";
+                }
+                $message .= $msg . "\n";
+            }
+
+            session()->setFlashdata('error_message', $message);
+
+            return redirect()->route('index_hje');
         }
 
         if (!empty($priceData)) {

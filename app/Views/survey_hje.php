@@ -107,108 +107,115 @@
         </div>
       </div>
     </div>
+    <?php if (!empty($message)): ?>
+      <div class="alert alert-danger" role="alert" style="color: white; font-weight: bold;">
+          <pre style="color: white; font-weight: bold; margin: 0; background: transparent; border: none;">
+              <?= esc($message) ?>
+          </pre>
+      </div>
+    <?php endif; ?>
   </div>
 
-<div class="modal fade" id="templateModal" tabindex="-1" aria-labelledby="templateModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <form method="get" action="<?= route_to('export_template_hje') ?>">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="templateModalLabel">Template Survey</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row">
-            <div class="form-group">
-              <select name="jenis_survey" id="jenis_survey" class="form-select border border-secondary rounded px-3 py-2" required>
-                <option disabled selected value="">-- Pilih Survey --</option>
-                <option value="Retail">Retail</option>
-                <option value="Grosir">Grosir</option>
-              </select>
-            </div>
+  <div class="modal fade" id="templateModal" tabindex="-1" aria-labelledby="templateModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form method="get" action="<?= route_to('export_template_hje') ?>">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="templateModalLabel">Template Survey</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
           </div>
-          <br>
-          <div id="region-container">
+          <div class="modal-body">
             <div class="row">
               <div class="form-group">
-                <select name="regional" id="regional" class="form-select border border-secondary rounded px-3 py-2" required>
-                  <option disabled selected value="">-- Pilih Region --</option>
-                  <option value="1">Region 1</option>
-                  <option value="2">Region 2</option>
-                  <option value="3">Region 3</option>
-                  <option value="4">Region 4</option>
-                  <option value="5">Region 5</option>
-                  <option value="6">Region 6</option>
+                <select name="jenis_survey" id="jenis_survey" class="form-select border border-secondary rounded px-3 py-2" required>
+                  <option disabled selected value="">-- Pilih Survey --</option>
+                  <option value="Retail">Retail</option>
+                  <option value="Grosir">Grosir</option>
                 </select>
               </div>
             </div>
             <br>
+            <div id="region-container">
+              <div class="row">
+                <div class="form-group">
+                  <select name="regional" id="regional" class="form-select border border-secondary rounded px-3 py-2" required>
+                    <option disabled selected value="">-- Pilih Region --</option>
+                    <option value="1">Region 1</option>
+                    <option value="2">Region 2</option>
+                    <option value="3">Region 3</option>
+                    <option value="4">Region 4</option>
+                    <option value="5">Region 5</option>
+                    <option value="6">Region 6</option>
+                  </select>
+                </div>
+              </div>
+              <br>
+            </div>
+            <div id="area-container">
+              <div class="row">
+                <div class="form-group">
+                  <select name="area" id="area" class="form-select border border-secondary rounded px-3 py-2" required>
+                    <option disabled selected value="">-- Pilih Area --</option>
+                  </select>
+                </div>
+              </div>
+              <br>
+            </div>
+            <div id="week-container">
+              <div class="row">
+                <div class="form-group input-group input-group-outline">
+                  <label class="form-label">Week</label>
+                  <input type="number" class="form-control" name="week" id="week" required>
+                </div>
+              </div>
+            </div>
           </div>
-          <div id="area-container">
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Ok</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal fade" id="templateFilter" tabindex="-1" aria-labelledby="templateFilterLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form method="get" action="">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="templateModalLabel">Jenis Survey</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
             <div class="row">
               <div class="form-group">
-                <select name="area" id="area" class="form-select border border-secondary rounded px-3 py-2" required>
-                  <option disabled selected value="">-- Pilih Area --</option>
+                <select name="jenis_survey" id="jenis_survey" class="form-select border border-secondary rounded px-3 py-2">
+                  <option disabled selected value="" <?= empty($jenis_survey) ? 'selected' : '' ?>>-- Pilih Jenis Survey --</option>
+                  <option value="All" <?= $jenis_survey === 'All' ? 'selected' : '' ?>>All</option>
+                  <option value="Retail" <?= $jenis_survey === 'Retail' ? 'selected' : '' ?>>Retail</option>
+                  <option value="Grosir" <?= $jenis_survey === 'Grosir' ? 'selected' : '' ?>>Grosir</option>
                 </select>
               </div>
             </div>
             <br>
-          </div>
-          <div id="week-container">
             <div class="row">
-              <div class="form-group input-group input-group-outline">
-                <label class="form-label">Week</label>
-                <input type="number" class="form-control" name="week" id="week" required>
+              <div class="form-group">
+                <label>Periode</label>
+                <div class="d-flex align-items-center">
+                  <input type="date" name="date_from" class="form-control me-2 border border-secondary rounded px-3 py-2" value="<?= esc($date_from ?? '') ?>">
+                  <span class="mx-1">-</span>
+                  <input type="date" name="date_to" class="form-control ms-2 border border-secondary rounded px-3 py-2" value="<?= esc($date_to ?? '') ?>">
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div class="modal-footer">
-          <button type="submit" class="btn btn-success">Ok</button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
-
-<div class="modal fade" id="templateFilter" tabindex="-1" aria-labelledby="templateFilterLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <form method="get" action="">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="templateModalLabel">Jenis Survey</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row">
-            <div class="form-group">
-              <select name="jenis_survey" id="jenis_survey" class="form-select border border-secondary rounded px-3 py-2">
-                <option disabled selected value="" <?= empty($jenis_survey) ? 'selected' : '' ?>>-- Pilih Jenis Survey --</option>
-                <option value="All" <?= $jenis_survey === 'All' ? 'selected' : '' ?>>All</option>
-                <option value="Retail" <?= $jenis_survey === 'Retail' ? 'selected' : '' ?>>Retail</option>
-                <option value="Grosir" <?= $jenis_survey === 'Grosir' ? 'selected' : '' ?>>Grosir</option>
-              </select>
-            </div>
-          </div>
-          <br>
-          <div class="row">
-            <div class="form-group">
-              <label>Periode</label>
-              <div class="d-flex align-items-center">
-                <input type="date" name="date_from" class="form-control me-2 border border-secondary rounded px-3 py-2" value="<?= esc($date_from ?? '') ?>">
-                <span class="mx-1">-</span>
-                <input type="date" name="date_to" class="form-control ms-2 border border-secondary rounded px-3 py-2" value="<?= esc($date_to ?? '') ?>">
-              </div>
-            </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Ok</button>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="submit" class="btn btn-success">Ok</button>
-        </div>
-      </div>
-    </form>
+      </form>
+    </div>
   </div>
-</div>
 
   <div class="container-fluid py-2">
     <div class="row">

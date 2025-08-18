@@ -314,6 +314,7 @@ class Home extends BaseController
             'date_to' => $date_to,
             'areaData' => $areaData,
             'isEmpty'   => $isEmpty,
+            'message' => session()->getFlashdata('error_message'),
         ]);
     }
 
