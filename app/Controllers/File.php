@@ -115,6 +115,22 @@ class File extends Controller
                 ],
             ];
 
+            $sheet->getStyle('A8:DA128')->applyFromArray($styleArray);
+
+            $rowNumber = 8;
+            $counter = 1;
+
+            while ($rowNumber <= 127) {
+                $sheet->setCellValue('A' . $rowNumber, $counter);
+
+                $counter++;
+                if ($counter > 20) {
+                    $counter = 1;
+                }
+
+                $rowNumber++;
+            }
+
             $sheet->getStyle("A6:$endColLetter" . "7")->applyFromArray($styleArray);
             $sheet->getStyle("A6:$endColLetter" . "7")->getAlignment()
                 ->setHorizontal(Alignment::HORIZONTAL_CENTER)
@@ -225,6 +241,22 @@ class File extends Controller
                     ],
                 ],
             ];
+
+            $sheet->getStyle('A8:DA128')->applyFromArray($styleArray);
+
+            $rowNumber = 8;
+            $counter = 1;
+
+            while ($rowNumber <= 127) {
+                $sheet->setCellValue('A' . $rowNumber, $counter);
+
+                $counter++;
+                if ($counter > 20) {
+                    $counter = 1;
+                }
+
+                $rowNumber++;
+            }
 
             $sheet->getStyle("A6:$endColLetter" . "7")->applyFromArray($styleArray);
             $sheet->getStyle("A6:$endColLetter" . "7")->getAlignment()
