@@ -12,10 +12,34 @@
   <div class="collapse navbar-collapse  w-auto " id="sidenav-collapse-main">
     <ul class="navbar-nav">
       <li class="nav-item">
-        <a class="nav-link active bg-gradient-dark text-white" href="<?= route_to('index_dashboard') ?>">
-        <i class="material-symbols-rounded opacity-5">dashboard</i>
-        <span class="nav-link-text ms-1">Dashboard</span>
+        <a class="nav-link active bg-gradient-dark text-white d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#dashboardMenu" role="button" aria-expanded="false" aria-controls="dashboardMenu">
+            <i class="material-symbols-rounded opacity-5">dashboard</i>
+            <span class="nav-link-text ms-1">Dashboard</span>
         </a>
+        <div class="collapse" id="dashboardMenu">
+          <ul class="nav flex-column ms-4">
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="<?= route_to('index_dashboard') ?>">
+                Overview
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#dashboardSubMenu" role="button" aria-expanded="false" aria-controls="dashboardSubMenu">
+                Report HJE
+              </a>
+              <div class="collapse" id="dashboardSubMenu">
+                <ul class="nav flex-column ms-4">
+                  <li class="nav-item">
+                    <a class="nav-link text-dark" href="<?= route_to('dashboard_hje') ?>">Retail</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link text-dark" href="<?= route_to('dashboard_hje_grosir') ?>">Grosir</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
       </li>
       <li class="nav-item">
         <a class="nav-link text-dark" href="<?= route_to('index_hje') ?>">
@@ -55,7 +79,7 @@
 
 <?= $this->section('content') ?>
   <form method="GET" action="">
-    <div class="row mb-xl-2">
+    <div class="row mb-xl-2 mt-2">
       <div class="col-12">
         <div class="card h-100">
           <div class="card-header p-3">
@@ -201,6 +225,102 @@
             <p class="text-sm">Harga terbanyak untuk kategori <strong><?= esc($filter_kategori) ?></strong></p>
             <div class="chart">
               <canvas id="chart-line-brand-kategori" class="chart-canvas" height="300"></canvas>
+            </div>
+            <hr class="dark horizontal">
+            <div class="d-flex">
+              <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+              <p class="mb-0 text-sm">(last updated)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <?php else: ?>
+      <div class="col-md-6 d-flex flex-column">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <div class="card h-100">
+              <div class="card-header p-2 ps-3">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <p class="text-sm mb-0 text-capitalize">Total N Outlet</p>
+                    <h4 class="mb-0"><?= esc($total_outlet) ?></h4>
+                  </div>
+                  <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
+                    <i class="material-symbols-rounded opacity-10">weekend</i>
+                  </div>
+                </div>
+              </div>
+              <hr class="dark horizontal my-0">
+              <div class="card-footer p-2 ps-3">
+                <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <div class="card h-100">
+              <div class="card-header p-2 ps-3">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <p class="text-sm mb-0 text-capitalize">Total Brand</p>
+                    <h4 class="mb-0"><?= esc($total_brand) ?></h4>
+                  </div>
+                  <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
+                    <i class="material-symbols-rounded opacity-10">person</i>
+                  </div>
+                </div>
+              </div>
+              <hr class="dark horizontal my-0">
+              <div class="card-footer p-2 ps-3">
+                <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h6 class="mb-0">HJE by Regional</h6>
+              <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
+              <div class="chart">
+                <canvas id="chart-bars" class="chart-canvas" height="170"></canvas>
+              </div>
+              <hr class="dark horizontal">
+              <div class="d-flex">
+                <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                <p class="mb-0 text-sm">(last updated)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <div class="card ">
+          <div class="card-header p-2 ps-3">
+            <h6 class="mb-0">HJE Nasional</h6>
+            <p class="text-sm">Harga terbanyak</p>
+            <div class="chart">
+              <canvas id="chart-pie-nasional" class="chart-canvas" height="585" style="max-width: 100%;"></canvas>
+            </div>
+            <hr class="dark horizontal">
+            <div class="d-flex">
+              <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+              <p class="mb-0 text-sm">(last updated)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-12 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h6 class="mb-0">HJE by Brand</h6>
+            <p class="text-sm">Harga terbanyak <?= $hasKategori ? "untuk kategori <strong>" . esc($filter_kategori) . "</strong>" : '' ?></p>
+            <div class="chart">
+              <canvas id="chart-line-brand" class="chart-canvas" height="100"></canvas>
             </div>
             <hr class="dark horizontal">
             <div class="d-flex">

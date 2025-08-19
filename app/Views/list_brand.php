@@ -10,12 +10,36 @@
     </div>
     <hr class="horizontal dark mt-0 mb-2">
     <div class="collapse navbar-collapse  w-auto " id="sidenav-collapse-main">
-        <ul class="navbar-nav">
+      <ul class="navbar-nav">
         <li class="nav-item">
-            <a class="nav-link text-dark" href="<?= route_to('index_dashboard') ?>">
-            <i class="material-symbols-rounded opacity-5">dashboard</i>
-            <span class="nav-link-text ms-1">Dashboard</span>
-            </a>
+          <a class="nav-link text-dark d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#dashboardMenu" role="button" aria-expanded="false" aria-controls="dashboardMenu">
+          <i class="material-symbols-rounded opacity-5">dashboard</i>
+          <span class="nav-link-text ms-1">Dashboard</span>
+          </a>
+          <div class="collapse" id="dashboardMenu">
+            <ul class="nav flex-column ms-4">
+              <li class="nav-item">
+                <a class="nav-link text-dark" href="<?= route_to('index_dashboard') ?>">
+                  Overview
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-dark d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#dashboardSubMenu" role="button" aria-expanded="false" aria-controls="dashboardSubMenu">
+                  Report HJE
+                </a>
+                <div class="collapse" id="dashboardSubMenu">
+                  <ul class="nav flex-column ms-4">
+                    <li class="nav-item">
+                      <a class="nav-link text-dark" href="<?= route_to('dashboard_hje') ?>">Retail</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link text-dark" href="<?= route_to('dashboard_hje_grosir') ?>">Grosir</a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </div>
         </li>
         <li class="nav-item">
             <a class="nav-link text-dark" href="<?= route_to('index_hje') ?>">
@@ -44,7 +68,7 @@
             <span class="nav-link-text ms-1">Profile</span>
             </a>
         </li>
-        </ul>
+      </ul>
     </div>
     <div class="sidenav-footer position-absolute w-100 bottom-0 ">
         <div class="mx-3">

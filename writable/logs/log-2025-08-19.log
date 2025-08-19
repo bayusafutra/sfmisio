@@ -1,0 +1,235 @@
+DEBUG - 2025-08-19 01:25:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-19 01:25:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-19 01:25:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-19 01:25:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-19 01:26:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-19 01:37:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-19 01:56:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-19 02:03:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-08-19 02:03:59 --> HTTPException: 22 : The requested URL returned error: 401
+DEBUG - 2025-08-19 02:04:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-08-19 02:05:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-08-19 02:11:38 --> ParseError: syntax error, unexpected token "if"
+[Method: GET, Route: sfm-dashboard/hje]
+in APPPATH\Controllers\Home.php on line 80.
+ 1 SYSTEMPATH\Autoloader\Autoloader.php(295): CodeIgniter\Autoloader\Autoloader->includeFile('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Controllers\\Home.php')
+ 2 SYSTEMPATH\Autoloader\Autoloader.php(271): CodeIgniter\Autoloader\Autoloader->loadInNamespace('App\\Controllers\\Home')
+ 3 [internal function]: CodeIgniter\Autoloader\Autoloader->loadClass('App\\Controllers\\Home')
+ 4 SYSTEMPATH\CodeIgniter.php(885): class_exists('\\App\\Controllers\\Home', true)
+ 5 SYSTEMPATH\CodeIgniter.php(494): CodeIgniter\CodeIgniter->startController()
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+ERROR - 2025-08-19 03:33:46 --> mysqli_sql_exception: Unknown column 'hp.brand' in 'field list' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n             ...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n             ...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n             ...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(161): CodeIgniter\Database\BaseConnection->query('\r\n             ...', Array)
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje()
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#11 {main}
+CRITICAL - 2025-08-19 03:33:46 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'hp.brand' in 'field list'
+[Method: GET, Route: sfm-dashboard/hje]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\Home.php(161): CodeIgniter\Database\BaseConnection->query('
+                SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
+                    SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    WHERE hs.jenis = ?
+                    GROUP BY hp.brand, hp.harga
+                ) AS hp1
+                INNER JOIN (
+                    SELECT hp.brand, MAX(jumlah) AS max_jumlah FROM (
+                        SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                        FROM hje_price hp
+                        JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                        WHERE hs.jenis = ?
+                        GROUP BY hp.brand, hp.harga
+                    ) AS sub
+                    GROUP BY sub.brand
+                ) AS hp2
+                ON hp1.brand = hp2.brand AND hp1.jumlah = hp2.max_jumlah
+                ORDER BY hp1.brand ASC
+            ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-08-19 03:33:46 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'hp.brand' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+                SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
+                    SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    WHERE hs.jenis = \'retail\'
+                    GROUP BY hp.brand, hp.harga
+                ) AS hp1
+                INNER JOIN (
+                    SELECT hp.brand, MAX(jumlah) AS max_jumlah FROM (
+                        SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                        FROM hje_price hp
+                        JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                        WHERE hs.jenis = \'retail\'
+                        GROUP BY hp.brand, hp.harga
+                    ) AS sub
+                    GROUP BY sub.brand
+                ) AS hp2
+                ON hp1.brand = hp2.brand AND hp1.jumlah = hp2.max_jumlah
+                ORDER BY hp1.brand ASC
+            ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+                SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
+                    SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    WHERE hs.jenis = \'retail\'
+                    GROUP BY hp.brand, hp.harga
+                ) AS hp1
+                INNER JOIN (
+                    SELECT hp.brand, MAX(jumlah) AS max_jumlah FROM (
+                        SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                        FROM hje_price hp
+                        JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                        WHERE hs.jenis = \'retail\'
+                        GROUP BY hp.brand, hp.harga
+                    ) AS sub
+                    GROUP BY sub.brand
+                ) AS hp2
+                ON hp1.brand = hp2.brand AND hp1.jumlah = hp2.max_jumlah
+                ORDER BY hp1.brand ASC
+            ')
+ 3 APPPATH\Controllers\Home.php(161): CodeIgniter\Database\BaseConnection->query('
+                SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
+                    SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    WHERE hs.jenis = ?
+                    GROUP BY hp.brand, hp.harga
+                ) AS hp1
+                INNER JOIN (
+                    SELECT hp.brand, MAX(jumlah) AS max_jumlah FROM (
+                        SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                        FROM hje_price hp
+                        JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                        WHERE hs.jenis = ?
+                        GROUP BY hp.brand, hp.harga
+                    ) AS sub
+                    GROUP BY sub.brand
+                ) AS hp2
+                ON hp1.brand = hp2.brand AND hp1.jumlah = hp2.max_jumlah
+                ORDER BY hp1.brand ASC
+            ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-08-19 03:33:46 --> [Caused by] mysqli_sql_exception: Unknown column 'hp.brand' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+                SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
+                    SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    WHERE hs.jenis = \'retail\'
+                    GROUP BY hp.brand, hp.harga
+                ) AS hp1
+                INNER JOIN (
+                    SELECT hp.brand, MAX(jumlah) AS max_jumlah FROM (
+                        SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                        FROM hje_price hp
+                        JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                        WHERE hs.jenis = \'retail\'
+                        GROUP BY hp.brand, hp.harga
+                    ) AS sub
+                    GROUP BY sub.brand
+                ) AS hp2
+                ON hp1.brand = hp2.brand AND hp1.jumlah = hp2.max_jumlah
+                ORDER BY hp1.brand ASC
+            ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+                SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
+                    SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    WHERE hs.jenis = \'retail\'
+                    GROUP BY hp.brand, hp.harga
+                ) AS hp1
+                INNER JOIN (
+                    SELECT hp.brand, MAX(jumlah) AS max_jumlah FROM (
+                        SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                        FROM hje_price hp
+                        JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                        WHERE hs.jenis = \'retail\'
+                        GROUP BY hp.brand, hp.harga
+                    ) AS sub
+                    GROUP BY sub.brand
+                ) AS hp2
+                ON hp1.brand = hp2.brand AND hp1.jumlah = hp2.max_jumlah
+                ORDER BY hp1.brand ASC
+            ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+                SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
+                    SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    WHERE hs.jenis = \'retail\'
+                    GROUP BY hp.brand, hp.harga
+                ) AS hp1
+                INNER JOIN (
+                    SELECT hp.brand, MAX(jumlah) AS max_jumlah FROM (
+                        SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                        FROM hje_price hp
+                        JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                        WHERE hs.jenis = \'retail\'
+                        GROUP BY hp.brand, hp.harga
+                    ) AS sub
+                    GROUP BY sub.brand
+                ) AS hp2
+                ON hp1.brand = hp2.brand AND hp1.jumlah = hp2.max_jumlah
+                ORDER BY hp1.brand ASC
+            ')
+ 4 APPPATH\Controllers\Home.php(161): CodeIgniter\Database\BaseConnection->query('
+                SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
+                    SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    WHERE hs.jenis = ?
+                    GROUP BY hp.brand, hp.harga
+                ) AS hp1
+                INNER JOIN (
+                    SELECT hp.brand, MAX(jumlah) AS max_jumlah FROM (
+                        SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
+                        FROM hje_price hp
+                        JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                        WHERE hs.jenis = ?
+                        GROUP BY hp.brand, hp.harga
+                    ) AS sub
+                    GROUP BY sub.brand
+                ) AS hp2
+                ON hp1.brand = hp2.brand AND hp1.jumlah = hp2.max_jumlah
+                ORDER BY hp1.brand ASC
+            ', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-08-19 04:40:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
