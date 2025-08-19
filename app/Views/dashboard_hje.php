@@ -206,7 +206,7 @@
             <h6 class="mb-0">HJE by Brand</h6>
             <p class="text-sm">Harga terbanyak <?= $hasKategori ? "untuk kategori <strong>" . esc($filter_kategori) . "</strong>" : '' ?></p>
             <div class="chart">
-              <canvas id="chart-line-brand" class="chart-canvas" height="300"></canvas>
+              <canvas id="chart-line-brand" class="chart-canvas" height="500"></canvas>
             </div>
             <hr class="dark horizontal">
             <div class="d-flex">
@@ -224,7 +224,7 @@
             <h6 class="mb-0">HJE by Brand</h6>
             <p class="text-sm">Harga terbanyak untuk kategori <strong><?= esc($filter_kategori) ?></strong></p>
             <div class="chart">
-              <canvas id="chart-line-brand-kategori" class="chart-canvas" height="300"></canvas>
+              <canvas id="chart-line-brand-kategori" class="chart-canvas" height="500"></canvas>
             </div>
             <hr class="dark horizontal">
             <div class="d-flex">
@@ -320,7 +320,7 @@
             <h6 class="mb-0">HJE by Brand</h6>
             <p class="text-sm">Harga terbanyak <?= $hasKategori ? "untuk kategori <strong>" . esc($filter_kategori) . "</strong>" : '' ?></p>
             <div class="chart">
-              <canvas id="chart-line-brand" class="chart-canvas" height="100"></canvas>
+              <canvas id="chart-line-brand" class="chart-canvas" height="500"></canvas>
             </div>
             <hr class="dark horizontal">
             <div class="d-flex">
@@ -337,10 +337,17 @@
 <script>
   const hargaLabels = <?= json_encode(array_column($harga_terbanyak_nasional, 'harga')) ?>;
   const jumlahData = <?= json_encode(array_column($harga_terbanyak_nasional, 'jumlah')) ?>;
-  const brandLabels = <?= json_encode(array_column($harga_terbanyak_brand, 'brand')) ?>;
-  const hargaValues = <?= json_encode(array_column($harga_terbanyak_brand, 'harga')) ?>;
+  const brandLabelsKategori = <?= json_encode(array_column($harga_terbanyak_brand, 'brand')) ?>;
+  const hargaValuesKategori = <?= json_encode(array_column($harga_terbanyak_brand, 'harga')) ?>;
   const regionalLabels = <?= json_encode(array_column($harga_terbanyak_reg, 'regional')) ?>;
   const hargaValuesRegional = <?= json_encode(array_column($harga_terbanyak_reg, 'harga')) ?>;
+  const hargaBrandData = <?= json_encode($harga_terbanyak_brand) ?>;
+
+  const brandLabels = [...new Set(hargaBrandData.map(item => item.week))];
+  const hargaValues = brandLabels.map(week => {
+    const found = hargaBrandData.find(item => item.week === week);
+    return found ? found.harga : null;
+  });
 </script>
 <script>
   const ctx = document.getElementById('chart-pie-nasional').getContext('2d');
@@ -398,6 +405,7 @@
       }]
     },
     options: {
+      maintainAspectRatio: false,
       responsive: true,
       plugins: {
         legend: {
@@ -423,7 +431,7 @@
         x: {
           title: {
             display: true,
-            text: 'Brand'
+            text: 'Week'
           }
         }
       }
@@ -475,16 +483,17 @@
       }
     }
   });
-
+</script>
+<script>
   const ctxBrandKategori = document.getElementById('chart-line-brand-kategori').getContext('2d');
 
   new Chart(ctxBrandKategori, {
     type: 'line',
     data: {
-      labels: brandLabels,
+      labels: brandLabelsKategori,
       datasets: [{
         label: 'Harga Terbanyak',
-        data: hargaValues,
+        data: hargaValuesKategori,
         fill: false,
         borderColor: '#36A2EB',
         backgroundColor: '#36A2EB',
@@ -494,6 +503,7 @@
       }]
     },
     options: {
+      maintainAspectRatio: false,
       responsive: true,
       plugins: {
         legend: {
@@ -503,7 +513,7 @@
         tooltip: {
           callbacks: {
             label: function(context) {
-              return `Harga: ${context.raw}`;
+              return `Harga: Rp${context.raw.toLocaleString()}`;
             }
           }
         }
@@ -513,7 +523,7 @@
           beginAtZero: false,
           title: {
             display: true,
-            text: 'Harga'
+            text: 'Harga (Rp)'
           }
         },
         x: {
