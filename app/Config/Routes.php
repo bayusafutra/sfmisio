@@ -21,6 +21,7 @@ $routes->group('HO', ['filter' => 'role:HO,REG'], function($routes) {
     $routes->post('sfm-import-hje', 'File::import_template_hje', ['as' => 'import_template_hje', 'filter' => 'auth']);
     $routes->post('sfm-import-hje-grosir', 'File::import_template_hje_grosir', ['as' => 'import_template_hje_grosir', 'filter' => 'auth']);
     $routes->get('sfm-export-hje-hasil', 'File::export_hasil_survey', ['as' => 'export_hasil_survey', 'filter' => 'auth']);
+    $routes->get('sfm-save-brand', 'Home::add_brand', ['as' => 'add_brand', 'filter' => 'auth']);
 });
 
 

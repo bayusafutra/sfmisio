@@ -88,7 +88,7 @@
               <form class="d-flex align-items-center" role="search" method="get">
                 <a href="#" 
                   data-bs-toggle="modal" 
-                  data-bs-target="#templateFilter" 
+                  data-bs-target="#modalAddBrand" 
                   class="text-white me-3" 
                   style="font-size: 1.4rem;" 
                   title="Add Brand">
@@ -109,6 +109,48 @@
               </form>
             </div>
           </div>
+          <form method="post" action="<?= site_url('brand/save') ?>">
+            <div class="modal fade" id="modalAddBrand" tabindex="-1" aria-labelledby="modalAddBrandLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="modalAddBrandLabel">Tambah Brand</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                    <form method="post" action="/path-untuk-tambah-brand">
+                      <div class="mb-3">
+                        <div class="form-group input-group input-group-outline">
+                          <label class="form-label">Kode Brand</label>
+                          <input type="text" class="form-control" name="kode_brand" id="kode_brand" required>
+                        </div>
+                        <br>
+                        <div class="form-group input-group input-group-outline">
+                          <label class="form-label">Nama Brand</label>
+                          <input type="text" class="form-control" name="nama_brand" id="nama_brand" required>
+                        </div>
+                        <br>
+                        <select name="kategori_brand" id="kategori_brand" class="form-select border border-secondary rounded px-3 py-2" required>
+                          <option disabled selected value="">-- Pilih Kategori --</option>
+                          <option value="SKM HT">SKM HT</option>
+                          <option value="SKM LT">SKM LT</option>
+                          <option value="SKT">SKT</option>
+                        </select>
+                        <br>
+                        <select name="jenis_brand" id="jenis_brand" class="form-select border border-secondary rounded px-3 py-2" required>
+                          <option disabled selected value="">-- Pilih Jenis --</option>
+                          <option value="wismilak">Wismilak</option>
+                          <option value="kompetitor">Kompetitor</option>
+                        </select>
+                      </div>
+                      <button type="submit" class="btn btn-success">Simpan</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+
           <div class="card-body px-0 pb-2">
             <div class="table-responsive p-0">
               <?php if (!empty($error)): ?>

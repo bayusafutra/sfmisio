@@ -421,6 +421,27 @@ class Home extends BaseController
         }
     }
 
+    public function add_brand()
+    {
+        $kode_brand     = $this->request->getPost('kode_brand');
+        $nama_brand     = $this->request->getPost('nama_brand');
+        $kategori_brand = $this->request->getPost('kategori_brand');
+        $jenis_brand    = $this->request->getPost('jenis_brand');
+
+        $db = \Config\Database::connect();
+        $builder = $db->table('brand');
+
+        $builder->insert([
+            'kode'     => $kode_brand,
+            'nama_sap'     => $nama_brand,
+            'nama'     => $nama_brand,
+            'kategori' => $kategori_brand,
+            'jenis'    => $jenis_brand,
+        ]);
+
+        return redirect()->back()->with('success', 'Brand berhasil ditambahkan.');
+    }
+
     public function list_outlet(): string
     {
         return view('list_outlet');
