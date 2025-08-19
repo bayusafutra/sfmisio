@@ -293,7 +293,7 @@
                     <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Brand</th>
                     <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Price</th>
                     <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Week</th>
-                    <th class="text-secondary opacity-7"></th>
+                    <!-- <th class="text-secondary opacity-7"></th> -->
                   </tr>
                 </thead>
                 <?php if ($isEmpty): ?>
@@ -332,11 +332,11 @@
                           <td class="align-middle text-center">
                             <span class="text-secondary text-xs font-weight-bold"><?= esc($row['week']) ?> (<?= esc($row['tahun']) ?>)</span>
                           </td>
-                          <td class="align-middle">
+                          <!-- <td class="align-middle">
                             <a href="javascript:;" class="border border-secondary rounded px-3 py-2 text-secondary font-weight-bold text-xs" data-toggle="tooltip" data-original-title="Edit user">
                               Edit
                             </a>
-                          </td>
+                          </td> -->
                         </tr>
                       <?php endforeach; ?>
                       <?php else: ?>

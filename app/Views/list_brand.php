@@ -85,18 +85,27 @@
           <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
             <div class="bg-gradient-dark shadow-dark border-radius-lg pt-4 pb-3 d-flex justify-content-between align-items-center px-3">
               <h6 class="text-white text-capitalize mb-0">List Brand</h6>
-              <form class="d-flex" role="search" method="get">
+              <form class="d-flex align-items-center" role="search" method="get">
+                <a href="#" 
+                  data-bs-toggle="modal" 
+                  data-bs-target="#templateFilter" 
+                  class="text-white me-3" 
+                  style="font-size: 1.4rem;" 
+                  title="Add Brand">
+                  <i class="fas fa-plus"></i>
+                </a>
                 <input 
                   name="search"
                   type="search" 
                   placeholder="Search..." 
                   value="<?= esc($search ?? '') ?>"
-                  class="form-control form-control-sm ms-2"
+                  class="form-control form-control-sm"
                   style="max-width: 200px; 
                         color: white; 
                         background-color: transparent;
                         border: 1px solid white; 
-                        border-radius: 0.5rem;">
+                        border-radius: 0.5rem;
+                        height: 38px;">
               </form>
             </div>
           </div>
@@ -110,7 +119,7 @@
                   <tr>
                     <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Kode</th>
                     <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Brand</th>
-                    <th class="text-secondary opacity-7"></th>
+                    <!-- <th class="text-secondary opacity-7"></th> -->
                   </tr>
                 </thead>
                 <tbody>
@@ -134,11 +143,11 @@
                           </div>
                         </div>
                       </td>
-                      <td class="align-middle">
+                      <!-- <td class="align-middle">
                         <a href="javascript:;" class="border border-secondary rounded px-3 py-2 text-secondary font-weight-bold text-xs" data-toggle="tooltip" data-original-title="Edit user">
                           Edit
                         </a>
-                      </td>
+                      </td> -->
                     </tr>
                     <?php endforeach; ?>
                   <?php else: ?>
