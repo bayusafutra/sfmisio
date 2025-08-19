@@ -386,7 +386,6 @@ class File extends Controller
             $surveyIndexToOutlet[] = $rowIndex;
         }
 
-        // Ambil harga terakhir untuk outlet & brand
         $outletIds = array_column($surveyData, 'outlet_id');
         $brandNames = array_column($brandColumns, 'brand');
         $existingPrices = [];
