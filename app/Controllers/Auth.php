@@ -59,8 +59,10 @@ class Auth extends Controller
             $session->set([
                 'user_id'      => $user['id'],
                 'email'        => $user['email'],
-                'isLoggedIn'   => true,
+                'logged_in'   => true,
                 'last_activity' => time(),
+                'role'          => $user['role'],
+                'regional_id'   => $user['regional_id']
             ]);
 
             return redirect()->route('index_dashboard');

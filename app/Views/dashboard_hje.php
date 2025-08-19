@@ -342,7 +342,6 @@
   const regionalLabels = <?= json_encode(array_column($harga_terbanyak_reg, 'regional')) ?>;
   const hargaValuesRegional = <?= json_encode(array_column($harga_terbanyak_reg, 'harga')) ?>;
   const hargaBrandData = <?= json_encode($harga_terbanyak_brand) ?>;
-
   const brandLabels = [...new Set(hargaBrandData.map(item => item.week))];
   const hargaValues = brandLabels.map(week => {
     const found = hargaBrandData.find(item => item.week === week);
