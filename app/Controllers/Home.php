@@ -108,6 +108,8 @@ class Home extends BaseController
         }
 
         if ($filter_brand || $filter_kategori) {
+
+            // CHART NASIONAL
             $sql = "
                 SELECT hp.harga, COUNT(*) AS jumlah
                 FROM hje_price hp
@@ -141,6 +143,8 @@ class Home extends BaseController
         $data['harga_terbanyak_nasional'] = $query->getResultArray();
 
         if ($filter_brand) {
+
+            // CHART BRAND
             $sql = "
                 SELECT hp.harga, hs.week, COUNT(*) AS jumlah
                 FROM hje_price hp
@@ -202,6 +206,7 @@ class Home extends BaseController
             $params[] = $filter_kategori;
         }
 
+        // CHART REGIONAL
         $query = $db->query("
             SELECT hp1.regional, hp1.harga, hp1.jumlah
             FROM (
@@ -226,6 +231,33 @@ class Home extends BaseController
             ORDER BY hp1.regional ASC
         ", array_merge($params, $params));
         $data['harga_terbanyak_reg'] = $query->getResultArray();
+
+        // CHART AREA
+        $query = $db->query("
+            SELECT hp1.area, hp1.harga, hp1.jumlah
+            FROM (
+                SELECT hs.area, hp.harga, COUNT(*) AS jumlah
+                FROM hje_price hp
+                JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                WHERE $where
+                GROUP BY hs.area, hp.harga
+            ) AS hp1
+            INNER JOIN (
+                SELECT area, MAX(jumlah) AS max_jumlah
+                FROM (
+                    SELECT hs.area, hp.harga, COUNT(*) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    WHERE $where
+                    GROUP BY hs.area, hp.harga
+                ) AS sub
+                GROUP BY area
+            ) AS hp2
+            ON hp1.area = hp2.area AND hp1.jumlah = hp2.max_jumlah
+            ORDER BY hp1.area ASC
+        ", array_merge($params, $params));
+
+        $data['harga_terbanyak_area'] = $query->getResultArray();
 
         if ($filter_kategori) {
             $list_brand = $db->query("SELECT DISTINCT brand FROM hje_price WHERE jenis_produk = ? ORDER BY brand ASC", [$filter_kategori])->getResultArray();

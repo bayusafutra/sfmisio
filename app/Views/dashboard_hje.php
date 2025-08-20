@@ -165,18 +165,39 @@
           </div>
         </div>
 
-        <div class="mb-3">
-          <div class="card">
-            <div class="card-body">
-              <h6 class="mb-0">HJE by Regional</h6>
-              <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
-              <div class="chart">
-                <canvas id="chart-bars" class="chart-canvas" height="170"></canvas>
+        <div id="chartRegional" class="chart-section">
+          <div class="mb-3">
+            <div class="card">
+              <div class="card-body">
+                <h6 class="mb-0">HJE by Regional</h6>
+                <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
+                <div class="chart">
+                  <canvas id="chart-bars" class="chart-canvas" height="175"></canvas>
+                </div>
+                <hr class="dark horizontal">
+                <div class="d-flex">
+                  <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                  <p class="mb-0 text-sm">(last updated)</p>
+                </div>
               </div>
-              <hr class="dark horizontal">
-              <div class="d-flex">
-                <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-                <p class="mb-0 text-sm">(last updated)</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="chartArea" class="chart-section d-none">
+          <div class="mb-3">
+            <div class="card">
+              <div class="card-body">
+                <h6 class="mb-0">HJE by Area</h6>
+                <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
+                <div class="chart">
+                  <canvas id="chart-bars-area" class="chart-canvas" height="175"></canvas>
+                </div>
+                <hr class="dark horizontal">
+                <div class="d-flex">
+                  <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                  <p class="mb-0 text-sm">(last updated)</p>
+                </div>
               </div>
             </div>
           </div>
@@ -184,9 +205,28 @@
       </div>
 
       <div class="col-md-6 mb-3">
-        <div class="card ">
+        <div class="card">
           <div class="card-header p-2 ps-3">
-            <h6 class="mb-0">HJE Nasional</h6>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <select class="form-select fw-bold" id="hje-selector" style="width: auto; font-size: 1rem;">
+                <option value="nasional" selected>HJE Nasional</option>
+                <option value="regional">HJE Regional</option>
+              </select>
+
+              <div id="regional-dropdown-container" class="d-none">
+                <select class="form-select form-select-sm" id="regional-selector" style="width: auto;">
+                  <option selected disabled>Pilih Regional</option>
+                  <option value="All">All</option>
+                  <option value="1">Reg 1</option>
+                  <option value="2">Reg 2</option>
+                  <option value="3">Reg 3</option>
+                  <option value="4">Reg 4</option>
+                  <option value="5">Reg 5</option>
+                  <option value="6">Reg 6</option>
+                </select>
+              </div>
+            </div>
+
             <p class="text-sm">Harga terbanyak</p>
             <div class="chart">
               <canvas id="chart-pie-nasional" class="chart-canvas" height="585" style="max-width: 100%;"></canvas>
@@ -279,18 +319,39 @@
           </div>
         </div>
 
-        <div class="mb-3">
-          <div class="card">
-            <div class="card-body">
-              <h6 class="mb-0">HJE by Regional</h6>
-              <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
-              <div class="chart">
-                <canvas id="chart-bars" class="chart-canvas" height="170"></canvas>
+        <div id="chartRegional" class="chart-section">
+          <div class="mb-3">
+            <div class="card">
+              <div class="card-body">
+                <h6 class="mb-0">HJE by Regional</h6>
+                <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
+                <div class="chart">
+                  <canvas id="chart-bars" class="chart-canvas" height="175"></canvas>
+                </div>
+                <hr class="dark horizontal">
+                <div class="d-flex">
+                  <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                  <p class="mb-0 text-sm">(last updated)</p>
+                </div>
               </div>
-              <hr class="dark horizontal">
-              <div class="d-flex">
-                <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-                <p class="mb-0 text-sm">(last updated)</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="chartArea" class="chart-section d-none">
+          <div class="mb-3">
+            <div class="card">
+              <div class="card-body">
+                <h6 class="mb-0">HJE by Area</h6>
+                <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
+                <div class="chart">
+                  <canvas id="chart-bars-area" class="chart-canvas" height="175"></canvas>
+                </div>
+                <hr class="dark horizontal">
+                <div class="d-flex">
+                  <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                  <p class="mb-0 text-sm">(last updated)</p>
+                </div>
               </div>
             </div>
           </div>
@@ -298,9 +359,28 @@
       </div>
 
       <div class="col-md-6 mb-3">
-        <div class="card ">
+        <div class="card">
           <div class="card-header p-2 ps-3">
-            <h6 class="mb-0">HJE Nasional</h6>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <select class="form-select fw-bold" id="hje-selector" style="width: auto; font-size: 1rem;">
+                <option value="nasional" selected>HJE Nasional</option>
+                <option value="regional">HJE Regional</option>
+              </select>
+
+              <div id="regional-dropdown-container" class="d-none">
+                <select class="form-select form-select-sm" id="regional-selector" style="width: auto;">
+                  <option selected disabled>Pilih Regional</option>
+                  <option value="All">All</option>
+                  <option value="1">Reg 1</option>
+                  <option value="2">Reg 2</option>
+                  <option value="3">Reg 3</option>
+                  <option value="4">Reg 4</option>
+                  <option value="5">Reg 5</option>
+                  <option value="6">Reg 6</option>
+                </select>
+              </div>
+            </div>
+
             <p class="text-sm">Harga terbanyak</p>
             <div class="chart">
               <canvas id="chart-pie-nasional" class="chart-canvas" height="585" style="max-width: 100%;"></canvas>
@@ -313,6 +393,7 @@
           </div>
         </div>
       </div>
+
 
       <div class="col-md-12 mb-3">
         <div class="card">
@@ -347,6 +428,8 @@
     const found = hargaBrandData.find(item => item.week === week);
     return found ? found.harga : null;
   });
+  const areaLabels = <?= json_encode(array_column($harga_terbanyak_area, 'area')) ?>;
+  const hargaValuesArea = <?= json_encode(array_column($harga_terbanyak_area, 'harga')) ?>;
 </script>
 <script>
   const ctx = document.getElementById('chart-pie-nasional').getContext('2d');
@@ -482,6 +565,52 @@
       }
     }
   });
+
+  const ctxBarArea = document.getElementById('chart-bars-area').getContext('2d');
+
+  new Chart(ctxBarArea, {
+    type: 'bar',
+    data: {
+      labels: areaLabels,
+      datasets: [{
+        label: 'Harga Terbanyak',
+        data: hargaValuesArea,
+        backgroundColor: '#4BC0C0',
+        borderRadius: 4,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return `Harga: ${context.raw}`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: 'Regional'
+          }
+        },
+        y: {
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: 'Harga'
+          }
+        }
+      }
+    }
+  });
 </script>
 <script>
   const ctxBrandKategori = document.getElementById('chart-line-brand-kategori').getContext('2d');
@@ -551,5 +680,47 @@
     });
   });
 </script>
+
+<script>
+  const selector = document.getElementById('hje-selector');
+  if (selector) {
+    selector.addEventListener('change', function () {
+      const value = this.value;
+
+      const chartRegional = document.getElementById('chartRegional');
+      const chartArea = document.getElementById('chartArea');
+
+      if (value === 'nasional') {
+        chartRegional.classList.remove('d-none');
+        chartArea.classList.add('d-none');
+      } else {
+        chartRegional.classList.add('d-none');
+        chartArea.classList.remove('d-none');
+      }
+    });
+  } else {
+    console.warn('Dropdown HJE tidak ditemukan!');
+  }
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const mainSelector = document.getElementById('hje-selector');
+    const regionalDropdown = document.getElementById('regional-dropdown-container');
+
+    if (mainSelector && regionalDropdown) {
+      mainSelector.addEventListener('change', function () {
+        if (this.value === 'regional') {
+          regionalDropdown.classList.remove('d-none');
+        } else {
+          regionalDropdown.classList.add('d-none');
+        }
+      });
+    } else {
+      console.warn('Selector tidak ditemukan.');
+    }
+  });
+</script>
+
 <?= $this->endSection() ?>
 

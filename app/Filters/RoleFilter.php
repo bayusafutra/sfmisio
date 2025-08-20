@@ -12,13 +12,11 @@ class RoleFilter implements FilterInterface
         $role = $session->get('role');
 
         if (!$role) {
-            // Belum login
-            return redirect()->to('/sign_in');
+            return redirect()->to('/');
         }
 
         if ($arguments && !in_array($role, $arguments)) {
-            // Role tidak sesuai, bisa redirect ke halaman lain atau forbidden
-            return redirect()->to('/unauthorized');  // buat route ini sesuai kebutuhan
+            return redirect()->to('/unauthorized');
         }
     }
 
