@@ -66,12 +66,15 @@ class Home extends BaseController
     {
         $db = \Config\Database::connect();
 
-        $filter_brand    = $this->request->getGet('filter_brand');
-        $filter_kategori = $this->request->getGet('filter_kategori');
+        $filter_brand     = $this->request->getGet('filter_brand');
+        $filter_kategori  = $this->request->getGet('filter_kategori');
+        $filter_regional  = $this->request->getGet('regional_selector');
+        $hje_selector     = $this->request->getGet('hje_selector');    
 
-        $data['filter_brand']    = $filter_brand;
-        $data['filter_kategori'] = $filter_kategori;
-        $data['jenis']           = $jenis;
+        $data['filter_brand']     = $filter_brand;
+        $data['filter_kategori']  = $filter_kategori;
+        $data['filter_regional']  = $filter_regional;
+        $data['hje_selector']     = $hje_selector;
 
         if ($filter_brand || $filter_kategori) {
             $builder = $db->table('hje_price hp');
@@ -126,21 +129,41 @@ class Home extends BaseController
                 $sql .= " AND hp.jenis_produk = ?";
                 $params[] = $filter_kategori;
             }
+            if ($filter_regional && $filter_regional !== 'All') {
+                $sql .= " AND hs.regional = ?";
+                $params[] = $filter_regional;
+            }
 
             $sql .= " GROUP BY hp.harga ORDER BY jumlah DESC LIMIT 5";
             $query = $db->query($sql, $params);
-        } else {
-            $query = $db->query("
-                SELECT hp.harga, COUNT(*) AS jumlah
-                FROM hje_price hp
-                JOIN hje_survey hs ON hp.hje_survey_id = hs.id
-                WHERE hs.jenis = ?
-                GROUP BY hp.harga
-                ORDER BY jumlah DESC
-                LIMIT 5
-            ", [$jenis]);
+            $data['harga_terbanyak_nasional'] = $query->getResultArray();
+
+            // Ambil total outlet nasional
+            $builder = $db->table('hje_survey hs');
+            $builder->join('hje_price hp', 'hp.hje_survey_id = hs.id');
+            $builder->select('COUNT(DISTINCT hs.outlet_id) AS total');
+            $builder->where('hs.jenis', $jenis);
+
+            if ($filter_brand) {
+                $builder->where('hp.brand', $filter_brand);
+            }
+            if ($filter_kategori) {
+                $builder->where('hp.jenis_produk', $filter_kategori);
+            }
+            if ($filter_regional && $filter_regional !== 'All') {
+                $builder->where('hs.regional', $filter_regional);
+            }
+
+            $totalOutletResult = $builder->get()->getRow();
+            $totalOutlet = $totalOutletResult ? (int) $totalOutletResult->total : 0;
+
+            // Tambahkan total_outlet ke setiap elemen
+            foreach ($data['harga_terbanyak_nasional'] as &$row) {
+                $row['total_outlet'] = $totalOutlet;
+            }
+            unset($row);
+
         }
-        $data['harga_terbanyak_nasional'] = $query->getResultArray();
 
         if ($filter_brand) {
 
@@ -156,6 +179,10 @@ class Home extends BaseController
             if ($filter_kategori) {
                 $sql .= " AND hp.jenis_produk = ?";
                 $params[] = $filter_kategori;
+            }
+            if ($filter_regional && $filter_regional !== 'All') {
+                $sql .= " AND hs.regional = ?";
+                $params[] = $filter_regional;
             }
 
             $sql .= " GROUP BY hs.week, hp.harga
@@ -205,12 +232,16 @@ class Home extends BaseController
             $where .= " AND hp.jenis_produk = ?";
             $params[] = $filter_kategori;
         }
+        if ($filter_regional && $filter_regional !== 'All') {
+                $where .= " AND hs.regional = ?";
+                $params[] = $filter_regional;
+            }
 
         // CHART REGIONAL
         $query = $db->query("
             SELECT hp1.regional, hp1.harga, hp1.jumlah
             FROM (
-                SELECT hs.regional, hp.harga, COUNT(*) AS jumlah
+                SELECT hs.regional, hp.harga, COUNT(DISTINCT hs.outlet_id) AS jumlah
                 FROM hje_price hp
                 JOIN hje_survey hs ON hp.hje_survey_id = hs.id
                 WHERE $where
@@ -219,7 +250,7 @@ class Home extends BaseController
             INNER JOIN (
                 SELECT regional, MAX(jumlah) AS max_jumlah
                 FROM (
-                    SELECT hs.regional, hp.harga, COUNT(*) AS jumlah
+                    SELECT hs.regional, hp.harga, COUNT(DISTINCT hs.outlet_id) AS jumlah
                     FROM hje_price hp
                     JOIN hje_survey hs ON hp.hje_survey_id = hs.id
                     WHERE $where
@@ -232,32 +263,64 @@ class Home extends BaseController
         ", array_merge($params, $params));
         $data['harga_terbanyak_reg'] = $query->getResultArray();
 
+        foreach ($data['harga_terbanyak_reg'] as &$row) {
+            $builder = $db->table('hje_survey hs');
+            $builder->join('hje_price hp', 'hp.hje_survey_id = hs.id');
+            $builder->select('COUNT(DISTINCT hs.outlet_id) AS total');
+            $builder->where('hs.regional', $row['regional']);
+            $builder->where('hs.jenis', $jenis);
+
+            if ($filter_brand) {
+                $builder->where('hp.brand', $filter_brand);
+            }
+            if ($filter_kategori) {
+                $builder->where('hp.jenis_produk', $filter_kategori);
+            }
+
+            $result = $builder->get()->getRow();
+            $row['total_outlet'] = $result ? (int) $result->total : 0;
+        }
+        unset($row);
+
         // CHART AREA
-        $query = $db->query("
-            SELECT hp1.area, hp1.harga, hp1.jumlah
-            FROM (
-                SELECT hs.area, hp.harga, COUNT(*) AS jumlah
+        $sql = "
+            SELECT area, harga, jumlah FROM (
+                SELECT 
+                    hs.area,
+                    hp.harga,
+                    COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                    ROW_NUMBER() OVER (PARTITION BY hs.area ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC) AS rn
                 FROM hje_price hp
                 JOIN hje_survey hs ON hp.hje_survey_id = hs.id
                 WHERE $where
                 GROUP BY hs.area, hp.harga
-            ) AS hp1
-            INNER JOIN (
-                SELECT area, MAX(jumlah) AS max_jumlah
-                FROM (
-                    SELECT hs.area, hp.harga, COUNT(*) AS jumlah
-                    FROM hje_price hp
-                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
-                    WHERE $where
-                    GROUP BY hs.area, hp.harga
-                ) AS sub
-                GROUP BY area
-            ) AS hp2
-            ON hp1.area = hp2.area AND hp1.jumlah = hp2.max_jumlah
-            ORDER BY hp1.area ASC
-        ", array_merge($params, $params));
+            ) AS ranked
+            WHERE rn = 1
+            ORDER BY area ASC
+        ";
 
+        $query = $db->query($sql, $params);
         $data['harga_terbanyak_area'] = $query->getResultArray();
+
+        // Tambahkan total_outlet per area seperti sebelumnya
+        foreach ($data['harga_terbanyak_area'] as &$row) {
+            $builder = $db->table('hje_survey hs');
+            $builder->join('hje_price hp', 'hp.hje_survey_id = hs.id');
+            $builder->select('COUNT(DISTINCT hs.outlet_id) AS total');
+            $builder->where('hs.area', $row['area']);
+            $builder->where('hs.jenis', $jenis);
+
+            if ($filter_brand) {
+                $builder->where('hp.brand', $filter_brand);
+            }
+            if ($filter_kategori) {
+                $builder->where('hp.jenis_produk', $filter_kategori);
+            }
+
+            $result = $builder->get()->getRow();
+            $row['total_outlet'] = $result ? (int) $result->total : 0;
+        }
+        unset($row);
 
         if ($filter_kategori) {
             $list_brand = $db->query("SELECT DISTINCT brand FROM hje_price WHERE jenis_produk = ? ORDER BY brand ASC", [$filter_kategori])->getResultArray();
@@ -268,6 +331,12 @@ class Home extends BaseController
 
         $list_kategori = $db->query("SELECT DISTINCT jenis_produk FROM hje_price ORDER BY jenis_produk ASC")->getResultArray();
         $data['list_kategori'] = $list_kategori;
+
+        if ($hje_selector === 'regional') {
+            $data['chart_area'] = $data['harga_terbanyak_area'];
+        } else {
+            $data['chart_regional'] = $data['harga_terbanyak_reg'];
+        }
 
         return view('dashboard_hje', $data);
     }
