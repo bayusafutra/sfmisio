@@ -110,59 +110,146 @@ class Home extends BaseController
             $data['total_brand'] = $query->getRow()->total_brand;
         }
 
-        if ($filter_brand || $filter_kategori) {
+        // CHART NASIONAL
+         if (!empty($filter_brand) || !empty($filter_kategori) || (!empty($filter_regional) && $filter_regional !== 'All')) {
 
-            // CHART NASIONAL
-            $sql = "
-                SELECT hp.harga, COUNT(*) AS jumlah
+            if (!empty($filter_regional) && $filter_regional !== 'All') {
+                // === Jika filter regional aktif, hitung per area ===
+                $params = [$jenis, $filter_regional];
+                $where = "hs.jenis = ? AND hs.regional = ?";
+
+                if (!empty($filter_brand)) {
+                    $where .= " AND hp.brand = ?";
+                    $params[] = $filter_brand;
+                }
+                if (!empty($filter_kategori)) {
+                    $where .= " AND hp.jenis_produk = ?";
+                    $params[] = $filter_kategori;
+                }
+
+                $sqlTopHargaPerArea = "
+                    SELECT area, harga, jumlah FROM (
+                        SELECT 
+                            hs.area,
+                            hp.harga,
+                            COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                            ROW_NUMBER() OVER (
+                                PARTITION BY hs.area
+                                ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+                            ) AS rn
+                        FROM hje_price hp
+                        JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                        WHERE $where
+                        GROUP BY hs.area, hp.harga
+                    ) AS ranked
+                    WHERE rn = 1
+                ";
+
+                $query = $db->query($sqlTopHargaPerArea, $params);
+                $hargaTerbanyak = $query->getResultArray();
+
+                // === Hitung total outlet per area ===
+                $builder = $db->table('hje_survey hs')
+                    ->join('hje_price hp', 'hp.hje_survey_id = hs.id')
+                    ->select('hs.area, COUNT(DISTINCT hs.outlet_id) AS total_outlet')
+                    ->where('hs.jenis', $jenis)
+                    ->where('hs.regional', $filter_regional);
+
+                if (!empty($filter_brand)) {
+                    $builder->where('hp.brand', $filter_brand);
+                }
+                if (!empty($filter_kategori)) {
+                    $builder->where('hp.jenis_produk', $filter_kategori);
+                }
+
+                $builder->groupBy('hs.area');
+                $areaTotals = $builder->get()->getResultArray();
+
+                $areaTotalMap = [];
+                foreach ($areaTotals as $row) {
+                    $areaTotalMap[$row['area']] = (int) $row['total_outlet'];
+                }
+
+                foreach ($hargaTerbanyak as &$row) {
+                    $totalOutletArea = $areaTotalMap[$row['area']] ?? 0;
+                    $row['total_outlet'] = $totalOutletArea;
+                    $row['persentase'] = $totalOutletArea > 0 ? round(($row['jumlah'] / $totalOutletArea) * 100, 2) : 0;
+                }
+                unset($row);
+
+                $data['harga_terbanyak_nasional'] = $hargaTerbanyak;
+
+            } else {
+                // === Fallback jika hanya filter brand/kategori ===
+                $sql = "
+                    SELECT hp.harga, COUNT(DISTINCT hs.outlet_id) AS jumlah
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    WHERE hs.jenis = ?
+                ";
+                $params = [$jenis];
+
+                if (!empty($filter_brand)) {
+                    $sql .= " AND hp.brand = ?";
+                    $params[] = $filter_brand;
+                }
+                if (!empty($filter_kategori)) {
+                    $sql .= " AND hp.jenis_produk = ?";
+                    $params[] = $filter_kategori;
+                }
+
+                $sql .= " GROUP BY hp.harga ORDER BY jumlah DESC LIMIT 5";
+                $query = $db->query($sql, $params);
+                $hargaTerbanyak = $query->getResultArray();
+
+                // Total outlet
+                $builder = $db->table('hje_survey hs');
+                $builder->join('hje_price hp', 'hp.hje_survey_id = hs.id');
+                $builder->select('COUNT(DISTINCT hs.outlet_id) AS total');
+                $builder->where('hs.jenis', $jenis);
+
+                if (!empty($filter_brand)) {
+                    $builder->where('hp.brand', $filter_brand);
+                }
+                if (!empty($filter_kategori)) {
+                    $builder->where('hp.jenis_produk', $filter_kategori);
+                }
+
+                $totalOutlet = $builder->get()->getRow()->total ?? 0;
+
+                foreach ($hargaTerbanyak as &$row) {
+                    $row['total_outlet'] = (int) $totalOutlet;
+                    $row['persentase'] = $totalOutlet > 0 ? round(($row['jumlah'] / $totalOutlet) * 100, 2) : 0;
+                }
+                unset($row);
+
+                $data['harga_terbanyak_nasional'] = $hargaTerbanyak;
+            }
+
+        } else {
+            // === Tanpa filter apapun (nasional) ===
+            $query = $db->query("
+                SELECT hp.harga, COUNT(DISTINCT hs.outlet_id) AS jumlah
                 FROM hje_price hp
                 JOIN hje_survey hs ON hp.hje_survey_id = hs.id
                 WHERE hs.jenis = ?
-            ";
-            $params = [$jenis];
+                GROUP BY hp.harga
+                ORDER BY jumlah DESC
+                LIMIT 5
+            ", [$jenis]);
 
-            if ($filter_brand) {
-                $sql .= " AND hp.brand = ?";
-                $params[] = $filter_brand;
-            }
-            if ($filter_kategori) {
-                $sql .= " AND hp.jenis_produk = ?";
-                $params[] = $filter_kategori;
-            }
-            if ($filter_regional && $filter_regional !== 'All') {
-                $sql .= " AND hs.regional = ?";
-                $params[] = $filter_regional;
-            }
+            $hargaTerbanyak = $query->getResultArray();
 
-            $sql .= " GROUP BY hp.harga ORDER BY jumlah DESC LIMIT 5";
-            $query = $db->query($sql, $params);
-            $data['harga_terbanyak_nasional'] = $query->getResultArray();
+            $query = $db->query("SELECT COUNT(DISTINCT outlet_id) AS total FROM hje_survey WHERE jenis = ?", [$jenis]);
+            $totalOutlet = $query->getRow()->total ?? 0;
 
-            // Ambil total outlet nasional
-            $builder = $db->table('hje_survey hs');
-            $builder->join('hje_price hp', 'hp.hje_survey_id = hs.id');
-            $builder->select('COUNT(DISTINCT hs.outlet_id) AS total');
-            $builder->where('hs.jenis', $jenis);
-
-            if ($filter_brand) {
-                $builder->where('hp.brand', $filter_brand);
-            }
-            if ($filter_kategori) {
-                $builder->where('hp.jenis_produk', $filter_kategori);
-            }
-            if ($filter_regional && $filter_regional !== 'All') {
-                $builder->where('hs.regional', $filter_regional);
-            }
-
-            $totalOutletResult = $builder->get()->getRow();
-            $totalOutlet = $totalOutletResult ? (int) $totalOutletResult->total : 0;
-
-            // Tambahkan total_outlet ke setiap elemen
-            foreach ($data['harga_terbanyak_nasional'] as &$row) {
-                $row['total_outlet'] = $totalOutlet;
+            foreach ($hargaTerbanyak as &$row) {
+                $row['total_outlet'] = (int) $totalOutlet;
+                $row['persentase'] = $totalOutlet > 0 ? round(($row['jumlah'] / $totalOutlet) * 100, 2) : 0;
             }
             unset($row);
 
+            $data['harga_terbanyak_nasional'] = $hargaTerbanyak;
         }
 
         if ($filter_brand) {
@@ -239,30 +326,23 @@ class Home extends BaseController
 
         // CHART REGIONAL
         $query = $db->query("
-            SELECT hp1.regional, hp1.harga, hp1.jumlah
-            FROM (
-                SELECT hs.regional, hp.harga, COUNT(DISTINCT hs.outlet_id) AS jumlah
+            SELECT regional, harga, jumlah FROM (
+                SELECT
+                    hs.regional,
+                    hp.harga,
+                    COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                    ROW_NUMBER() OVER (PARTITION BY hs.regional ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC) AS rn
                 FROM hje_price hp
                 JOIN hje_survey hs ON hp.hje_survey_id = hs.id
                 WHERE $where
                 GROUP BY hs.regional, hp.harga
-            ) AS hp1
-            INNER JOIN (
-                SELECT regional, MAX(jumlah) AS max_jumlah
-                FROM (
-                    SELECT hs.regional, hp.harga, COUNT(DISTINCT hs.outlet_id) AS jumlah
-                    FROM hje_price hp
-                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
-                    WHERE $where
-                    GROUP BY hs.regional, hp.harga
-                ) AS sub
-                GROUP BY regional
-            ) AS hp2
-            ON hp1.regional = hp2.regional AND hp1.jumlah = hp2.max_jumlah
-            ORDER BY hp1.regional ASC
-        ", array_merge($params, $params));
+            ) sub
+            WHERE rn = 1
+            ORDER BY regional ASC
+        ", $params);
         $data['harga_terbanyak_reg'] = $query->getResultArray();
 
+        // hitung total outlet per regional (sama seperti yang kamu punya)
         foreach ($data['harga_terbanyak_reg'] as &$row) {
             $builder = $db->table('hje_survey hs');
             $builder->join('hje_price hp', 'hp.hje_survey_id = hs.id');

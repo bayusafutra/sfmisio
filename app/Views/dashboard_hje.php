@@ -78,7 +78,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
-  <form method="GET" action="">
+  <form method="GET" action="" id="filter-form">
     <div class="row mb-xl-2 mt-2">
       <div class="col-12">
         <div class="card h-100">
@@ -99,7 +99,7 @@
               <div class="col-md-5 col-12">
                 <select name="filter_brand" id="filter_brand" class="form-select select2" style="width: 100%;">
                   <option value="">-- Brand --</option>
-                  <option value="All" <?= ($filter_kategori == "All") ? 'selected' : '' ?>>All</option>
+                  <option value="All" <?= ($filter_brand == "All") ? 'selected' : '' ?>>All</option>
                   <?php foreach ($list_brand as $brand): ?>
                     <option value="<?= $brand['brand'] ?>" <?= ($brand['brand'] == $filter_brand) ? 'selected' : '' ?>>
                       <?= $brand['brand'] ?>
@@ -115,326 +115,324 @@
         </div>
       </div>
     </div>
+
+    <?php
+      $hasBrand = !empty($filter_brand) && $filter_brand !== 'All';
+      $hasKategori = !empty($filter_kategori) && $filter_kategori !== 'All';
+      $hje_selector = $hje_selector ?? 'nasional';
+      $filter_regional = $filter_regional ?? 'All';
+    ?>
+
+    <div class="row">
+      <?php if ($hasBrand): ?>
+        <div class="col-md-6 d-flex flex-column">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <div class="card h-100">
+                <div class="card-header p-2 ps-3">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <p class="text-sm mb-0 text-capitalize">Total N Outlet</p>
+                      <h4 class="mb-0"><?= esc($total_outlet) ?></h4>
+                    </div>
+                    <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
+                      <i class="material-symbols-rounded opacity-10">weekend</i>
+                    </div>
+                  </div>
+                </div>
+                <hr class="dark horizontal my-0">
+                <div class="card-footer p-2 ps-3">
+                  <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="card h-100">
+                <div class="card-header p-2 ps-3">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <p class="text-sm mb-0 text-capitalize">Total Brand</p>
+                      <h4 class="mb-0"><?= esc($total_brand) ?></h4>
+                    </div>
+                    <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
+                      <i class="material-symbols-rounded opacity-10">person</i>
+                    </div>
+                  </div>
+                </div>
+                <hr class="dark horizontal my-0">
+                <div class="card-footer p-2 ps-3">
+                  <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <?php if ($hje_selector === 'nasional'): ?>
+            <div id="chartRegional" class="chart-section">
+              <div class="mb-3">
+                <div class="card">
+                  <div class="card-body">
+                    <h6 class="mb-0">HJE by Regional</h6>
+                    <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
+                    <div class="chart">
+                      <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
+                    </div>
+                    <hr class="dark horizontal">
+                    <div class="d-flex">
+                      <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                      <p class="mb-0 text-sm">(last updated)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <?php elseif ($hje_selector === 'regional'): ?>
+            <div id="chartArea" class="chart-section">
+              <div class="mb-3">
+                <div class="card">
+                  <div class="card-body">
+                    <h6 class="mb-0">HJE by Area</h6>
+                    <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
+                    <div class="chart">
+                      <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
+                    </div>
+                    <hr class="dark horizontal">
+                    <div class="d-flex">
+                      <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                      <p class="mb-0 text-sm">(last updated)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <div class="card">
+            <div class="card-header p-2 ps-3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+
+                  <!-- HJE Selector -->
+                  <select class="form-select fw-bold" id="hje-selector" name="hje_selector" style="width: auto; font-size: 1rem;">
+                    <option value="nasional" <?= $hje_selector === 'nasional' ? 'selected' : '' ?>>HJE Nasional</option>
+                    <option value="regional" <?= $hje_selector === 'regional' ? 'selected' : '' ?>>HJE Regional</option>
+                  </select>
+
+                  <!-- Regional Selector (only shown when regional selected) -->
+                  <div id="regional-dropdown-container" class="<?= $hje_selector === 'regional' ? '' : 'd-none' ?>">
+                    <select class="form-select form-select-sm" id="regional-selector" name="regional_selector" style="width: auto;">
+                      <option disabled <?= !$filter_regional ? 'selected' : '' ?>>Pilih Regional</option>
+                      <option value="All" <?= $filter_regional === 'All' ? 'selected' : '' ?>>All</option>
+                      <option value="1" <?= $filter_regional === '1' ? 'selected' : '' ?>>Reg 1</option>
+                      <option value="2" <?= $filter_regional === '2' ? 'selected' : '' ?>>Reg 2</option>
+                      <option value="3" <?= $filter_regional === '3' ? 'selected' : '' ?>>Reg 3</option>
+                      <option value="4" <?= $filter_regional === '4' ? 'selected' : '' ?>>Reg 4</option>
+                      <option value="5" <?= $filter_regional === '5' ? 'selected' : '' ?>>Reg 5</option>
+                      <option value="6" <?= $filter_regional === '6' ? 'selected' : '' ?>>Reg 6</option>
+                    </select>
+                  </div>
+                </div>
+
+              <p class="text-sm">Harga terbanyak</p>
+              <div class="chart">
+                <canvas id="chart-pie-nasional" class="chart-canvas" height="585" style="max-width: 100%;"></canvas>
+              </div>
+              <hr class="dark horizontal">
+              <div class="d-flex">
+                <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                <p class="mb-0 text-sm">(last updated)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-12 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h6 class="mb-0">HJE by Brand</h6>
+              <p class="text-sm">Harga terbanyak <?= $hasKategori ? "untuk kategori <strong>" . esc($filter_kategori) . "</strong>" : '' ?></p>
+              <div class="chart">
+                <canvas id="chart-line-brand" class="chart-canvas" height="500"></canvas>
+              </div>
+              <hr class="dark horizontal">
+              <div class="d-flex">
+                <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                <p class="mb-0 text-sm">(last updated)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      <?php elseif ($hasKategori): ?>
+        <div class="col-md-12 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h6 class="mb-0">HJE by Brand</h6>
+              <p class="text-sm">Harga terbanyak untuk kategori <strong><?= esc($filter_kategori) ?></strong></p>
+              <div class="chart">
+                <canvas id="chart-line-brand-kategori" class="chart-canvas" height="500"></canvas>
+              </div>
+              <hr class="dark horizontal">
+              <div class="d-flex">
+                <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                <p class="mb-0 text-sm">(last updated)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      <?php else: ?>
+        <div class="col-md-6 d-flex flex-column">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <div class="card h-100">
+                <div class="card-header p-2 ps-3">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <p class="text-sm mb-0 text-capitalize">Total N Outlet</p>
+                      <h4 class="mb-0"><?= esc($total_outlet) ?></h4>
+                    </div>
+                    <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
+                      <i class="material-symbols-rounded opacity-10">weekend</i>
+                    </div>
+                  </div>
+                </div>
+                <hr class="dark horizontal my-0">
+                <div class="card-footer p-2 ps-3">
+                  <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="card h-100">
+                <div class="card-header p-2 ps-3">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <p class="text-sm mb-0 text-capitalize">Total Brand</p>
+                      <h4 class="mb-0"><?= esc($total_brand) ?></h4>
+                    </div>
+                    <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
+                      <i class="material-symbols-rounded opacity-10">person</i>
+                    </div>
+                  </div>
+                </div>
+                <hr class="dark horizontal my-0">
+                <div class="card-footer p-2 ps-3">
+                  <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <?php if ($hje_selector === 'nasional'): ?>
+            <div id="chartRegional" class="chart-section">
+              <div class="mb-3">
+                <div class="card">
+                  <div class="card-body">
+                    <h6 class="mb-0">HJE by Regional</h6>
+                    <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
+                    <div class="chart">
+                      <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
+                    </div>
+                    <hr class="dark horizontal">
+                    <div class="d-flex">
+                      <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                      <p class="mb-0 text-sm">(last updated)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <?php elseif ($hje_selector === 'regional'): ?>
+            <div id="chartArea" class="chart-section">
+              <div class="mb-3">
+                <div class="card">
+                  <div class="card-body">
+                    <h6 class="mb-0">HJE by Area</h6>
+                    <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
+                    <div class="chart">
+                      <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
+                    </div>
+                    <hr class="dark horizontal">
+                    <div class="d-flex">
+                      <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                      <p class="mb-0 text-sm">(last updated)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <div class="card">
+            <div class="card-header p-2 ps-3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+
+                  <!-- HJE Selector -->
+                  <select class="form-select fw-bold" id="hje-selector" name="hje_selector" style="width: auto; font-size: 1rem;">
+                    <option value="nasional" <?= $hje_selector === 'nasional' ? 'selected' : '' ?>>HJE Nasional</option>
+                    <option value="regional" <?= $hje_selector === 'regional' ? 'selected' : '' ?>>HJE Regional</option>
+                  </select>
+
+                  <!-- Regional Selector (only shown when regional selected) -->
+                  <div id="regional-dropdown-container" class="<?= $hje_selector === 'regional' ? '' : 'd-none' ?>">
+                    <select class="form-select form-select-sm" id="regional-selector" name="regional_selector" style="width: auto;">
+                      <option disabled <?= !$filter_regional ? 'selected' : '' ?>>Pilih Regional</option>
+                      <option value="All" <?= $filter_regional === 'All' ? 'selected' : '' ?>>All</option>
+                      <option value="1" <?= $filter_regional === '1' ? 'selected' : '' ?>>Reg 1</option>
+                      <option value="2" <?= $filter_regional === '2' ? 'selected' : '' ?>>Reg 2</option>
+                      <option value="3" <?= $filter_regional === '3' ? 'selected' : '' ?>>Reg 3</option>
+                      <option value="4" <?= $filter_regional === '4' ? 'selected' : '' ?>>Reg 4</option>
+                      <option value="5" <?= $filter_regional === '5' ? 'selected' : '' ?>>Reg 5</option>
+                      <option value="6" <?= $filter_regional === '6' ? 'selected' : '' ?>>Reg 6</option>
+                    </select>
+                  </div>
+                </div>
+
+              <p class="text-sm">Harga terbanyak</p>
+              <div class="chart">
+                <canvas id="chart-pie-nasional" class="chart-canvas" height="585" style="max-width: 100%;"></canvas>
+              </div>
+              <hr class="dark horizontal">
+              <div class="d-flex">
+                <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                <p class="mb-0 text-sm">(last updated)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="col-md-12 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h6 class="mb-0">HJE by Brand</h6>
+              <p class="text-sm">Harga terbanyak <?= $hasKategori ? "untuk kategori <strong>" . esc($filter_kategori) . "</strong>" : '' ?></p>
+              <div class="chart">
+                <canvas id="chart-line-brand" class="chart-canvas" height="500"></canvas>
+              </div>
+              <hr class="dark horizontal">
+              <div class="d-flex">
+                <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
+                <p class="mb-0 text-sm">(last updated)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      <?php endif; ?>
+    </div>
   </form>
 
-  <?php
-    $hasKategori = !empty($filter_kategori);
-    $hasBrand    = !empty($filter_brand);
-    $hje_selector = $hje_selector ?? 'nasional';
-    $filter_regional = $filter_regional ?? 'All';
-  ?>
-
-  <div class="row">
-    <?php if ($hasBrand): ?>
-      <div class="col-md-6 d-flex flex-column">
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <div class="card h-100">
-              <div class="card-header p-2 ps-3">
-                <div class="d-flex justify-content-between">
-                  <div>
-                    <p class="text-sm mb-0 text-capitalize">Total N Outlet</p>
-                    <h4 class="mb-0"><?= esc($total_outlet) ?></h4>
-                  </div>
-                  <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
-                    <i class="material-symbols-rounded opacity-10">weekend</i>
-                  </div>
-                </div>
-              </div>
-              <hr class="dark horizontal my-0">
-              <div class="card-footer p-2 ps-3">
-                <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6 mb-3">
-            <div class="card h-100">
-              <div class="card-header p-2 ps-3">
-                <div class="d-flex justify-content-between">
-                  <div>
-                    <p class="text-sm mb-0 text-capitalize">Total Brand</p>
-                    <h4 class="mb-0"><?= esc($total_brand) ?></h4>
-                  </div>
-                  <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
-                    <i class="material-symbols-rounded opacity-10">person</i>
-                  </div>
-                </div>
-              </div>
-              <hr class="dark horizontal my-0">
-              <div class="card-footer p-2 ps-3">
-                <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <?php if ($hje_selector === 'nasional'): ?>
-          <div id="chartRegional" class="chart-section">
-            <div class="mb-3">
-              <div class="card">
-                <div class="card-body">
-                  <h6 class="mb-0">HJE by Regional</h6>
-                  <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
-                  <div class="chart">
-                    <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
-                  </div>
-                  <hr class="dark horizontal">
-                  <div class="d-flex">
-                    <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-                    <p class="mb-0 text-sm">(last updated)</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        <?php elseif ($hje_selector === 'regional'): ?>
-          <div id="chartArea" class="chart-section">
-            <div class="mb-3">
-              <div class="card">
-                <div class="card-body">
-                  <h6 class="mb-0">HJE by Area</h6>
-                  <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
-                  <div class="chart">
-                    <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
-                  </div>
-                  <hr class="dark horizontal">
-                  <div class="d-flex">
-                    <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-                    <p class="mb-0 text-sm">(last updated)</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        <?php endif; ?>
-      </div>
-
-      <div class="col-md-6 mb-3">
-        <div class="card">
-          <div class="card-header p-2 ps-3">
-            <form method="get" id="filter-form">
-              <div class="d-flex align-items-center gap-2 mb-2">
-
-                <!-- HJE Selector -->
-                <select class="form-select fw-bold" id="hje-selector" name="hje_selector" style="width: auto; font-size: 1rem;">
-                  <option value="nasional" <?= $hje_selector === 'nasional' ? 'selected' : '' ?>>HJE Nasional</option>
-                  <option value="regional" <?= $hje_selector === 'regional' ? 'selected' : '' ?>>HJE Regional</option>
-                </select>
-
-                <!-- Regional Selector (only shown when regional selected) -->
-                <div id="regional-dropdown-container" class="<?= $hje_selector === 'regional' ? '' : 'd-none' ?>">
-                  <select class="form-select form-select-sm" id="regional-selector" name="regional_selector" style="width: auto;">
-                    <option disabled <?= !$filter_regional ? 'selected' : '' ?>>Pilih Regional</option>
-                    <option value="All" <?= $filter_regional === 'All' ? 'selected' : '' ?>>All</option>
-                    <option value="1" <?= $filter_regional === '1' ? 'selected' : '' ?>>Reg 1</option>
-                    <option value="2" <?= $filter_regional === '2' ? 'selected' : '' ?>>Reg 2</option>
-                    <option value="3" <?= $filter_regional === '3' ? 'selected' : '' ?>>Reg 3</option>
-                    <option value="4" <?= $filter_regional === '4' ? 'selected' : '' ?>>Reg 4</option>
-                    <option value="5" <?= $filter_regional === '5' ? 'selected' : '' ?>>Reg 5</option>
-                    <option value="6" <?= $filter_regional === '6' ? 'selected' : '' ?>>Reg 6</option>
-                  </select>
-                </div>
-
-              </div>
-            </form>
-
-            <p class="text-sm">Harga terbanyak</p>
-            <div class="chart">
-              <canvas id="chart-pie-nasional" class="chart-canvas" height="585" style="max-width: 100%;"></canvas>
-            </div>
-            <hr class="dark horizontal">
-            <div class="d-flex">
-              <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-              <p class="mb-0 text-sm">(last updated)</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-12 mb-3">
-        <div class="card">
-          <div class="card-body">
-            <h6 class="mb-0">HJE by Brand</h6>
-            <p class="text-sm">Harga terbanyak <?= $hasKategori ? "untuk kategori <strong>" . esc($filter_kategori) . "</strong>" : '' ?></p>
-            <div class="chart">
-              <canvas id="chart-line-brand" class="chart-canvas" height="500"></canvas>
-            </div>
-            <hr class="dark horizontal">
-            <div class="d-flex">
-              <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-              <p class="mb-0 text-sm">(last updated)</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    <?php elseif ($hasKategori): ?>
-      <div class="col-md-12 mb-3">
-        <div class="card">
-          <div class="card-body">
-            <h6 class="mb-0">HJE by Brand</h6>
-            <p class="text-sm">Harga terbanyak untuk kategori <strong><?= esc($filter_kategori) ?></strong></p>
-            <div class="chart">
-              <canvas id="chart-line-brand-kategori" class="chart-canvas" height="500"></canvas>
-            </div>
-            <hr class="dark horizontal">
-            <div class="d-flex">
-              <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-              <p class="mb-0 text-sm">(last updated)</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    <?php else: ?>
-      <div class="col-md-6 d-flex flex-column">
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <div class="card h-100">
-              <div class="card-header p-2 ps-3">
-                <div class="d-flex justify-content-between">
-                  <div>
-                    <p class="text-sm mb-0 text-capitalize">Total N Outlet</p>
-                    <h4 class="mb-0"><?= esc($total_outlet) ?></h4>
-                  </div>
-                  <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
-                    <i class="material-symbols-rounded opacity-10">weekend</i>
-                  </div>
-                </div>
-              </div>
-              <hr class="dark horizontal my-0">
-              <div class="card-footer p-2 ps-3">
-                <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6 mb-3">
-            <div class="card h-100">
-              <div class="card-header p-2 ps-3">
-                <div class="d-flex justify-content-between">
-                  <div>
-                    <p class="text-sm mb-0 text-capitalize">Total Brand</p>
-                    <h4 class="mb-0"><?= esc($total_brand) ?></h4>
-                  </div>
-                  <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
-                    <i class="material-symbols-rounded opacity-10">person</i>
-                  </div>
-                </div>
-              </div>
-              <hr class="dark horizontal my-0">
-              <div class="card-footer p-2 ps-3">
-                <p class="mb-0 text-sm"><span class="text-success font-weight-bolder">(value)</span> (keterangan)</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <?php if ($hje_selector === 'nasional'): ?>
-          <div id="chartRegional" class="chart-section">
-            <div class="mb-3">
-              <div class="card">
-                <div class="card-body">
-                  <h6 class="mb-0">HJE by Regional</h6>
-                  <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
-                  <div class="chart">
-                    <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
-                  </div>
-                  <hr class="dark horizontal">
-                  <div class="d-flex">
-                    <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-                    <p class="mb-0 text-sm">(last updated)</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        <?php elseif ($hje_selector === 'regional'): ?>
-          <div id="chartArea" class="chart-section">
-            <div class="mb-3">
-              <div class="card">
-                <div class="card-body">
-                  <h6 class="mb-0">HJE by Area</h6>
-                  <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
-                  <div class="chart">
-                    <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
-                  </div>
-                  <hr class="dark horizontal">
-                  <div class="d-flex">
-                    <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-                    <p class="mb-0 text-sm">(last updated)</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        <?php endif; ?>
-      </div>
-
-      <div class="col-md-6 mb-3">
-        <div class="card">
-          <div class="card-header p-2 ps-3">
-            <form method="get" id="filter-form">
-              <div class="d-flex align-items-center gap-2 mb-2">
-
-                <!-- HJE Selector -->
-                <select class="form-select fw-bold" id="hje-selector" name="hje_selector" style="width: auto; font-size: 1rem;">
-                  <option value="nasional" <?= $hje_selector === 'nasional' ? 'selected' : '' ?>>HJE Nasional</option>
-                  <option value="regional" <?= $hje_selector === 'regional' ? 'selected' : '' ?>>HJE Regional</option>
-                </select>
-
-                <!-- Regional Selector (only shown when regional selected) -->
-                <div id="regional-dropdown-container" class="<?= $hje_selector === 'regional' ? '' : 'd-none' ?>">
-                  <select class="form-select form-select-sm" id="regional-selector" name="regional_selector" style="width: auto;">
-                    <option disabled <?= !$filter_regional ? 'selected' : '' ?>>Pilih Regional</option>
-                    <option value="All" <?= $filter_regional === 'All' ? 'selected' : '' ?>>All</option>
-                    <option value="1" <?= $filter_regional === '1' ? 'selected' : '' ?>>Reg 1</option>
-                    <option value="2" <?= $filter_regional === '2' ? 'selected' : '' ?>>Reg 2</option>
-                    <option value="3" <?= $filter_regional === '3' ? 'selected' : '' ?>>Reg 3</option>
-                    <option value="4" <?= $filter_regional === '4' ? 'selected' : '' ?>>Reg 4</option>
-                    <option value="5" <?= $filter_regional === '5' ? 'selected' : '' ?>>Reg 5</option>
-                    <option value="6" <?= $filter_regional === '6' ? 'selected' : '' ?>>Reg 6</option>
-                  </select>
-                </div>
-
-              </div>
-            </form>
-
-            <p class="text-sm">Harga terbanyak</p>
-            <div class="chart">
-              <canvas id="chart-pie-nasional" class="chart-canvas" height="585" style="max-width: 100%;"></canvas>
-            </div>
-            <hr class="dark horizontal">
-            <div class="d-flex">
-              <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-              <p class="mb-0 text-sm">(last updated)</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-      <div class="col-md-12 mb-3">
-        <div class="card">
-          <div class="card-body">
-            <h6 class="mb-0">HJE by Brand</h6>
-            <p class="text-sm">Harga terbanyak <?= $hasKategori ? "untuk kategori <strong>" . esc($filter_kategori) . "</strong>" : '' ?></p>
-            <div class="chart">
-              <canvas id="chart-line-brand" class="chart-canvas" height="500"></canvas>
-            </div>
-            <hr class="dark horizontal">
-            <div class="d-flex">
-              <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-              <p class="mb-0 text-sm">(last updated)</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    <?php endif; ?>
-  </div>
-
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const pieDataNasional = <?= json_encode($harga_terbanyak_nasional ?? []) ?>;
+  console.log("Pie Data Nasional:", pieDataNasional);
+</script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const hjeSelector = '<?= $hje_selector ?>';
@@ -494,53 +492,6 @@
     });
     }
 
-    // Chart Pie (Harga Terbanyak Nasional atau Area)
-const ctxPie = document.getElementById('chart-pie-nasional');
-if (ctxPie) {
-  const pieDataRaw = <?= json_encode($hje_selector === 'regional' ? ($chart_area ?? []) : ($harga_terbanyak_nasional ?? [])) ?>;
-
-  const labels = pieDataRaw.map(item => item.harga);
-  const data = pieDataRaw.map(item => item.jumlah);
-  const totalOutlet = pieDataRaw.length > 0 ? pieDataRaw[0].total_outlet : 0;
-
-  new Chart(ctxPie.getContext('2d'), {
-    type: 'pie',
-    data: {
-      labels: labels,
-      datasets: [{
-        label: 'Jumlah',
-        data: data,
-        backgroundColor: [
-          '#FF6384',
-          '#36A2EB',
-          '#FFCE56',
-          '#4BC0C0',
-          '#9966FF'
-        ],
-        hoverOffset: 4
-      }]
-    },
-    options: {
-      maintainAspectRatio: false,
-      responsive: true,
-      plugins: {
-        legend: {
-          position: 'bottom',
-        },
-        tooltip: {
-          callbacks: {
-            label: function (context) {
-              const label = context.label || '';
-              const jumlah = context.raw || 0;
-              const persen = totalOutlet > 0 ? ((jumlah / totalOutlet) * 100).toFixed(2) : 0;
-              return `${label}: ${jumlah} (${persen}%)`;
-            }
-          }
-        }
-      }
-    }
-  });
-}
 
   });
 </script>
@@ -634,7 +585,6 @@ if (ctxPie) {
     });
   }
 </script>
-
 <script>
   const ctxBrandKategori = document.getElementById('chart-line-brand-kategori').getContext('2d');
 
@@ -687,7 +637,6 @@ if (ctxPie) {
     }
   });
 </script>
-
 <script>
   $(document).ready(function() {
     $('#filter_brand').select2({
@@ -728,5 +677,90 @@ if (ctxPie) {
   });
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const dataHargaNasional = <?= json_encode($harga_terbanyak_nasional ?? []) ?>;
+
+    const labels = dataHargaNasional.map(item => item.harga);
+    const jumlahData = dataHargaNasional.map(item => item.jumlah);
+    const persentaseData = dataHargaNasional.map(item => item.persentase);
+
+    const ctx = document.getElementById('chart-pie-nasional').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar', // tipe dasar bar
+        data: {
+            labels: labels.map(h => 'Rp ' + parseInt(h).toLocaleString('id-ID')),
+            datasets: [
+                {
+                    label: 'Jumlah Outlet',
+                    data: jumlahData,
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1,
+                    order: 2,               // bar digambar setelah line
+                    barPercentage: 0.6,     // lebar bar supaya gak full, biar line terlihat
+                    categoryPercentage: 0.6,
+                    borderRadius: 4
+                },
+                {
+                    label: 'Persentase (%)',
+                    data: persentaseData,
+                    type: 'line',
+                    yAxisID: 'yPersen',
+                    backgroundColor: 'rgba(255, 99, 132, 0.4)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    fill: false,
+                    order: 1,               // line digambar duluan supaya bar tdk nutup penuh
+                    tension: 0.3,           // garis smooth
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    pointBackgroundColor: 'rgba(255, 99, 132, 1)'
+                }
+            ]
+        },
+        options: {
+            maintainAspectRatio: false,
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: { display: true, text: 'Jumlah Outlet' }
+                },
+                yPersen: {
+                    position: 'right',
+                    beginAtZero: true,
+                    min: 0,
+                    max: 100,
+                    title: { display: true, text: 'Persentase (%)' },
+                    ticks: { callback: value => value + '%' }
+                }
+            },
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const label = context.dataset.label || '';
+                            const value = context.raw;
+                            if (label === 'Persentase (%)') {
+                                return `${label}: ${value.toFixed(2)}%`;
+                            } else {
+                                return `${label}: ${value}`;
+                            }
+                        }
+                    }
+                },
+                legend: {
+                    position: 'top'
+                },
+                title: {
+                    display: true,
+                    text: 'Top 5 Harga Terbanyak Nasional (Outlet & Persentase)'
+                }
+            }
+        }
+    });
+});
+</script>
 <?= $this->endSection() ?>
 
