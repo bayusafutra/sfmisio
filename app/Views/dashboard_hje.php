@@ -431,7 +431,10 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
   const pieDataNasional = <?= json_encode($harga_terbanyak_nasional ?? []) ?>;
-  console.log("Pie Data Nasional:", pieDataNasional);
+  const brandLabelsKategori = <?= json_encode(array_column($harga_terbanyak_brand ?? [], 'brand')) ?>;
+  const hargaValuesKategori = <?= json_encode(array_column($harga_terbanyak_brand ?? [], 'harga')) ?>;
+
+  console.log("Pie Data Nasional:", brandLabelsKategori);
 </script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
@@ -676,8 +679,6 @@
     }
   });
 </script>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     const dataHargaNasional = <?= json_encode($harga_terbanyak_nasional ?? []) ?>;
