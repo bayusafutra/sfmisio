@@ -214,13 +214,11 @@
             <div class="card-header p-2 ps-3">
                 <div class="d-flex align-items-center gap-2 mb-2">
 
-                  <!-- HJE Selector -->
                   <select class="form-select fw-bold" id="hje-selector" name="hje_selector" style="width: auto; font-size: 1rem;">
                     <option value="nasional" <?= $hje_selector === 'nasional' ? 'selected' : '' ?>>HJE Nasional</option>
                     <option value="regional" <?= $hje_selector === 'regional' ? 'selected' : '' ?>>HJE Regional</option>
                   </select>
 
-                  <!-- Regional Selector (only shown when regional selected) -->
                   <div id="regional-dropdown-container" class="<?= $hje_selector === 'regional' ? '' : 'd-none' ?>">
                     <select class="form-select form-select-sm" id="regional-selector" name="regional_selector" style="width: auto;">
                       <option disabled <?= !$filter_regional ? 'selected' : '' ?>>Pilih Regional</option>
@@ -373,13 +371,11 @@
             <div class="card-header p-2 ps-3">
                 <div class="d-flex align-items-center gap-2 mb-2">
 
-                  <!-- HJE Selector -->
                   <select class="form-select fw-bold" id="hje-selector" name="hje_selector" style="width: auto; font-size: 1rem;">
                     <option value="nasional" <?= $hje_selector === 'nasional' ? 'selected' : '' ?>>HJE Nasional</option>
                     <option value="regional" <?= $hje_selector === 'regional' ? 'selected' : '' ?>>HJE Regional</option>
                   </select>
 
-                  <!-- Regional Selector (only shown when regional selected) -->
                   <div id="regional-dropdown-container" class="<?= $hje_selector === 'regional' ? '' : 'd-none' ?>">
                     <select class="form-select form-select-sm" id="regional-selector" name="regional_selector" style="width: auto;">
                       <option disabled <?= !$filter_regional ? 'selected' : '' ?>>Pilih Regional</option>
@@ -406,8 +402,6 @@
             </div>
           </div>
         </div>
-
-
         <div class="col-md-12 mb-3">
           <div class="card">
             <div class="card-body">
