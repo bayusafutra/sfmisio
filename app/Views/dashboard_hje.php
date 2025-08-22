@@ -176,7 +176,7 @@
                     <h6 class="mb-0">HJE by Regional</h6>
                     <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
                     <div class="chart">
-                      <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
+                      <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
                     </div>
                     <hr class="dark horizontal">
                     <div class="d-flex">
@@ -195,7 +195,7 @@
                     <h6 class="mb-0">HJE by Area</h6>
                     <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
                     <div class="chart">
-                      <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
+                      <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
                     </div>
                     <hr class="dark horizontal">
                     <div class="d-flex">
@@ -335,7 +335,7 @@
                     <h6 class="mb-0">HJE by Regional</h6>
                     <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
                     <div class="chart">
-                      <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
+                      <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
                     </div>
                     <hr class="dark horizontal">
                     <div class="d-flex">
@@ -354,7 +354,7 @@
                     <h6 class="mb-0">HJE by Area</h6>
                     <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
                     <div class="chart">
-                      <canvas id="chart-bars" class="chart-canvas" height="177"></canvas>
+                      <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
                     </div>
                     <hr class="dark horizontal">
                     <div class="d-flex">
@@ -446,7 +446,8 @@
       const chartData = <?= json_encode($hje_selector === 'regional' ? ($chart_area ?? []) : ($chart_regional ?? [])) ?>;
       const labels = chartData.map(item => item.area || item.regional);
       const data = chartData.map(item => item.harga);
-
+      const persentaseData = chartData.map(item => item.persentase);
+      console.log(data);
       new Chart(ctxBar, {
       type: 'bar',
       data: {
@@ -463,6 +464,7 @@
         }]
       },
       options: {
+        maintainAspectRatio: false,
         responsive: true,
         plugins: {
           legend: { display: false },
@@ -494,8 +496,6 @@
       }
     });
     }
-
-
   });
 </script>
 <script>

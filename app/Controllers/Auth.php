@@ -65,7 +65,7 @@ class Auth extends Controller
                 'regional_id'   => $user['regional_id']
             ]);
 
-            return redirect()->route('index_dashboard');
+            return redirect()->route('dashboard_hje');
         } else {
             $session->setFlashdata('error', 'Invalid username or password');
             return redirect()->route('sign_in')->withInput();

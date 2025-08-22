@@ -340,30 +340,27 @@ class Home extends BaseController
             WHERE rn = 1
             ORDER BY regional ASC
         ", $params);
+
         $data['harga_terbanyak_reg'] = $query->getResultArray();
 
-        // hitung total outlet per regional (sama seperti yang kamu punya)
+        // Hitung total outlet per regional (tanpa join ke harga)
         foreach ($data['harga_terbanyak_reg'] as &$row) {
             $builder = $db->table('hje_survey hs');
-            $builder->join('hje_price hp', 'hp.hje_survey_id = hs.id');
             $builder->select('COUNT(DISTINCT hs.outlet_id) AS total');
             $builder->where('hs.regional', $row['regional']);
-            $builder->where('hs.jenis', $jenis);
-
-            if ($filter_brand) {
-                $builder->where('hp.brand', $filter_brand);
-            }
-            if ($filter_kategori) {
-                $builder->where('hp.jenis_produk', $filter_kategori);
-            }
+            $builder->where('hs.jenis', $jenis); // pastikan $jenis valid
 
             $result = $builder->get()->getRow();
             $row['total_outlet'] = $result ? (int) $result->total : 0;
+
+            $row['persentase'] = $row['total_outlet'] > 0
+                ? round(($row['jumlah'] / $row['total_outlet']) * 100, 2)
+                : 0;
         }
         unset($row);
 
         // CHART AREA
-        $sql = "
+        $query = $db->query("
             SELECT area, harga, jumlah FROM (
                 SELECT 
                     hs.area,
@@ -377,28 +374,22 @@ class Home extends BaseController
             ) AS ranked
             WHERE rn = 1
             ORDER BY area ASC
-        ";
+        ", $params);
 
-        $query = $db->query($sql, $params);
         $data['harga_terbanyak_area'] = $query->getResultArray();
 
-        // Tambahkan total_outlet per area seperti sebelumnya
         foreach ($data['harga_terbanyak_area'] as &$row) {
             $builder = $db->table('hje_survey hs');
-            $builder->join('hje_price hp', 'hp.hje_survey_id = hs.id');
             $builder->select('COUNT(DISTINCT hs.outlet_id) AS total');
             $builder->where('hs.area', $row['area']);
             $builder->where('hs.jenis', $jenis);
 
-            if ($filter_brand) {
-                $builder->where('hp.brand', $filter_brand);
-            }
-            if ($filter_kategori) {
-                $builder->where('hp.jenis_produk', $filter_kategori);
-            }
-
             $result = $builder->get()->getRow();
             $row['total_outlet'] = $result ? (int) $result->total : 0;
+
+            $row['persentase'] = $row['total_outlet'] > 0
+                ? round(($row['jumlah'] / $row['total_outlet']) * 100, 2)
+                : 0;
         }
         unset($row);
 
