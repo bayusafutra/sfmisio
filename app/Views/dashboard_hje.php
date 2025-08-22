@@ -457,7 +457,7 @@
           label: 'Harga',
           data: data,
           backgroundColor: hjeSelector === 'regional'
-            ? 'rgba(54, 162, 235, 0.7)'
+            ? 'rgba(255, 99, 132, 0.7)'
             : 'rgba(255, 99, 132, 0.7)',
           // Simpan jumlah dan total_outlet dalam custom dataset property
           jumlahData: chartData.map(item => item.jumlah),
