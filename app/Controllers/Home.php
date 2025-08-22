@@ -403,6 +403,7 @@ class Home extends BaseController
         $list_kategori = $db->query("SELECT DISTINCT jenis_produk FROM hje_price ORDER BY jenis_produk ASC")->getResultArray();
         $data['list_kategori'] = $list_kategori;
 
+        //CHART REGIONAL DAN AREA
         if ($hje_selector === 'regional') {
             $data['chart_area'] = $data['harga_terbanyak_area'];
         } else {

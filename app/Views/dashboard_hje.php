@@ -427,6 +427,7 @@
       <?php endif; ?>
     </div>
   </form>
+<pre><?= json_encode($chart_regional ?? $chart_area, JSON_PRETTY_PRINT); ?></pre>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
