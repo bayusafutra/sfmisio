@@ -516,7 +516,6 @@
       filterKategori === 'All' || 
       filterBrand === 'All'
     ) {
-      // CASE 1: Tampilkan harga terbanyak dari tiap brand
       const grouped = {};
       lineDataRaw.forEach(item => {
         if (!grouped[item.brand] || item.jumlah > grouped[item.brand].jumlah) {
@@ -527,7 +526,6 @@
       labels = Object.keys(grouped).sort();
       data = labels.map(brand => grouped[brand].harga);
     } else {
-      // CASE 2: Tampilkan harga per week untuk brand tertentu
       const grouped = {};
       lineDataRaw.forEach(item => {
         if (!grouped[item.week] || item.jumlah > grouped[item.week].jumlah) {
@@ -662,7 +660,6 @@
   const regionalContainer = document.getElementById('regional-dropdown-container');
   const form = document.getElementById('filter-form');
 
-  // Tampilkan dropdown regional saat 'regional' dipilih
   hjeSelector.addEventListener('change', function () {
     form.submit(); // trigger reload
   });
@@ -671,7 +668,6 @@
     form.submit(); // trigger reload
   });
 
-  // Saat halaman load, pastikan UI sesuai nilai terakhir
   window.addEventListener('DOMContentLoaded', () => {
     if (hjeSelector.value === 'regional') {
       regionalContainer.classList.remove('d-none');

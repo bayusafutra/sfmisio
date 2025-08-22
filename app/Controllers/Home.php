@@ -114,7 +114,6 @@ class Home extends BaseController
          if (!empty($filter_brand) || !empty($filter_kategori) || (!empty($filter_regional) && $filter_regional !== 'All')) {
 
             if (!empty($filter_regional) && $filter_regional !== 'All') {
-                // === Jika filter regional aktif, hitung per area ===
                 $params = [$jenis, $filter_regional];
                 $where = "hs.jenis = ? AND hs.regional = ?";
 
@@ -148,7 +147,6 @@ class Home extends BaseController
                 $query = $db->query($sqlTopHargaPerArea, $params);
                 $hargaTerbanyak = $query->getResultArray();
 
-                // === Hitung total outlet per area ===
                 $builder = $db->table('hje_survey hs')
                     ->join('hje_price hp', 'hp.hje_survey_id = hs.id')
                     ->select('hs.area, COUNT(DISTINCT hs.outlet_id) AS total_outlet')
@@ -180,7 +178,6 @@ class Home extends BaseController
                 $data['harga_terbanyak_nasional'] = $hargaTerbanyak;
 
             } else {
-                // === Fallback jika hanya filter brand/kategori ===
                 $sql = "
                     SELECT hp.harga, COUNT(DISTINCT hs.outlet_id) AS jumlah
                     FROM hje_price hp
@@ -227,7 +224,6 @@ class Home extends BaseController
             }
 
         } else {
-            // === Tanpa filter apapun (nasional) ===
             $query = $db->query("
                 SELECT hp.harga, COUNT(DISTINCT hs.outlet_id) AS jumlah
                 FROM hje_price hp
@@ -343,7 +339,6 @@ class Home extends BaseController
 
         $data['harga_terbanyak_reg'] = $query->getResultArray();
 
-        // Hitung total outlet per regional (tanpa join ke harga)
         foreach ($data['harga_terbanyak_reg'] as &$row) {
             $builder = $db->table('hje_survey hs');
             $builder->select('COUNT(DISTINCT hs.outlet_id) AS total');
