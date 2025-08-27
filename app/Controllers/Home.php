@@ -276,14 +276,22 @@ class Home extends BaseController
             $data['harga_terbanyak_brand'] = $query->getResultArray();
         } else {
             $sql_kategori_filter = $filter_kategori ? "AND hp.jenis_produk = ?" : "";
-            $params = $filter_kategori ? [$jenis, $filter_kategori, $jenis, $filter_kategori] : [$jenis, $jenis];
+            $sql_regional_filter = ($filter_regional && $filter_regional !== 'All') ? "AND hs.regional = ?" : "";
+
+            $params = [$jenis];
+            if ($filter_kategori) $params[] = $filter_kategori;
+            if ($filter_regional && $filter_regional !== 'All') $params[] = $filter_regional;
+
+            $params = array_merge($params, [$jenis]);
+            if ($filter_kategori) $params[] = $filter_kategori;
+            if ($filter_regional && $filter_regional !== 'All') $params[] = $filter_regional;
 
             $query = $db->query("
                 SELECT hp1.brand, hp1.harga, hp1.jumlah FROM (
                     SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
                     FROM hje_price hp
                     JOIN hje_survey hs ON hp.hje_survey_id = hs.id
-                    WHERE hs.jenis = ? $sql_kategori_filter
+                    WHERE hs.jenis = ? $sql_kategori_filter $sql_regional_filter
                     GROUP BY hp.brand, hp.harga
                 ) AS hp1
                 INNER JOIN (
@@ -292,7 +300,7 @@ class Home extends BaseController
                         SELECT hp.brand, hp.harga, COUNT(*) AS jumlah
                         FROM hje_price hp
                         JOIN hje_survey hs ON hp.hje_survey_id = hs.id
-                        WHERE hs.jenis = ? $sql_kategori_filter
+                        WHERE hs.jenis = ? $sql_kategori_filter $sql_regional_filter
                         GROUP BY hp.brand, hp.harga
                     ) AS sub
                     GROUP BY brand
@@ -388,7 +396,7 @@ class Home extends BaseController
         }
         unset($row);
 
-        if ($filter_kategori) {
+        if ($filter_kategori || $filter_kategori !== 'All') {
             $list_brand = $db->query("SELECT DISTINCT brand FROM hje_price WHERE jenis_produk = ? ORDER BY brand ASC", [$filter_kategori])->getResultArray();
         } else {
             $list_brand = $db->query("SELECT DISTINCT brand FROM hje_price ORDER BY brand ASC")->getResultArray();
@@ -406,6 +414,21 @@ class Home extends BaseController
         }
 
         return view('dashboard_hje', $data);
+    }
+
+    public function getBrandByKategori()
+    {
+        $kategori = $this->request->getVar('kategori');
+
+        $db = \Config\Database::connect();
+
+        if ($kategori && $kategori !== 'All') {
+            $brands = $db->query("SELECT DISTINCT brand FROM hje_price WHERE jenis_produk = ? ORDER BY brand ASC", [$kategori])->getResultArray();
+        } else {
+            $brands = $db->query("SELECT DISTINCT brand FROM hje_price ORDER BY brand ASC")->getResultArray();
+        }
+
+        return $this->response->setJSON($brands);
     }
 
     public function getCustomerByCustomerno(string $customerno): string
@@ -466,13 +489,17 @@ class Home extends BaseController
         $jenis_survey = $this->request->getGet('jenis_survey');
         $date_from = $this->request->getGet('date_from');
         $date_to = $this->request->getGet('date_to');
+        $page = max(1, (int) $this->request->getGet('page'));
+        $perPage = 50;
+        $offset = ($page - 1) * $perPage;
 
-        $hje_survey = $db->table('hje_survey')
+
+        $builder = $db->table('hje_survey')
             ->select('hje_survey.*, hje_price.brand, hje_price.jenis_produk, hje_price.harga, YEAR(hje_survey.created_at) AS tahun')
             ->join('hje_price', 'hje_price.hje_survey_id = hje_survey.id');
 
         if (!empty($search)) {
-            $hje_survey->groupStart()
+            $builder->groupStart()
                 ->like('hje_price.brand', $search)
                 ->orLike('hje_price.jenis_produk', $search)
                 ->orLike('hje_survey.outlet_id', $search)
@@ -487,42 +514,44 @@ class Home extends BaseController
             try {
                 $start = (new \DateTime($date_from))->setTime(0, 0, 0)->format('Y-m-d H:i:s');
                 $end = (new \DateTime($date_to))->setTime(23, 59, 59)->format('Y-m-d H:i:s');
-
-                $hje_survey->where('hje_survey.created_at >=', $start)
+                $builder->where('hje_survey.created_at >=', $start)
                         ->where('hje_survey.created_at <=', $end);
             } catch (\Exception $e) {
-                // Jika date tidak valid, skip filter
+                // skip
             }
         }
 
         if (!empty($jenis_survey) && $jenis_survey !== 'All') {
-            $hje_survey->where('hje_survey.jenis', $jenis_survey);
+            $builder->where('hje_survey.jenis', $jenis_survey);
         }
 
-        $hje_survey->orderBy('hje_survey.id', 'DESC');
-        $result = $hje_survey->get()->getResultArray();
+        // Hitung total data
+        $total = $builder->countAllResults(false); // false = biar query-nya gak direset
 
-        $area = $db->table('area')->select('regional_id, nama')->get();
-        $results = $area->getResultArray();
+        // Ambil data sesuai page
+        $builder->orderBy('hje_survey.id', 'DESC')
+                ->limit($perPage, $offset);
+        $result = $builder->get()->getResultArray();
 
-        $isEmpty = count($result) === 0;
+        $totalPages = ceil($total / $perPage);
 
+        // Data area
+        $area = $db->table('area')->select('regional_id, nama')->get()->getResultArray();
         $areaData = [];
-        foreach ($results as $row) {
-            $region = $row['regional_id'];
-            $name = $row['nama'];
-            $areaData[$region][] = $name;
+        foreach ($area as $row) {
+            $areaData[$row['regional_id']][] = $row['nama'];
         }
 
         return view('survey_hje', [
             'data' => $result,
-            'error' => null,
+            'page' => $page,
+            'totalPages' => $totalPages,
             'search' => $search,
             'jenis_survey' => $jenis_survey,
             'date_from' => $date_from,
             'date_to' => $date_to,
             'areaData' => $areaData,
-            'isEmpty'   => $isEmpty,
+            'isEmpty' => count($result) === 0,
             'message' => session()->getFlashdata('error_message'),
         ]);
     }

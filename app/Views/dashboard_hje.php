@@ -245,7 +245,6 @@
             </div>
           </div>
         </div>
-
         <div class="col-md-12 mb-3">
           <div class="card">
             <div class="card-body">
@@ -421,7 +420,6 @@
       <?php endif; ?>
     </div>
   </form>
-<pre><?= json_encode($chart_regional ?? $chart_area, JSON_PRETTY_PRINT); ?></pre>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
@@ -439,7 +437,9 @@
     const ctxBar = document.getElementById('chart-bars');
     if (ctxBar) {
       const chartData = <?= json_encode($hje_selector === 'regional' ? ($chart_area ?? []) : ($chart_regional ?? [])) ?>;
-      const labels = chartData.map(item => item.area || item.regional);
+      const labels = chartData.map(item =>
+        item.area ? 'Area ' + item.area : 'Regional ' + item.regional
+      );
       const data = chartData.map(item => item.harga);
       const persentaseData = chartData.map(item => item.persentase);
       console.log(data);
@@ -474,7 +474,7 @@
                   ? ((jumlah / totalOutlet) * 100).toFixed(1)
                   : 0;
 
-                return `Harga: ${harga.toLocaleString()} (${persentase}% dari ${totalOutlet} outlet)`;
+                return `Harga: ${harga.toLocaleString()}`;
               }
             }
           }
@@ -496,14 +496,19 @@
 <script>
   const ctxLine = document.getElementById('chart-line-brand');
   if (ctxLine) {
+    // Data dari PHP
     const lineDataRaw = <?= json_encode($harga_terbanyak_brand ?? []) ?>;
 
+    // Filter dari PHP ke JS
     const filterKategori = '<?= $filter_kategori ?>';
     const filterBrand = '<?= $filter_brand ?>';
+    const hjeSelector = '<?= $hje_selector ?>';
+    const filterRegional = '<?= $filter_regional ?>';
 
     let labels = [];
     let data = [];
 
+    // Kondisi: Jika tidak ada filter spesifik, group berdasarkan brand
     if (
       !filterKategori || 
       !filterBrand || 
@@ -520,6 +525,7 @@
       labels = Object.keys(grouped).sort();
       data = labels.map(brand => grouped[brand].harga);
     } else {
+      // Jika ada filter lengkap (brand dan kategori), group by week
       const grouped = {};
       lineDataRaw.forEach(item => {
         if (!grouped[item.week] || item.jumlah > grouped[item.week].jumlah) {
@@ -531,12 +537,28 @@
       data = labels.map(week => grouped[week].harga);
     }
 
+    // Tentukan judul label X
+    let xAxisTitle = 'Brand';
+    if (filterKategori && filterBrand && filterKategori !== 'All' && filterBrand !== 'All') {
+      xAxisTitle = 'Week';
+    }
+
+    // Tentukan label chart berdasarkan selector
+    let chartLabel = 'Harga Terbanyak';
+    if (hjeSelector === 'regional' && filterRegional && filterRegional !== 'All') {
+      chartLabel += ` - Regional ${filterRegional}`;
+    } else if (hjeSelector === 'regional') {
+      chartLabel += ' - Regional (All)';
+    } else {
+      chartLabel += ' - Nasional';
+    }
+
     new Chart(ctxLine.getContext('2d'), {
       type: 'line',
       data: {
         labels: labels,
         datasets: [{
-          label: 'Harga Terbanyak',
+          label: chartLabel,
           data: data,
           fill: false,
           borderColor: '#36A2EB',
@@ -573,7 +595,7 @@
           x: {
             title: {
               display: true,
-              text: (filterKategori && filterBrand && filterKategori !== 'All' && filterBrand !== 'All') ? 'Week' : 'Brand'
+              text: xAxisTitle
             }
           }
         }
@@ -581,6 +603,7 @@
     });
   }
 </script>
+
 <script>
   const ctxBrandKategori = document.getElementById('chart-line-brand-kategori').getContext('2d');
 
@@ -754,5 +777,43 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 });
 </script>
+<script>
+  $('#filter_kategori').on('change', function () {
+  const selectedKategori = $(this).val();
+  const $brandSelect = $('#filter_brand');
+
+  $.ajax({
+    url: '<?= site_url('get-brands-by-kategori') ?>',
+    method: 'GET',
+    data: { kategori: selectedKategori },
+    success: function (data) {
+      // Destroy select2 instance dulu
+      $brandSelect.select2('destroy');
+
+      // Kosongkan & tambahkan kembali opsi
+      $brandSelect.empty();
+      $brandSelect.append('<option value="">-- Brand --</option>');
+      $brandSelect.append('<option value="All">All</option>');
+
+      data.forEach(function (item) {
+        $brandSelect.append(`<option value="${item.brand}">${item.brand}</option>`);
+      });
+
+      // Inisialisasi ulang select2
+      $brandSelect.select2({
+        placeholder: "-- Brand --",
+        allowClear: true,
+        width: '100%'
+      });
+    },
+    error: function (xhr, status, error) {
+      console.error(error);
+      alert('Gagal mengambil data brand.');
+    }
+  });
+});
+
+</script>
+
 <?= $this->endSection() ?>
 

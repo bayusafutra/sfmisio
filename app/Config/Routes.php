@@ -9,6 +9,7 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::sign_in', ['as' => 'sign_in']);
 $routes->post('/login', 'Auth::login', ['as' => 'login']);
 $routes->get('/logout', 'Auth::logout', ['as' => 'logout']);
+$routes->get('get-brands-by-kategori', 'Home::getBrandByKategori', ['filter' => 'auth']);
 
 $routes->group('HO', ['filter' => 'role:HO,REG'], function($routes) {
     $routes->get('sfm-dashboard', 'Home::index_dashboard', ['as' => 'index_dashboard', 'filter' => 'auth']);
@@ -23,6 +24,7 @@ $routes->group('HO', ['filter' => 'role:HO,REG'], function($routes) {
     $routes->get('sfm-export-hje-hasil', 'File::export_hasil_survey', ['as' => 'export_hasil_survey', 'filter' => 'auth']);
     $routes->get('sfm-save-brand', 'Home::add_brand', ['as' => 'add_brand', 'filter' => 'auth']);
 });
+
 
 
 
