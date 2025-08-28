@@ -76,6 +76,13 @@ class Home extends BaseController
         $data['filter_regional']  = $filter_regional;
         $data['hje_selector']     = $hje_selector;
 
+        if ($filter_brand === 'All') {
+            $filter_brand = null;
+        }
+        if ($filter_kategori === 'All') {
+            $filter_kategori = null;
+        }
+
         if ($filter_brand || $filter_kategori) {
             $builder = $db->table('hje_price hp');
             $builder->join('hje_survey hs', 'hp.hje_survey_id = hs.id');

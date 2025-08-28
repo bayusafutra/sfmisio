@@ -437,7 +437,7 @@ class File extends Controller
                         continue;
                     }
 
-                    if (is_numeric($value)) {
+                    if (is_numeric($value) && (float)$value > 0) {
                         $brandName = $meta['brand'];
                         $lastPrice = $existingPrices[$outletId][$brandName] ?? null;
 
