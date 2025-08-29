@@ -450,8 +450,8 @@ class Home extends BaseController
                     ? round(($row['jumlah'] / $row['total_outlet']) * 100, 2)
                     : 0;
             }
+             
             unset($row);
-
         }
 
         if ($filter_kategori || $filter_kategori !== 'All') {
