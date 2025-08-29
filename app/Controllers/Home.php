@@ -441,7 +441,6 @@ class Home extends BaseController
                 $builder->join('area a', 'hs.area = a.nama');
                 $builder->join('rayon r', 'a.id = r.area_id');
                 $builder->where('r.nama', $row['rayon']);
-                $builder->where('a.id', $area_selector);
                 $builder->where('hs.jenis', $jenis);
 
                 $result = $builder->get()->getRow();
@@ -452,6 +451,7 @@ class Home extends BaseController
                     : 0;
             }
             unset($row);
+
         }
 
         if ($filter_kategori || $filter_kategori !== 'All') {

@@ -477,50 +477,87 @@
 
     // Chart Rayon
     const ctxRayon = document.getElementById('chart-rayon');
-if (ctxRayon) {
-  const dataRayon = <?= json_encode($chart_area_filtered ?? []) ?>;
+    if (ctxRayon) {
+      const dataRayon = <?= json_encode($chart_area_filtered ?? []) ?>;
 
-  const labels = dataRayon.map(i => 'Rayon ' + i.rayon);
-  const harga = dataRayon.map(i => i.harga);
-  const jumlah = dataRayon.map(i => i.jumlah);
-  const totalOutlet = dataRayon.map(i => i.total_outlet);
+      const labels = dataRayon.map(i => 'Rayon ' + i.rayon);
+      const harga = dataRayon.map(i => i.harga);
+      const jumlah = dataRayon.map(i => i.jumlah);
+      const totalOutlet = dataRayon.map(i => i.total_outlet);
+      const persentase = dataRayon.map(i => i.persentase); // nilai 0-100 (sudah dihitung di controller)
 
-  new Chart(ctxRayon.getContext('2d'), {
-    type: 'bar',
-    data: {
-      labels,
-      datasets: [{
-        label: 'Harga',
-        data: harga,
-        backgroundColor: 'rgba(75, 192, 192, 0.7)',
-        jumlahData: jumlah,
-        totalOutletData: totalOutlet
-      }]
-    },
-    options: {
-      maintainAspectRatio: false,
-      responsive: true,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: ctx => `Harga: Rp${ctx.raw.toLocaleString()}`
+      new Chart(ctxRayon.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Harga',
+              data: harga,
+              backgroundColor: 'rgba(75, 192, 192, 0.7)',
+              borderRadius: 4,
+              barPercentage: 0.6,
+              categoryPercentage: 0.6,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Persentase (%)',
+              data: persentase,
+              type: 'line',
+              yAxisID: 'yPersen',
+              borderColor: 'rgba(255, 99, 132, 1)',
+              backgroundColor: 'rgba(255, 99, 132, 0.4)',
+              tension: 0.3,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          maintainAspectRatio: false,
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: 'Harga (Rp)'
+              }
+            },
+            yPersen: {
+              beginAtZero: true,
+              max: 100,
+              position: 'right',
+              title: {
+                display: true,
+                text: 'Persentase (%)'
+              },
+              ticks: {
+                callback: value => value + '%'
+              },
+              grid: {
+                drawOnChartArea: false // supaya tidak tabrakan dengan sumbu kiri
+              }
+            }
+          },
+          plugins: {
+            legend: { display: true },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  if (ctx.dataset.label === 'Persentase (%)') {
+                    return `Persentase: ${ctx.raw.toFixed(2)}%`;
+                  } else {
+                    return `Harga: Rp${ctx.raw.toLocaleString()}`;
+                  }
+                }
+              }
+            }
           }
         }
-      },
-      scales: {
-        y: {
-          beginAtZero: true,
-          title: {
-            display: true,
-            text: 'Harga (Rp)'
-          }
-        }
-      }
+      });
     }
-  });
-}
-
 
     // Chart Bar: Area / Regional
     const ctxBar = document.getElementById('chart-bars');
