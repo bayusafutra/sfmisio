@@ -191,12 +191,33 @@
             <div id="chartArea" class="chart-section">
               <div class="mb-3">
                 <div class="card">
-                  <div class="card-body">
-                    <h6 class="mb-0">HJE by Area</h6>
-                    <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
-                    <div class="chart">
-                      <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
+                  <div class="card-body p-2 ps-3">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+
+                      <h6 class="mb-0">HJE by Area</h6>
+                      <div id="area-dropdown-container" class="<?= $hje_selector === 'regional' ? '' : 'd-none' ?>">
+                        <select name="area_selector" id="area_selector" class="form-select select2" style="width: 100%;">
+                          <option value="" disabled>Pilih Area</option>
+                          <option value="All" <?= (strtolower($area_selector) === 'all') ? 'selected' : '' ?>>All</option>
+                          <?php foreach ($list_area as $area): ?>
+                            <option value="<?= $area['id'] ?>" <?= ($area['id'] == $area_selector) ? 'selected' : '' ?>>
+                              <?= $area['nama'] ?>
+                            </option>
+                          <?php endforeach; ?>
+                        </select>
+                      </div>
                     </div>
+                    <?php if ($area_selector !== 'All' || !empty($area_selector)): ?>
+                      <p class="text-sm">(<span class="font-weight-bolder">By Rayon</span>) Harga terbanyak</p>
+                      <div class="chart">
+                        <canvas id="chart-rayon" class="chart-canvas" height="467"></canvas>
+                      </div>
+                    <?php else:?>
+                      <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
+                      <div class="chart">
+                        <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
+                      </div>
+                    <?php endif; ?>
                     <hr class="dark horizontal">
                     <div class="d-flex">
                       <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
@@ -347,12 +368,33 @@
             <div id="chartArea" class="chart-section">
               <div class="mb-3">
                 <div class="card">
-                  <div class="card-body">
-                    <h6 class="mb-0">HJE by Area</h6>
-                    <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
-                    <div class="chart">
-                      <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
+                  <div class="card-body p-2 ps-3">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+
+                      <h6 class="mb-0">HJE by Area</h6>
+                      <div id="area-dropdown-container" class="<?= $hje_selector === 'regional' ? '' : 'd-none' ?>">
+                        <select name="area_selector" id="area_selector" class="form-select select2" style="width: 100%;">
+                          <option value="" disabled>Pilih Area</option>
+                          <option value="All" <?= ($area_selector == "All") ? 'selected' : '' ?>>All</option>
+                          <?php foreach ($list_area as $area): ?>
+                            <option value="<?= $area['id'] ?>" <?= ($area['id'] == $area_selector) ? 'selected' : '' ?>>
+                              <?= $area['nama'] ?>
+                            </option>
+                          <?php endforeach; ?>
+                        </select>
+                      </div>
                     </div>
+                    <?php if ($area_selector !== 'All' && !empty($area_selector)): ?>
+                      <p class="text-sm">(<span class="font-weight-bolder">By Rayon</span>) Harga terbanyak</p>
+                      <div class="chart">
+                        <canvas id="chart-rayon" class="chart-canvas" height="467"></canvas>
+                      </div>
+                    <?php else:?>
+                      <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
+                      <div class="chart">
+                        <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
+                      </div>
+                    <?php endif; ?>
                     <hr class="dark horizontal">
                     <div class="d-flex">
                       <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
@@ -423,397 +465,316 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-  const pieDataNasional = <?= json_encode($harga_terbanyak_nasional ?? []) ?>;
-  const brandLabelsKategori = <?= json_encode(array_column($harga_terbanyak_brand ?? [], 'brand')) ?>;
-  const hargaValuesKategori = <?= json_encode(array_column($harga_terbanyak_brand ?? [], 'harga')) ?>;
-
-  console.log("Pie Data Nasional:", brandLabelsKategori);
-</script>
-<script>
   document.addEventListener('DOMContentLoaded', function () {
-    const hjeSelector = '<?= $hje_selector ?>';
-
-    // Chart Bar (Area/Regional)
-    const ctxBar = document.getElementById('chart-bars');
-    if (ctxBar) {
-      const chartData = <?= json_encode($hje_selector === 'regional' ? ($chart_area ?? []) : ($chart_regional ?? [])) ?>;
-      const labels = chartData.map(item =>
-        item.area ? 'Area ' + item.area : 'Regional ' + item.regional
-      );
-      const data = chartData.map(item => item.harga);
-      const persentaseData = chartData.map(item => item.persentase);
-      console.log(data);
-      new Chart(ctxBar, {
-      type: 'bar',
-      data: {
-        labels: labels,
-        datasets: [{
-          label: 'Harga',
-          data: data,
-          backgroundColor: hjeSelector === 'regional'
-            ? 'rgba(255, 99, 132, 0.7)'
-            : 'rgba(255, 99, 132, 0.7)',
-          // Simpan jumlah dan total_outlet dalam custom dataset property
-          jumlahData: chartData.map(item => item.jumlah),
-          totalOutletData: chartData.map(item => item.total_outlet)
-        }]
-      },
-      options: {
-        maintainAspectRatio: false,
-        responsive: true,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              label: function(context) {
-                const harga = context.raw;
-                const index = context.dataIndex;
-                const jumlah = context.dataset.jumlahData[index];
-                const totalOutlet = context.dataset.totalOutletData[index];
-                const persentase = totalOutlet > 0
-                  ? ((jumlah / totalOutlet) * 100).toFixed(1)
-                  : 0;
-
-                return `Harga: ${harga.toLocaleString()}`;
-              }
-            }
-          }
-        },
-        scales: {
-          y: {
-            beginAtZero: true,
-            title: {
-              display: true,
-              text: 'Harga'
-            }
-          }
-        }
-      }
-    });
-    }
-  });
-</script>
-<script>
-  const ctxLine = document.getElementById('chart-line-brand');
-  if (ctxLine) {
-    // Data dari PHP
-    const lineDataRaw = <?= json_encode($harga_terbanyak_brand ?? []) ?>;
-
-    // Filter dari PHP ke JS
+    // Inisialisasi Data dari PHP
+    const pieDataNasional = <?= json_encode($harga_terbanyak_nasional ?? []) ?>;
+    const brandLabelsKategori = <?= json_encode(array_column($harga_terbanyak_brand ?? [], 'brand')) ?>;
+    const hargaValuesKategori = <?= json_encode(array_column($harga_terbanyak_brand ?? [], 'harga')) ?>;
+    const hjeSelectorValue = '<?= $hje_selector ?>';
     const filterKategori = '<?= $filter_kategori ?>';
     const filterBrand = '<?= $filter_brand ?>';
-    const hjeSelector = '<?= $hje_selector ?>';
     const filterRegional = '<?= $filter_regional ?>';
 
-    let labels = [];
-    let data = [];
+    // Chart Rayon
+    const ctxRayon = document.getElementById('chart-rayon');
+if (ctxRayon) {
+  const dataRayon = <?= json_encode($chart_area_filtered ?? []) ?>;
 
-    // Kondisi: Jika tidak ada filter spesifik, group berdasarkan brand
-    if (
-      !filterKategori || 
-      !filterBrand || 
-      filterKategori === 'All' || 
-      filterBrand === 'All'
-    ) {
-      const grouped = {};
-      lineDataRaw.forEach(item => {
-        if (!grouped[item.brand] || item.jumlah > grouped[item.brand].jumlah) {
-          grouped[item.brand] = { harga: item.harga, jumlah: item.jumlah };
-        }
-      });
+  const labels = dataRayon.map(i => 'Rayon ' + i.rayon);
+  const harga = dataRayon.map(i => i.harga);
+  const jumlah = dataRayon.map(i => i.jumlah);
+  const totalOutlet = dataRayon.map(i => i.total_outlet);
 
-      labels = Object.keys(grouped).sort();
-      data = labels.map(brand => grouped[brand].harga);
-    } else {
-      // Jika ada filter lengkap (brand dan kategori), group by week
-      const grouped = {};
-      lineDataRaw.forEach(item => {
-        if (!grouped[item.week] || item.jumlah > grouped[item.week].jumlah) {
-          grouped[item.week] = { harga: item.harga, jumlah: item.jumlah };
-        }
-      });
-
-      labels = Object.keys(grouped).sort();
-      data = labels.map(week => grouped[week].harga);
-    }
-
-    // Tentukan judul label X
-    let xAxisTitle = 'Brand';
-    if (filterKategori && filterBrand && filterKategori !== 'All' && filterBrand !== 'All') {
-      xAxisTitle = 'Week';
-    }
-
-    // Tentukan label chart berdasarkan selector
-    let chartLabel = 'Harga Terbanyak';
-    if (hjeSelector === 'regional' && filterRegional && filterRegional !== 'All') {
-      chartLabel += ` - Regional ${filterRegional}`;
-    } else if (hjeSelector === 'regional') {
-      chartLabel += ' - Regional (All)';
-    } else {
-      chartLabel += ' - Nasional';
-    }
-
-    new Chart(ctxLine.getContext('2d'), {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [{
-          label: chartLabel,
-          data: data,
-          fill: false,
-          borderColor: '#36A2EB',
-          backgroundColor: '#36A2EB',
-          tension: 0.3,
-          pointRadius: 4,
-          pointHoverRadius: 6,
-        }]
-      },
-      options: {
-        maintainAspectRatio: false,
-        responsive: true,
-        plugins: {
-          legend: {
-            display: true,
-            position: 'top',
-          },
-          tooltip: {
-            callbacks: {
-              label: function(context) {
-                return `Harga: ${context.raw}`;
-              }
-            }
-          }
-        },
-        scales: {
-          y: {
-            beginAtZero: false,
-            title: {
-              display: true,
-              text: 'Harga'
-            }
-          },
-          x: {
-            title: {
-              display: true,
-              text: xAxisTitle
-            }
-          }
-        }
-      }
-    });
-  }
-</script>
-
-<script>
-  const ctxBrandKategori = document.getElementById('chart-line-brand-kategori').getContext('2d');
-
-  new Chart(ctxBrandKategori, {
-    type: 'line',
+  new Chart(ctxRayon.getContext('2d'), {
+    type: 'bar',
     data: {
-      labels: brandLabelsKategori,
+      labels,
       datasets: [{
-        label: 'Harga Terbanyak',
-        data: hargaValuesKategori,
-        fill: false,
-        borderColor: '#36A2EB',
-        backgroundColor: '#36A2EB',
-        tension: 0.3,
-        pointRadius: 4,
-        pointHoverRadius: 6,
+        label: 'Harga',
+        data: harga,
+        backgroundColor: 'rgba(75, 192, 192, 0.7)',
+        jumlahData: jumlah,
+        totalOutletData: totalOutlet
       }]
     },
     options: {
       maintainAspectRatio: false,
       responsive: true,
       plugins: {
-        legend: {
-          display: true,
-          position: 'top',
-        },
+        legend: { display: false },
         tooltip: {
           callbacks: {
-            label: function(context) {
-              return `Harga: Rp${context.raw.toLocaleString()}`;
-            }
+            label: ctx => `Harga: Rp${ctx.raw.toLocaleString()}`
           }
         }
       },
       scales: {
         y: {
-          beginAtZero: false,
+          beginAtZero: true,
           title: {
             display: true,
             text: 'Harga (Rp)'
-          }
-        },
-        x: {
-          title: {
-            display: true,
-            text: 'Brand'
           }
         }
       }
     }
   });
+}
+
+
+    // Chart Bar: Area / Regional
+    const ctxBar = document.getElementById('chart-bars');
+    if (ctxBar) {
+      const dataSource = <?= json_encode($hje_selector === 'regional' ? ($chart_area ?? []) : ($chart_regional ?? [])) ?>;
+      const labels = dataSource.map(i => i.area ? 'Area ' + i.area : 'Regional ' + i.regional);
+      new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Harga',
+            data: dataSource.map(i => i.harga),
+            backgroundColor: 'rgba(255, 99, 132, 0.7)',
+            jumlahData: dataSource.map(i => i.jumlah),
+            totalOutletData: dataSource.map(i => i.total_outlet)
+          }]
+        },
+        options: {
+          maintainAspectRatio: false,
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `Harga: ${ctx.raw.toLocaleString()}`
+              }
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, title: { display: true, text: 'Harga' } }
+          }
+        }
+      });
+    }
+
+    // Chart Line: Brand / Mingguan
+    const ctxLine = document.getElementById('chart-line-brand');
+    if (ctxLine) {
+      const raw = <?= json_encode($harga_terbanyak_brand ?? []) ?>;
+      let labels = [], data = [];
+
+      if (!filterKategori || !filterBrand || filterKategori === 'All' || filterBrand === 'All') {
+        const grouped = {};
+        raw.forEach(i => { if (!grouped[i.brand] || i.jumlah > grouped[i.brand].jumlah) grouped[i.brand] = i; });
+        labels = Object.keys(grouped).sort();
+        data = labels.map(l => grouped[l].harga);
+      } else {
+        const grouped = {};
+        raw.forEach(i => { if (!grouped[i.week] || i.jumlah > grouped[i.week].jumlah) grouped[i.week] = i; });
+        labels = Object.keys(grouped).sort();
+        data = labels.map(l => grouped[l].harga);
+      }
+
+      const label = `Harga Terbanyak - ${hjeSelectorValue === 'regional' ? `Regional ${filterRegional || '(All)'}` : 'Nasional'}`;
+      const xTitle = (filterKategori && filterBrand && filterKategori !== 'All' && filterBrand !== 'All') ? 'Week' : 'Brand';
+
+      new Chart(ctxLine, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label,
+            data,
+            borderColor: '#36A2EB',
+            backgroundColor: '#36A2EB',
+            tension: 0.3,
+            pointRadius: 4,
+            pointHoverRadius: 6
+          }]
+        },
+        options: {
+          maintainAspectRatio: false,
+          responsive: true,
+          plugins: {
+            tooltip: {
+              callbacks: { label: ctx => `Harga: ${ctx.raw}` }
+            }
+          },
+          scales: {
+            y: { title: { display: true, text: 'Harga' } },
+            x: { title: { display: true, text: xTitle } }
+          }
+        }
+      });
+    }
+
+    // Chart Line: Brand per Kategori
+    const ctxKategori = document.getElementById('chart-line-brand-kategori');
+    if (ctxKategori) {
+      new Chart(ctxKategori.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: brandLabelsKategori,
+          datasets: [{
+            label: 'Harga Terbanyak',
+            data: hargaValuesKategori,
+            borderColor: '#36A2EB',
+            backgroundColor: '#36A2EB',
+            tension: 0.3,
+            pointRadius: 4,
+            pointHoverRadius: 6
+          }]
+        },
+        options: {
+          maintainAspectRatio: false,
+          responsive: true,
+          plugins: {
+            tooltip: {
+              callbacks: { label: ctx => `Harga: Rp${ctx.raw.toLocaleString()}` }
+            }
+          },
+          scales: {
+            y: { title: { display: true, text: 'Harga (Rp)' } },
+            x: { title: { display: true, text: 'Brand' } }
+          }
+        }
+      });
+    }
+
+    // Chart Pie Nasional (Bar + Line)
+    const ctxPie = document.getElementById('chart-pie-nasional');
+    if (ctxPie) {
+      const labels = pieDataNasional.map(i => 'Rp ' + parseInt(i.harga).toLocaleString('id-ID'));
+      const jumlah = pieDataNasional.map(i => i.jumlah);
+      const persen = pieDataNasional.map(i => i.persentase);
+
+      new Chart(ctxPie.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Jumlah Outlet',
+              data: jumlah,
+              backgroundColor: 'rgba(54, 162, 235, 0.7)',
+              borderColor: 'rgba(54, 162, 235, 1)',
+              order: 2,
+              barPercentage: 0.6,
+              categoryPercentage: 0.6,
+              borderRadius: 4
+            },
+            {
+              label: 'Persentase (%)',
+              data: persen,
+              type: 'line',
+              yAxisID: 'yPersen',
+              borderColor: 'rgba(255,99,132,1)',
+              backgroundColor: 'rgba(255,99,132,0.4)',
+              tension: 0.3,
+              order: 1,
+              pointRadius: 5,
+              pointHoverRadius: 7
+            }
+          ]
+        },
+        options: {
+          maintainAspectRatio: false,
+          responsive: true,
+          scales: {
+            y: { title: { display: true, text: 'Jumlah Outlet' } },
+            yPersen: {
+              position: 'right',
+              beginAtZero: true,
+              max: 100,
+              title: { display: true, text: 'Persentase (%)' },
+              ticks: { callback: val => val + '%' }
+            }
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  return ctx.dataset.label === 'Persentase (%)'
+                    ? `Persentase: ${ctx.raw.toFixed(2)}%`
+                    : `Jumlah Outlet: ${ctx.raw}`;
+                }
+              }
+            },
+            title: {
+              display: true,
+              text: 'Top 5 Harga Terbanyak Nasional (Outlet & Persentase)'
+            }
+          }
+        }
+      });
+    }
+
+    // Tampilkan dropdown regional jika dipilih
+    const hjeSelector = document.getElementById('hje-selector');
+    const regionalContainer = document.getElementById('regional-dropdown-container');
+    const form = document.getElementById('filter-form');
+    if (hjeSelector) {
+      if (hjeSelector.value === 'regional') regionalContainer?.classList.remove('d-none');
+      hjeSelector.addEventListener('change', () => form.submit());
+    }
+    document.getElementById('regional-selector')?.addEventListener('change', () => form.submit());
+    $('#area_selector').on('change', function () {
+      $('#filter-form').submit();
+    });
+
+  });
 </script>
+
 <script>
-  $(document).ready(function() {
-    $('#filter_brand').select2({
-      placeholder: "-- Brand --",
+  $(document).ready(function () {
+    // Inisialisasi Select2
+    $('#filter_brand, #filter_kategori').select2({
+      placeholder: "-- Brand / Kategori --",
       allowClear: true,
       width: '100%'
     });
 
-    $('#filter_kategori').select2({
-      placeholder: "-- Kategori --",
-      minimumResultsForSearch: Infinity,
-      width: 'resolve'
-    });
-  });
-</script>
-
-<script>
-  const hjeSelector = document.getElementById('hje-selector');
-  const regionalContainer = document.getElementById('regional-dropdown-container');
-  const form = document.getElementById('filter-form');
-
-  hjeSelector.addEventListener('change', function () {
-    form.submit(); // trigger reload
-  });
-
-  document.getElementById('regional-selector').addEventListener('change', function () {
-    form.submit(); // trigger reload
-  });
-
-  window.addEventListener('DOMContentLoaded', () => {
-    if (hjeSelector.value === 'regional') {
-      regionalContainer.classList.remove('d-none');
-    } else {
-      regionalContainer.classList.add('d-none');
-    }
-  });
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    const dataHargaNasional = <?= json_encode($harga_terbanyak_nasional ?? []) ?>;
-
-    const labels = dataHargaNasional.map(item => item.harga);
-    const jumlahData = dataHargaNasional.map(item => item.jumlah);
-    const persentaseData = dataHargaNasional.map(item => item.persentase);
-
-    const ctx = document.getElementById('chart-pie-nasional').getContext('2d');
-    new Chart(ctx, {
-        type: 'bar', // tipe dasar bar
-        data: {
-            labels: labels.map(h => 'Rp ' + parseInt(h).toLocaleString('id-ID')),
-            datasets: [
-                {
-                    label: 'Jumlah Outlet',
-                    data: jumlahData,
-                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
-                    borderColor: 'rgba(54, 162, 235, 1)',
-                    borderWidth: 1,
-                    order: 2,               // bar digambar setelah line
-                    barPercentage: 0.6,     // lebar bar supaya gak full, biar line terlihat
-                    categoryPercentage: 0.6,
-                    borderRadius: 4
-                },
-                {
-                    label: 'Persentase (%)',
-                    data: persentaseData,
-                    type: 'line',
-                    yAxisID: 'yPersen',
-                    backgroundColor: 'rgba(255, 99, 132, 0.4)',
-                    borderColor: 'rgba(255, 99, 132, 1)',
-                    fill: false,
-                    order: 1,               // line digambar duluan supaya bar tdk nutup penuh
-                    tension: 0.3,           // garis smooth
-                    pointRadius: 5,
-                    pointHoverRadius: 7,
-                    pointBackgroundColor: 'rgba(255, 99, 132, 1)'
-                }
-            ]
+    // Filter brand berdasarkan kategori
+    $('#filter_kategori').on('change', function () {
+      const kategori = $(this).val();
+      $.ajax({
+        url: '<?= site_url('get-brands-by-kategori') ?>',
+        method: 'GET',
+        data: { kategori },
+        success: function (data) {
+          const $brand = $('#filter_brand');
+          $brand.select2('destroy').empty().append('<option value="">-- Brand --</option><option value="All">All</option>');
+          data.forEach(item => $brand.append(`<option value="${item.brand}">${item.brand}</option>`));
+          $brand.select2({ placeholder: "-- Brand --", allowClear: true, width: '100%' });
         },
-        options: {
-            maintainAspectRatio: false,
-            responsive: true,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    title: { display: true, text: 'Jumlah Outlet' }
-                },
-                yPersen: {
-                    position: 'right',
-                    beginAtZero: true,
-                    min: 0,
-                    max: 100,
-                    title: { display: true, text: 'Persentase (%)' },
-                    ticks: { callback: value => value + '%' }
-                }
-            },
-            plugins: {
-                tooltip: {
-                    callbacks: {
-                        label: function(context) {
-                            const label = context.dataset.label || '';
-                            const value = context.raw;
-                            if (label === 'Persentase (%)') {
-                                return `${label}: ${value.toFixed(2)}%`;
-                            } else {
-                                return `${label}: ${value}`;
-                            }
-                        }
-                    }
-                },
-                legend: {
-                    position: 'top'
-                },
-                title: {
-                    display: true,
-                    text: 'Top 5 Harga Terbanyak Nasional (Outlet & Persentase)'
-                }
-            }
+        error: (xhr, status, err) => {
+          console.error(err);
+          alert('Gagal mengambil data brand.');
         }
+      });
     });
-});
-</script>
-<script>
-  $('#filter_kategori').on('change', function () {
-  const selectedKategori = $(this).val();
-  const $brandSelect = $('#filter_brand');
 
-  $.ajax({
-    url: '<?= site_url('get-brands-by-kategori') ?>',
-    method: 'GET',
-    data: { kategori: selectedKategori },
-    success: function (data) {
-      // Destroy select2 instance dulu
-      $brandSelect.select2('destroy');
-
-      // Kosongkan & tambahkan kembali opsi
-      $brandSelect.empty();
-      $brandSelect.append('<option value="">-- Brand --</option>');
-      $brandSelect.append('<option value="All">All</option>');
-
-      data.forEach(function (item) {
-        $brandSelect.append(`<option value="${item.brand}">${item.brand}</option>`);
+    $('#regional_selector').on('change', function () {
+      const regional = $(this).val();
+      $.ajax({
+        url: '<?= site_url('get-areas-by-regional') ?>',
+        method: 'GET',
+        data: { regional_selector: regional }, // ← PERBAIKI INI
+        success: function (data) {
+          const $areaSelect = $('#area_selector');
+          $areaSelect.select2('destroy').empty().append('<option value="">Pilih Area</option><option value="All">All</option>');
+          data.forEach(item => $areaSelect.append(`<option value="${item.area}">${item.area}</option>`));
+          $areaSelect.select2({ placeholder: "Pilih Area", allowClear: true, width: '100%' });
+        },
+        error: (xhr, status, err) => {
+          console.error(err);
+          alert('Gagal mengambil data area.');
+        }
       });
-
-      // Inisialisasi ulang select2
-      $brandSelect.select2({
-        placeholder: "-- Brand --",
-        allowClear: true,
-        width: '100%'
-      });
-    },
-    error: function (xhr, status, error) {
-      console.error(error);
-      alert('Gagal mengambil data brand.');
-    }
+    });
   });
-});
-
 </script>
+
 
 <?= $this->endSection() ?>
 

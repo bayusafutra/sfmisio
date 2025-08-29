@@ -10,6 +10,7 @@ $routes->get('/', 'Home::sign_in', ['as' => 'sign_in']);
 $routes->post('/login', 'Auth::login', ['as' => 'login']);
 $routes->get('/logout', 'Auth::logout', ['as' => 'logout']);
 $routes->get('get-brands-by-kategori', 'Home::getBrandByKategori', ['filter' => 'auth']);
+$routes->get('get-areas-by-regional', 'Home::getAreasByRegional', ['filter' => 'auth']);
 
 $routes->group('HO', ['filter' => 'role:HO,REG'], function($routes) {
     $routes->get('sfm-dashboard', 'Home::index_dashboard', ['as' => 'index_dashboard', 'filter' => 'auth']);

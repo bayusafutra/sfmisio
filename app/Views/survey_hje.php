@@ -436,7 +436,7 @@
       }
       else if (selected === 'Grosir') {
         regionContainer.style.display = 'block';
-        areaContainer.style.display = 'none';
+        areaContainer.style.display = 'block';
         weekContainer.style.display = 'block';
 
         regionalSelect.setAttribute('required', 'required');

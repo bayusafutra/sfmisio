@@ -69,12 +69,14 @@ class Home extends BaseController
         $filter_brand     = $this->request->getGet('filter_brand');
         $filter_kategori  = $this->request->getGet('filter_kategori');
         $filter_regional  = $this->request->getGet('regional_selector');
-        $hje_selector     = $this->request->getGet('hje_selector');    
+        $hje_selector     = $this->request->getGet('hje_selector');   
+        $area_selector     = $this->request->getGet('area_selector');   
 
         $data['filter_brand']     = $filter_brand;
         $data['filter_kategori']  = $filter_kategori;
         $data['filter_regional']  = $filter_regional;
         $data['hje_selector']     = $hje_selector;
+        $data['area_selector']     = $area_selector;
 
         if ($filter_brand === 'All') {
             $filter_brand = null;
@@ -403,6 +405,55 @@ class Home extends BaseController
         }
         unset($row);
 
+        // CHART RAYON (jika area_selector dipilih)
+        if (!empty($area_selector) && $area_selector !== 'All') {
+            // Tambahkan kondisi area_id ke $where
+            $where .= " AND a.id = ?";
+            $params[] = $area_selector;
+
+            $query = $db->query("
+                SELECT rayon, harga, jumlah FROM (
+                    SELECT 
+                        r.nama AS rayon,
+                        hp.harga,
+                        COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                        ROW_NUMBER() OVER (
+                            PARTITION BY r.nama 
+                            ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+                        ) AS rn
+                    FROM hje_price hp
+                    JOIN hje_survey hs ON hp.hje_survey_id = hs.id
+                    JOIN area a ON hs.area = a.nama
+                    JOIN rayon r ON a.id = r.area_id
+                    WHERE $where
+                    GROUP BY r.nama, hp.harga
+                ) AS ranked
+                WHERE rn = 1
+                ORDER BY rayon ASC
+            ", $params);
+
+            $data['chart_area_filtered'] = $query->getResultArray();
+
+            // Hitung total outlet & persentase untuk masing-masing rayon
+            foreach ($data['chart_area_filtered'] as &$row) {
+                $builder = $db->table('hje_survey hs');
+                $builder->select('COUNT(DISTINCT hs.outlet_id) AS total');
+                $builder->join('area a', 'hs.area = a.nama');
+                $builder->join('rayon r', 'a.id = r.area_id');
+                $builder->where('r.nama', $row['rayon']);
+                $builder->where('a.id', $area_selector);
+                $builder->where('hs.jenis', $jenis);
+
+                $result = $builder->get()->getRow();
+                $row['total_outlet'] = $result ? (int) $result->total : 0;
+
+                $row['persentase'] = $row['total_outlet'] > 0
+                    ? round(($row['jumlah'] / $row['total_outlet']) * 100, 2)
+                    : 0;
+            }
+            unset($row);
+        }
+
         if ($filter_kategori || $filter_kategori !== 'All') {
             $list_brand = $db->query("SELECT DISTINCT brand FROM hje_price WHERE jenis_produk = ? ORDER BY brand ASC", [$filter_kategori])->getResultArray();
         } else {
@@ -412,6 +463,19 @@ class Home extends BaseController
 
         $list_kategori = $db->query("SELECT DISTINCT jenis_produk FROM hje_price ORDER BY jenis_produk ASC")->getResultArray();
         $data['list_kategori'] = $list_kategori;
+
+        if ($filter_regional && $filter_regional !== 'All') {
+            $list_area = $db->query("
+                SELECT DISTINCT area.nama AS nama, area.id
+                FROM area
+                JOIN regional ON regional.id = area.regional_id
+                WHERE regional.id = ?
+                ORDER BY area.nama ASC
+            ", [$filter_regional])->getResultArray();
+        } else {
+            $list_area = $db->query("SELECT DISTINCT nama, id FROM area ORDER BY nama ASC")->getResultArray();
+        }
+        $data['list_area'] = $list_area;
 
         //CHART REGIONAL DAN AREA
         if ($hje_selector === 'regional') {
