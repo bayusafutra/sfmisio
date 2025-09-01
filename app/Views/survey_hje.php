@@ -411,6 +411,27 @@
       </nav>
     <?php endif; ?>
   </div>
+
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-primary text-white">
+      <h6 class="mb-0">MEKANISME SURVEY HJE SOB by AREA :</h6>
+    </div>
+    <div class="card-body">
+      <p style="font-size: 13px;"><b>1. Brand Survey</b>  Sesuai SOB masing2 Regional yang sudah ditentukan + SOB Brand lokal yang ditentukan masing2 regional</p>
+      <p style="font-size: 13px;"><b>2. Jumlah Outlet Survey</b>  RETAIL : 20 Outlet per Rayon,  GROSIR : 20 Outlet per Area</p>
+      <p style="font-size: 13px;"><b>3. Jenis Outlet Survey</b> Random Outlet Cover : WSP - non WSP, all Outlet Retail di jalan Utama (kelas 1)</p>
+      <p style="font-size: 13px;"><i>List Outlet Survey ditentukan & tidak merubah list outlet selama periode survey per Cy</i></p>
+      <p style="font-size: 13px;"><b>4. Interval Outlet</b> (jarak outlet survey), jika berdekatan jarak 5 outlet, jika berjauhan jarak 3 outlet</p>
+      <p style="font-size: 13px;"><b>5. Satuan</b>  RETAIL : Pack,  GROSIR : Ball</p>
+      <p style="font-size: 13px;"><b>6. PIC</b> level Supervisor (ASSpV)</p>
+      <p style="font-size: 13px;"><b>7. Periode Survey</b> Start Survey : Cy.11 W.1 (tgl 7-11)</p>
+      <p style="font-size: 13px;"><i>Deadline disumbit ke HO: Cy.11 W.2 (14 Oktober 2024)</i></p>
+      <br>
+      <p style="font-size: 13px;"><i><b>Next Survey :</b></i></p>
+      <p style="font-size: 13px;"><i>Per Cycle ( minggu ke-4 akhir cycle)</i></p>
+      <p style="font-size: 13px;"><i> Sumbit Rekap Data Survey Regional di W1 cycle berikutnya di hari Rabu</i></p>
+    </div>
+  </div>
   
 <script>
   const areaData = <?= json_encode($areaData ?? []) ?>;
