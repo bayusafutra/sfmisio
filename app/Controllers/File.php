@@ -177,12 +177,11 @@ class File extends Controller
             $writer->save('php://output');
             exit;
         }
-        else
-        {
+        else if($jenis_survey == "Grosir") {
             $spreadsheet = new Spreadsheet();
             $sheet = $spreadsheet->getActiveSheet();
 
-            $sheet->setCellValue('A1', 'SURVEY HJE RETAIL BY RAYON');
+            $sheet->setCellValue('A1', 'SURVEY HJE GROSIR BY RAYON');
             $sheet->setCellValue('A2', 'Regional :');
             $sheet->mergeCells('A2:B2');
             $sheet->setCellValue('C2', $regional);
@@ -308,6 +307,113 @@ class File extends Controller
             $writer->save('php://output');
             exit;
         }   
+        else if($jenis_survey == "HargaBagi")
+        {
+            $spreadsheet = new Spreadsheet();
+            $sheet = $spreadsheet->getActiveSheet();
+
+            $sheet->setCellValue('A1', 'HARGA BAGI BY BRAND');
+            $sheet->setCellValue('A2', 'Regional :');
+            $sheet->mergeCells('A2:B2');
+            $sheet->setCellValue('C2', $regional);
+            $sheet->setCellValue('A3', 'Periode Survey :');
+            $sheet->mergeCells('A3:B3');
+            $sheet->setCellValue('C3', $week);
+
+            $db = db_connect();
+
+            $query = $db->query("
+                SELECT nama, kategori, jenis 
+                FROM brand
+                ORDER BY 
+                    FIELD(kategori, 'SKM HT', 'SKM LT', 'SKT'),
+                    FIELD(jenis, 'wismilak', 'kompetitor'),
+                    nama ASC
+            ");
+            $brands = $query->getResultArray();
+
+            $startColIndex = Coordinate::columnIndexFromString('A');
+            $currentCol = $startColIndex;
+            $prevKategori = '';
+            $kategoriStartCol = $currentCol;
+
+            foreach ($brands as $brand) {
+                $colLetter = Coordinate::stringFromColumnIndex($currentCol);
+                $sheet->setCellValue($colLetter . '7', $brand['nama']);
+
+                if ($brand['kategori'] !== $prevKategori && $prevKategori !== '') {
+                    $startLetter = Coordinate::stringFromColumnIndex($kategoriStartCol);
+                    $endLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
+                    $sheet->setCellValue($startLetter . '6', $prevKategori);
+                    $sheet->mergeCells("$startLetter" . "6:$endLetter" . "6");
+                    $kategoriStartCol = $currentCol;
+                }
+
+                $prevKategori = $brand['kategori'];
+                $currentCol++;
+            }
+
+            if ($prevKategori !== '') {
+                $startLetter = Coordinate::stringFromColumnIndex($kategoriStartCol);
+                $endLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
+                $sheet->setCellValue($startLetter . '6', $prevKategori);
+                $sheet->mergeCells("$startLetter" . "6:$endLetter" . "6");
+            }
+
+            $endColLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
+
+            $styleArray = [
+                'borders' => [
+                    'allBorders' => [
+                        'borderStyle' => Border::BORDER_THIN,
+                        'color' => ['argb' => 'FF000000'],
+                    ],
+                ],
+            ];
+
+            $sheet->getStyle('A8:DA128')->applyFromArray($styleArray);
+
+            $rowNumber = 8;
+            $no = 1;
+
+            foreach ($rayons as $rayon) {
+                for ($i = 0; $i < 20; $i++) {
+                    $sheet->setCellValue('A' . $rowNumber, $no); // No
+                    $sheet->setCellValue('B' . $rowNumber, $rayon['nama']); // Nama Rayon
+                    $rowNumber++;
+                    $no++;
+                }
+            }
+
+            $sheet->getStyle("A6:$endColLetter" . "7")->applyFromArray($styleArray);
+            $sheet->getStyle("A6:$endColLetter" . "7")->getAlignment()
+                ->setHorizontal(Alignment::HORIZONTAL_CENTER)
+                ->setVertical(Alignment::VERTICAL_CENTER)
+                ->setWrapText(true);
+            $sheet->getStyle("A1:$endColLetter" . "7")->getFont()->setBold(true);
+
+            $sheet->getStyle('A2:A4')->getFill()->setFillType(Fill::FILL_SOLID)
+                ->getStartColor()->setARGB('FFE0FFE0');
+
+            $sheet->getStyle("A6:$endColLetter" . "6")->getFill()->setFillType(Fill::FILL_SOLID)
+                ->getStartColor()->setARGB('FF000000');
+            $sheet->getStyle("F6:$endColLetter" . "6")->getFont()->setColor(new Color('FFFFFFFF'));
+
+            for ($col = $startColIndex; $col < $currentCol; $col++) {
+                $colLetter = Coordinate::stringFromColumnIndex($col);
+                $sheet->getColumnDimension($colLetter)->setWidth(15);
+            }
+
+            $writer = new Xlsx($spreadsheet);
+            $filename = 'HargaBagi_R' . $regional . '_W' . $week . '.xlsx';
+
+            header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+            header("Content-Disposition: attachment; filename=\"$filename\"");
+            header('Cache-Control: max-age=0');
+
+            $writer->save('php://output');
+            exit;
+        } 
     }
 
     public function import_template_hje()
@@ -635,6 +741,170 @@ class File extends Controller
                         if ($lastPrice !== null && $value < $lastPrice) {
                             $errors[] = [
                                 'outlet_id'   => $outletId,
+                                'brand'       => $brandName,
+                                'value'       => $value,
+                                'last_price'  => $lastPrice,
+                                'error'       => 'Harga lebih rendah dari sebelumnya',
+                            ];
+                            continue;
+                        }
+
+                        $priceData[] = [
+                            'hje_survey_id' => $hjeSurveyId,
+                            'brand'         => $brandName,
+                            'jenis_produk'  => $meta['jenis_produk'],
+                            'harga'         => $value,
+                        ];
+                    }
+                }
+            }
+        }
+
+        if (!empty($errors)) {
+            $db->transRollback();
+
+            $message = '';
+            foreach ($errors as $error) {
+                $msg = "- Outlet ID: {$error['outlet_id']}, Brand: {$error['brand']}, Nilai: {$error['value']}, Error: {$error['error']}";
+                if (isset($error['last_price'])) {
+                    $msg .= ", Harga Tercatat: {$error['last_price']}";
+                }
+                $message .= $msg . "\n";
+            }
+
+            session()->setFlashdata('error_message', $message);
+
+            return redirect()->route('index_hje');
+        }
+
+        if (!empty($priceData)) {
+            $db->table('hje_price')->insertBatch($priceData);
+        }
+
+        $db->transComplete();
+
+        return redirect()->route('index_hje');
+    }
+
+    public function import_template_hje_hb()
+    {
+        $file = $this->request->getFile('excel_file_hb');
+        $session = session();
+
+        if (!$file->isValid()) {
+            return $this->response->setJSON(['error' => 'Invalid file upload']);
+        }
+
+        ini_set('max_execution_time', 300);
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($file->getTempName());
+        $sheet = $spreadsheet->getActiveSheet();
+        $db = \Config\Database::connect();
+
+        $week     = $sheet->getCell('C3')->getValue();
+        $regional = $sheet->getCell('C2')->getValue();
+
+        if (empty($week) || empty($regional)) {
+            $session->setFlashdata('error', 'Invalid data!');
+            return redirect()->route('index_hje')->withInput();
+        }
+
+        $userId = $session->get('user_id');
+        $brandColumns = [];
+
+        foreach ($sheet->getColumnIterator() as $col) {
+            $colIndex  = $col->getColumnIndex();
+            $colNumber = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::columnIndexFromString($colIndex);
+
+            $brand = trim($sheet->getCell($colIndex . '7')->getValue());
+
+            if ($brand) {
+                $brandRow = $db->table('brand')
+                    ->select('kategori')
+                    ->where('nama', $brand)
+                    ->get()
+                    ->getRow();
+
+                if ($brandRow) {
+                    $brandColumns[$colNumber - 1] = [
+                        'jenis_produk' => $brandRow->kategori,
+                        'brand'        => $brand,
+                    ];
+                } else {
+                    log_message('warning', "Brand not found in DB: $brand");
+                }
+            }
+        }
+
+        $startRow = 8;
+        $highestRow = $sheet->getHighestRow();
+
+        $surveyData = [];
+        $surveyIndexToOutlet = [];
+
+        for ($rowIndex = $startRow; $rowIndex <= $highestRow; $rowIndex++) {
+            $row = [];
+            foreach ($sheet->getColumnIterator() as $col) {
+                $colIndex = $col->getColumnIndex();
+                $row[] = $sheet->getCell($colIndex . $rowIndex)->getValue();
+            }
+
+            $surveyData[] = [
+                'outlet_id' => 'Harga Bagi',
+                'week'      => $week,
+                'regional'  => $regional,
+                'jenis'     => 'hargabagi',
+                'user_id'   => $userId,
+            ];
+
+            $surveyIndexToOutlet[] = $rowIndex;
+        }
+
+        $brandNames = array_column($brandColumns, 'brand');
+        $existingPrices = [];
+
+        if (!empty($outletIds) && !empty($brandNames)) {
+            $query = $db->table('hje_survey hs')
+                ->select('hs.outlet_id, hp.brand, MAX(hp.harga) as last_price')
+                ->join('hje_price hp', 'hs.id = hp.hje_survey_id')
+                ->whereIn('hs.outlet_id', $outletIds)
+                ->whereIn('hp.brand', $brandNames)
+                ->groupBy(['hs.outlet_id', 'hp.brand'])
+                ->get();
+
+            foreach ($query->getResult() as $row) {
+                $existingPrices[$row->outlet_id][$row->brand] = $row->last_price;
+            }
+        }
+
+        $db->transStart();
+        $db->table('hje_survey')->insertBatch($surveyData);
+        $firstId = $db->insertID();
+
+        $priceData = [];
+        $errors = [];
+
+        foreach ($surveyIndexToOutlet as $i => $rowIndex) {
+            $row = [];
+            foreach ($sheet->getColumnIterator() as $col) {
+                $colIndex = $col->getColumnIndex();
+                $row[] = $sheet->getCell($colIndex . $rowIndex)->getValue();
+            }
+
+            $hjeSurveyId = $firstId + $i;
+            $outletId = $row[2] ?? '';
+
+            foreach ($brandColumns as $colIndex => $meta) {
+                $value = $row[$colIndex] ?? null;
+
+                if (!is_null($value)) {
+                    $strVal = trim((string) $value);
+
+                    if (is_numeric($value) && (float)$value > 0) {
+                        $brandName = $meta['brand'];
+                        $lastPrice = $existingPrices[$outletId][$brandName] ?? null;
+
+                        if ($lastPrice !== null && $value < $lastPrice) {
+                            $errors[] = [
                                 'brand'       => $brandName,
                                 'value'       => $value,
                                 'last_price'  => $lastPrice,

@@ -88,8 +88,8 @@
           </div>
         </div>
       </div>
-      <div style="flex: 5.4">
-        <div class="card h-100 me-2">
+      <div style="flex: 3.4">
+        <div class="card h-100">
           <div class="card-body">
             <label class="form-label">Upload Survey Retail</label>
             <form method="post" action="<?= route_to('import_template_hje') ?>" enctype="multipart/form-data">
@@ -109,7 +109,7 @@
           </div>
         </div>
       </div>
-      <div style="flex: 5.45">
+      <div style="flex: 3.45">
         <div class="card h-100">
           <div class="card-body">
             <label class="form-label">Upload Suvey Grosir</label>
@@ -118,6 +118,27 @@
               <div class="row align-items-center px-3">
                 <div class="border border-secondary rounded py-2 col-10">
                   <input type="file" name="excel_file_grosir" accept=".xlsx" style="border:none; padding:0; width:auto;" required>
+                </div>
+                <div class="col-1">
+                  <button type="submit" class="btn btn-success">Submit</button>
+                </div>
+              </div>
+              <?php if (session()->getFlashdata('error')): ?>
+                <label style="color: red;"><?= session()->getFlashdata('error') ?></label>
+              <?php endif; ?>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div style="flex: 3.45">
+        <div class="card h-100">
+          <div class="card-body">
+            <label class="form-label">Upload Harga Bagi</label>
+            <form method="post" action="<?= route_to('import_template_hje_hb') ?>" enctype="multipart/form-data">
+              <?= csrf_field() ?>
+              <div class="row align-items-center px-3">
+                <div class="border border-secondary rounded py-2 col-10">
+                  <input type="file" name="excel_file_hb" accept=".xlsx" style="border:none; padding:0; width:auto;" required>
                 </div>
                 <div class="col-1">
                   <button type="submit" class="btn btn-success">Submit</button>
@@ -155,6 +176,7 @@
                   <option disabled selected value="">-- Pilih Survey --</option>
                   <option value="Retail">Retail</option>
                   <option value="Grosir">Grosir</option>
+                  <option value="HargaBagi">Harga Bagi</option>
                 </select>
               </div>
             </div>
@@ -218,6 +240,7 @@
                   <option value="All" <?= $jenis_survey === 'All' ? 'selected' : '' ?>>All</option>
                   <option value="Retail" <?= $jenis_survey === 'Retail' ? 'selected' : '' ?>>Retail</option>
                   <option value="Grosir" <?= $jenis_survey === 'Grosir' ? 'selected' : '' ?>>Grosir</option>
+                  <option value="hargabagi" <?= $jenis_survey === 'hargabagi' ? 'selected' : '' ?>>Harga Bagi</option>
                 </select>
               </div>
             </div>
@@ -440,7 +463,7 @@
         weekContainer.style.display = 'block';
 
         regionalSelect.setAttribute('required', 'required');
-        areaSelect.removeAttribute('required');
+        areaSelect.removeAttribute('required', 'required');
         weekInput.setAttribute('required', 'required');
       }
       else if (selected === 'Retail') {
@@ -450,6 +473,15 @@
 
         regionalSelect.setAttribute('required', 'required');
         areaSelect.setAttribute('required', 'required');
+        weekInput.setAttribute('required', 'required');
+      }
+      else if (selected === 'HargaBagi') {
+        regionContainer.style.display = 'block';
+        areaContainer.style.display = 'none';
+        weekContainer.style.display = 'block';
+
+        regionalSelect.setAttribute('required', 'required');
+        areaSelect.setAttribute('required');
         weekInput.setAttribute('required', 'required');
       }
     }

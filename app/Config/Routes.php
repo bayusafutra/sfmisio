@@ -22,8 +22,11 @@ $routes->group('HO', ['filter' => 'role:HO,REG'], function($routes) {
     $routes->get('sfm-export-hje', 'File::export_template_hje', ['as' => 'export_template_hje', 'filter' => 'auth']);
     $routes->post('sfm-import-hje', 'File::import_template_hje', ['as' => 'import_template_hje', 'filter' => 'auth']);
     $routes->post('sfm-import-hje-grosir', 'File::import_template_hje_grosir', ['as' => 'import_template_hje_grosir', 'filter' => 'auth']);
+    $routes->post('sfm-import-hje-hb', 'File::import_template_hje_hb', ['as' => 'import_template_hje_hb', 'filter' => 'auth']);
     $routes->get('sfm-export-hje-hasil', 'File::export_hasil_survey', ['as' => 'export_hasil_survey', 'filter' => 'auth']);
     $routes->get('sfm-save-brand', 'Home::add_brand', ['as' => 'add_brand', 'filter' => 'auth']);
+
+    $routes->get('sfm-dashboard-hje-chartPie', 'Home::statistikHarga', ['as' => 'statistikHarga', 'filter' => 'auth']);
 });
 
 

@@ -121,6 +121,7 @@
       $hasKategori = !empty($filter_kategori) && $filter_kategori !== 'All';
       $hje_selector = $hje_selector ?? 'nasional';
       $filter_regional = $filter_regional ?? 'All';
+      $hasArea = !empty($area_selector) && $area_selector !== 'All';
     ?>
 
     <div class="row">
@@ -207,17 +208,17 @@
                         </select>
                       </div>
                     </div>
-                    <?php if ($area_selector !== 'All' || !empty($area_selector)): ?>
+                    <?php if($hasArea):?>
                       <p class="text-sm">(<span class="font-weight-bolder">By Rayon</span>) Harga terbanyak</p>
                       <div class="chart">
-                        <canvas id="chart-rayon" class="chart-canvas" height="467"></canvas>
+                        <canvas id="chart-rayon" class="chart-rayon" height="467"></canvas>
                       </div>
                     <?php else:?>
                       <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
                       <div class="chart">
                         <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
                       </div>
-                    <?php endif; ?>
+                    <?php endif?>
                     <hr class="dark horizontal">
                     <div class="d-flex">
                       <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
@@ -384,17 +385,17 @@
                         </select>
                       </div>
                     </div>
-                    <?php if ($area_selector !== 'All' && !empty($area_selector)): ?>
+                    <?php if($hasArea):?>
                       <p class="text-sm">(<span class="font-weight-bolder">By Rayon</span>) Harga terbanyak</p>
                       <div class="chart">
-                        <canvas id="chart-rayon" class="chart-canvas" height="467"></canvas>
+                        <canvas id="chart-rayon" class="chart-rayon" height="467"></canvas>
                       </div>
                     <?php else:?>
                       <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
                       <div class="chart">
                         <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
                       </div>
-                    <?php endif; ?>
+                    <?php endif?>
                     <hr class="dark horizontal">
                     <div class="d-flex">
                       <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
@@ -465,6 +466,10 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+  console.log('pieDataNasional:', <?= json_encode($harga_terbanyak_nasional ?? []) ?>);
+</script>
+
+<script>
   document.addEventListener('DOMContentLoaded', function () {
     // Inisialisasi Data dari PHP
     const pieDataNasional = <?= json_encode($harga_terbanyak_nasional ?? []) ?>;
@@ -478,81 +483,89 @@
     // Chart Rayon
     const ctxRayon = document.getElementById('chart-rayon');
     if (ctxRayon) {
-      const dataRayon = <?= json_encode($chart_area_filtered ?? []) ?>;
+      const dataSource = <?= json_encode($chart_area_filtered ?? []) ?>;
+      console.log(dataSource);
 
-      const labels = dataRayon.map(i => 'Rayon ' + i.rayon);
-      const harga = dataRayon.map(i => i.harga);
-      const jumlah = dataRayon.map(i => i.jumlah);
-      const totalOutlet = dataRayon.map(i => i.total_outlet);
-      const persentase = dataRayon.map(i => i.persentase); // nilai 0-100 (sudah dihitung di controller)
+      const labels = dataSource.map(i => 'Rayon ' + i.rayon);
+      const harga = dataSource.map(i => parseFloat(i.harga));
+      const persentase = dataSource.map(i => parseFloat(i.persentase));
+      const jumlahData = dataSource.map(i => i.jumlah);
+      const totalOutletData = dataSource.map(i => i.total_outlet);
 
-      new Chart(ctxRayon.getContext('2d'), {
+      new Chart(ctxRayon, {
         type: 'bar',
         data: {
           labels,
           datasets: [
             {
+              type: 'bar',
               label: 'Harga',
               data: harga,
               backgroundColor: 'rgba(75, 192, 192, 0.7)',
+              yAxisID: 'yHarga',
               borderRadius: 4,
               barPercentage: 0.6,
               categoryPercentage: 0.6,
-              yAxisID: 'y'
             },
             {
+              type: 'line',
               label: 'Persentase (%)',
               data: persentase,
-              type: 'line',
-              yAxisID: 'yPersen',
               borderColor: 'rgba(255, 99, 132, 1)',
               backgroundColor: 'rgba(255, 99, 132, 0.4)',
               tension: 0.3,
-              pointRadius: 5,
-              pointHoverRadius: 7,
-              order: 1
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              yAxisID: 'yPersen',
             }
           ]
         },
         options: {
-          maintainAspectRatio: false,
           responsive: true,
-          scales: {
-            y: {
-              beginAtZero: true,
-              title: {
-                display: true,
-                text: 'Harga (Rp)'
-              }
-            },
-            yPersen: {
-              beginAtZero: true,
-              max: 100,
-              position: 'right',
-              title: {
-                display: true,
-                text: 'Persentase (%)'
-              },
-              ticks: {
-                callback: value => value + '%'
-              },
-              grid: {
-                drawOnChartArea: false // supaya tidak tabrakan dengan sumbu kiri
-              }
-            }
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false
           },
           plugins: {
-            legend: { display: true },
             tooltip: {
               callbacks: {
+                title: ctx => ctx[0].label,
                 label: ctx => {
-                  if (ctx.dataset.label === 'Persentase (%)') {
-                    return `Persentase: ${ctx.raw.toFixed(2)}%`;
+                  const index = ctx.dataIndex;
+                  if (ctx.dataset.label === 'Harga') {
+                    return `Harga: Rp ${harga[index].toLocaleString('id-ID')}`;
                   } else {
-                    return `Harga: Rp${ctx.raw.toLocaleString()}`;
+                    return `Persentase: ${persentase[index].toFixed(2)}%`;
                   }
+                },
+                afterBody: ctx => {
+                  const index = ctx[0].dataIndex;
+                  return `Outlet: ${jumlahData[index]} dari ${totalOutletData[index]}`;
                 }
               }
+            },
+            legend: { position: 'top' },
+            title: {
+              display: true,
+              text: 'Harga Terbanyak per Rayon'
+            }
+          },
+          scales: {
+            yHarga: {
+              type: 'linear',
+              position: 'left',
+              title: { display: true, text: 'Harga (Rp)' },
+              ticks: { callback: value => 'Rp ' + value.toLocaleString('id-ID') }
+            },
+            yPersen: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              max: 100,
+              title: { display: true, text: 'Persentase (%)' },
+              ticks: { callback: value => value + '%' },
+              grid: { drawOnChartArea: false }
             }
           }
         }
@@ -563,32 +576,93 @@
     const ctxBar = document.getElementById('chart-bars');
     if (ctxBar) {
       const dataSource = <?= json_encode($hje_selector === 'regional' ? ($chart_area ?? []) : ($chart_regional ?? [])) ?>;
+
       const labels = dataSource.map(i => i.area ? 'Area ' + i.area : 'Regional ' + i.regional);
+      const harga = dataSource.map(i => parseFloat(i.harga));
+      const persentase = dataSource.map(i => parseFloat(i.persentase));
+      const jumlahData = dataSource.map(i => i.jumlah);
+      const totalOutletData = dataSource.map(i => i.total_outlet);
+
       new Chart(ctxBar, {
         type: 'bar',
         data: {
           labels,
-          datasets: [{
-            label: 'Harga',
-            data: dataSource.map(i => i.harga),
-            backgroundColor: 'rgba(255, 99, 132, 0.7)',
-            jumlahData: dataSource.map(i => i.jumlah),
-            totalOutletData: dataSource.map(i => i.total_outlet)
-          }]
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Harga',
+              data: harga,
+              backgroundColor: 'rgba(255, 99, 132, 0.7)',
+              yAxisID: 'yHarga',
+            },
+            {
+              type: 'line',
+              label: 'Persentase (%)',
+              data: persentase,
+              borderColor: 'rgba(54, 162, 235, 1)',
+              backgroundColor: 'rgba(54, 162, 235, 0.2)',
+              tension: 0.3,
+              yAxisID: 'yPersen',
+              pointRadius: 4,
+              pointHoverRadius: 6
+            }
+          ]
         },
         options: {
-          maintainAspectRatio: false,
           responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
           plugins: {
-            legend: { display: false },
             tooltip: {
               callbacks: {
-                label: ctx => `Harga: ${ctx.raw.toLocaleString()}`
+                title: ctx => ctx[0].label,
+                label: ctx => {
+                  const index = ctx.dataIndex;
+                  if (ctx.dataset.label === 'Harga') {
+                    return `Harga: Rp ${harga[index].toLocaleString('id-ID')}`;
+                  } else {
+                    return `Persentase: ${persentase[index].toFixed(2)}%`;
+                  }
+                },
+                afterBody: ctx => {
+                  const index = ctx[0].dataIndex;
+                  return `Outlet: ${jumlahData[index]} dari ${totalOutletData[index]}`;
+                }
               }
+            },
+            legend: {
+              position: 'top'
+            },
+            title: {
+              display: true,
+              text: 'Harga Terbanyak per ' + (<?= json_encode($hje_selector) ?> === 'regional' ? 'Regional' : 'Area')
             }
           },
           scales: {
-            y: { beginAtZero: true, title: { display: true, text: 'Harga' } }
+            yHarga: {
+              type: 'linear',
+              position: 'left',
+              title: { display: true, text: 'Harga (Rp)' },
+              ticks: {
+                callback: value => 'Rp ' + value.toLocaleString('id-ID')
+              }
+            },
+            yPersen: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              max: 100,
+              title: { display: true, text: 'Persentase (%)' },
+              ticks: {
+                callback: value => value + '%'
+              },
+              grid: {
+                drawOnChartArea: false
+              }
+            }
           }
         }
       });
@@ -685,57 +759,38 @@
       const jumlah = pieDataNasional.map(i => i.jumlah);
       const persen = pieDataNasional.map(i => i.persentase);
 
+
       new Chart(ctxPie.getContext('2d'), {
-        type: 'bar',
+        type: 'pie',
         data: {
           labels,
-          datasets: [
-            {
-              label: 'Jumlah Outlet',
-              data: jumlah,
-              backgroundColor: 'rgba(54, 162, 235, 0.7)',
-              borderColor: 'rgba(54, 162, 235, 1)',
-              order: 2,
-              barPercentage: 0.6,
-              categoryPercentage: 0.6,
-              borderRadius: 4
-            },
-            {
-              label: 'Persentase (%)',
-              data: persen,
-              type: 'line',
-              yAxisID: 'yPersen',
-              borderColor: 'rgba(255,99,132,1)',
-              backgroundColor: 'rgba(255,99,132,0.4)',
-              tension: 0.3,
-              order: 1,
-              pointRadius: 5,
-              pointHoverRadius: 7
-            }
-          ]
+          datasets: [{
+            label: 'Jumlah Outlet',
+            data: jumlah,
+            backgroundColor: [
+              '#36A2EB', '#FF6384', '#FFCE56', '#4BC0C0', '#9966FF'
+            ],
+            borderColor: '#fff',
+            borderWidth: 2,
+          }]
         },
         options: {
           maintainAspectRatio: false,
           responsive: true,
-          scales: {
-            y: { title: { display: true, text: 'Jumlah Outlet' } },
-            yPersen: {
-              position: 'right',
-              beginAtZero: true,
-              max: 100,
-              title: { display: true, text: 'Persentase (%)' },
-              ticks: { callback: val => val + '%' }
-            }
-          },
           plugins: {
             tooltip: {
               callbacks: {
-                label: ctx => {
-                  return ctx.dataset.label === 'Persentase (%)'
-                    ? `Persentase: ${ctx.raw.toFixed(2)}%`
-                    : `Jumlah Outlet: ${ctx.raw}`;
+                label: context => {
+                  const label = context.label || '';
+                  const value = context.parsed || 0;
+                  const index = context.dataIndex;
+                  const percentage = persen[index] ? persen[index].toFixed(2) : '0.00';
+                  return `${label}: ${value} outlet (${percentage}%)`;
                 }
               }
+            },
+            legend: {
+              position: 'bottom'
             },
             title: {
               display: true,
