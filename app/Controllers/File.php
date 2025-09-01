@@ -942,7 +942,7 @@ class File extends Controller
         }
 
         if (!empty($priceData)) {
-            $db->table('hje_price')->insertBatch($priceData);
+            $db->table('hje_harga_bagi')->insertBatch($priceData);
         }
 
         $db->transComplete();
