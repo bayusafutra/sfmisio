@@ -788,166 +788,54 @@ class File extends Controller
 
     public function import_template_hje_hb()
     {
-        $file = $this->request->getFile('excel_file_hb');
-        $session = session();
+        $file = $this->request->getFile('file_excel_hb');
 
         if (!$file->isValid()) {
-            return $this->response->setJSON(['error' => 'Invalid file upload']);
+            return redirect()->back()->with('error', 'File tidak valid');
         }
 
-        ini_set('max_execution_time', 300);
-        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($file->getTempName());
+        // Load spreadsheet
+        $spreadsheet = IOFactory::load($file->getTempName());
         $sheet = $spreadsheet->getActiveSheet();
-        $db = \Config\Database::connect();
 
-        $week     = $sheet->getCell('C3')->getValue();
-        $regional = $sheet->getCell('C2')->getValue();
-
-        if (empty($week) || empty($regional)) {
-            $session->setFlashdata('error', 'Invalid data!');
-            return redirect()->route('index_hje')->withInput();
-        }
-
-        $userId = $session->get('user_id');
-        $brandColumns = [];
-
-        foreach ($sheet->getColumnIterator() as $col) {
-            $colIndex  = $col->getColumnIndex();
-            $colNumber = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::columnIndexFromString($colIndex);
-
-            $brand = trim($sheet->getCell($colIndex . '7')->getValue());
-
-            if ($brand) {
-                $brandRow = $db->table('brand')
-                    ->select('kategori')
-                    ->where('nama', $brand)
-                    ->get()
-                    ->getRow();
-
-                if ($brandRow) {
-                    $brandColumns[$colNumber - 1] = [
-                        'jenis_produk' => $brandRow->kategori,
-                        'brand'        => $brand,
-                    ];
-                } else {
-                    log_message('warning', "Brand not found in DB: $brand");
-                }
-            }
-        }
-
-        $startRow = 8;
+        $rows = [];
         $highestRow = $sheet->getHighestRow();
+        $highestColumn = $sheet->getHighestColumn();
+        $highestColumnIndex = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::columnIndexFromString($highestColumn);
 
-        $surveyData = [];
-        $surveyIndexToOutlet = [];
-
-        for ($rowIndex = $startRow; $rowIndex <= $highestRow; $rowIndex++) {
-            $row = [];
-            foreach ($sheet->getColumnIterator() as $col) {
-                $colIndex = $col->getColumnIndex();
-                $row[] = $sheet->getCell($colIndex . $rowIndex)->getValue();
-            }
-
-            $surveyData[] = [
-                'outlet_id' => 'Harga Bagi',
-                'week'      => $week,
-                'regional'  => $regional,
-                'jenis'     => 'hargabagi',
-                'user_id'   => $userId,
-            ];
-
-            $surveyIndexToOutlet[] = $rowIndex;
-        }
-
-        $brandNames = array_column($brandColumns, 'brand');
-        $existingPrices = [];
-
-        if (!empty($outletIds) && !empty($brandNames)) {
-            $query = $db->table('hje_survey hs')
-                ->select('hs.outlet_id, hp.brand, MAX(hp.harga) as last_price')
-                ->join('hje_price hp', 'hs.id = hp.hje_survey_id')
-                ->whereIn('hs.outlet_id', $outletIds)
-                ->whereIn('hp.brand', $brandNames)
-                ->groupBy(['hs.outlet_id', 'hp.brand'])
-                ->get();
-
-            foreach ($query->getResult() as $row) {
-                $existingPrices[$row->outlet_id][$row->brand] = $row->last_price;
+        // Ambil kategori dari row pertama
+        $kategoriRow = 1;
+        $kategoriMap = [];
+        for ($col = 1; $col <= $highestColumnIndex; $col++) {
+            $value = $sheet->getCellByColumnAndRow($col, $kategoriRow)->getValue();
+            if (!empty($value)) {
+                $kategoriMap[$col] = $value; // mapping kolom ke kategori
+            } else {
+                // Jika kosong, gunakan kategori sebelumnya (karena merge cell)
+                $kategoriMap[$col] = $kategoriMap[$col - 1] ?? null;
             }
         }
 
-        $db->transStart();
-        $db->table('hje_survey')->insertBatch($surveyData);
-        $firstId = $db->insertID();
-
-        $priceData = [];
-        $errors = [];
-
-        foreach ($surveyIndexToOutlet as $i => $rowIndex) {
-            $row = [];
-            foreach ($sheet->getColumnIterator() as $col) {
-                $colIndex = $col->getColumnIndex();
-                $row[] = $sheet->getCell($colIndex . $rowIndex)->getValue();
-            }
-
-            $hjeSurveyId = $firstId + $i;
-            $outletId = $row[2] ?? '';
-
-            foreach ($brandColumns as $colIndex => $meta) {
-                $value = $row[$colIndex] ?? null;
-
-                if (!is_null($value)) {
-                    $strVal = trim((string) $value);
-
-                    if (is_numeric($value) && (float)$value > 0) {
-                        $brandName = $meta['brand'];
-                        $lastPrice = $existingPrices[$outletId][$brandName] ?? null;
-
-                        if ($lastPrice !== null && $value < $lastPrice) {
-                            $errors[] = [
-                                'brand'       => $brandName,
-                                'value'       => $value,
-                                'last_price'  => $lastPrice,
-                                'error'       => 'Harga lebih rendah dari sebelumnya',
-                            ];
-                            continue;
-                        }
-
-                        $priceData[] = [
-                            'hje_survey_id' => $hjeSurveyId,
-                            'brand'         => $brandName,
-                            'jenis_produk'  => $meta['jenis_produk'],
-                            'harga'         => $value,
-                        ];
-                    }
+        // Loop data mulai row kedua
+        for ($row = 2; $row <= $highestRow; $row++) {
+            for ($col = 1; $col <= $highestColumnIndex; $col++) {
+                $brand = $sheet->getCellByColumnAndRow($col, $row)->getValue();
+                if (!empty($brand)) {
+                    $rows[] = [
+                        'kategori' => $kategoriMap[$col] ?? null,
+                        'brand'    => $brand,
+                        'created_at' => date('Y-m-d H:i:s')
+                    ];
                 }
             }
         }
 
-        if (!empty($errors)) {
-            $db->transRollback();
+        // Simpan ke DB
+        $db = \Config\Database::connect();
+        $builder = $db->table('hje_harga_bagi');
+        $builder->insertBatch($rows);
 
-            $message = '';
-            foreach ($errors as $error) {
-                $msg = "- Outlet ID: {$error['outlet_id']}, Brand: {$error['brand']}, Nilai: {$error['value']}, Error: {$error['error']}";
-                if (isset($error['last_price'])) {
-                    $msg .= ", Harga Tercatat: {$error['last_price']}";
-                }
-                $message .= $msg . "\n";
-            }
-
-            session()->setFlashdata('error_message', $message);
-
-            return redirect()->route('index_hje');
-        }
-
-        if (!empty($priceData)) {
-            $db->table('hje_harga_bagi')->insertBatch($priceData);
-        }
-
-        $db->transComplete();
-
-        return redirect()->route('index_hje');
+        return redirect()->back()->with('success', 'Data berhasil diimport');
     }
 
     public function export_hasil_survey()
