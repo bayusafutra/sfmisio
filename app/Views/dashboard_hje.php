@@ -177,7 +177,11 @@
                     <h6 class="mb-0">HJE by Regional</h6>
                     <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
                     <div class="chart">
-                      <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
+                      <?php if($jenis === 'grosir'): ?>
+                        <canvas id="chart-bars-grosir" class="chart-grosir" height="467"></canvas>
+                      <?php else: ?>
+                        <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
+                      <?php endif; ?>
                     </div>
                     <hr class="dark horizontal">
                     <div class="d-flex">
@@ -208,17 +212,31 @@
                         </select>
                       </div>
                     </div>
-                    <?php if($hasArea):?>
-                      <p class="text-sm">(<span class="font-weight-bolder">By Rayon</span>) Harga terbanyak</p>
-                      <div class="chart">
-                        <canvas id="chart-rayon" class="chart-rayon" height="467"></canvas>
-                      </div>
-                    <?php else:?>
-                      <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
-                      <div class="chart">
-                        <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
-                      </div>
-                    <?php endif?>
+                    <?php if($jenis === 'grosir'): ?>
+                      <?php if($hasArea):?>
+                        <p class="text-sm">(<span class="font-weight-bolder">By Rayon</span>) Harga terbanyak</p>
+                        <div class="chart">
+                          <canvas id="chart-rayon-grosir" class="chart-rayon-grosir" height="467"></canvas>
+                        </div>
+                      <?php else:?>
+                        <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
+                        <div class="chart">
+                          <canvas id="chart-bars-grosir" class="chart-canvas-grosir" height="467"></canvas>
+                        </div>
+                      <?php endif?>
+                    <?php else: ?>
+                      <?php if($hasArea):?>
+                        <p class="text-sm">(<span class="font-weight-bolder">By Rayon</span>) Harga terbanyak</p>
+                        <div class="chart">
+                          <canvas id="chart-rayon" class="chart-rayon" height="467"></canvas>
+                        </div>
+                      <?php else:?>
+                        <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
+                        <div class="chart">
+                          <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
+                        </div>
+                      <?php endif?>
+                    <?php endif; ?>
                     <hr class="dark horizontal">
                     <div class="d-flex">
                       <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
@@ -354,7 +372,11 @@
                     <h6 class="mb-0">HJE by Regional</h6>
                     <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
                     <div class="chart">
-                      <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
+                      <?php if($jenis === 'grosir'): ?>
+                        <canvas id="chart-bars-grosir" class="chart-grosir" height="467"></canvas>
+                      <?php else: ?>
+                        <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
+                      <?php endif; ?>
                     </div>
                     <hr class="dark horizontal">
                     <div class="d-flex">
@@ -385,17 +407,31 @@
                         </select>
                       </div>
                     </div>
-                    <?php if($hasArea):?>
-                      <p class="text-sm">(<span class="font-weight-bolder">By Rayon</span>) Harga terbanyak</p>
-                      <div class="chart">
-                        <canvas id="chart-rayon" class="chart-rayon" height="467"></canvas>
-                      </div>
-                    <?php else:?>
-                      <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
-                      <div class="chart">
-                        <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
-                      </div>
-                    <?php endif?>
+                    <?php if($jenis === 'grosir'): ?>
+                      <?php if($hasArea):?>
+                        <p class="text-sm">(<span class="font-weight-bolder">By Rayon</span>) Harga terbanyak</p>
+                        <div class="chart">
+                          <canvas id="chart-rayon-grosir" class="chart-rayon-grosir" height="467"></canvas>
+                        </div>
+                      <?php else:?>
+                        <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
+                        <div class="chart">
+                          <canvas id="chart-bars-grosir" class="chart-canvas-grosir" height="467"></canvas>
+                        </div>
+                      <?php endif?>
+                    <?php else: ?>
+                      <?php if($hasArea):?>
+                        <p class="text-sm">(<span class="font-weight-bolder">By Rayon</span>) Harga terbanyak</p>
+                        <div class="chart">
+                          <canvas id="chart-rayon" class="chart-rayon" height="467"></canvas>
+                        </div>
+                      <?php else:?>
+                        <p class="text-sm">(<span class="font-weight-bolder">All Area</span>) Harga terbanyak</p>
+                        <div class="chart">
+                          <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
+                        </div>
+                      <?php endif?>
+                    <?php endif; ?>
                     <hr class="dark horizontal">
                     <div class="d-flex">
                       <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
@@ -821,6 +857,181 @@
     });
 
   });
+
+  // Chart Rayon (Grosir / Harga Bagi)
+const ctxRayon = document.getElementById('chart-rayon-grosir');
+if (ctxRayon) {
+  const dataSource = <?= json_encode($chart_rayon_grosir ?? []) ?>;
+  console.log(dataSource);
+
+  const labels = dataSource.map(i => 'Rayon ' + i.rayon);
+  const harga = dataSource.map(i => parseFloat(i.harga));
+  const hargaBagi = dataSource.map(i => parseFloat(i.harga_bagi ?? 0)); // line chart
+  const jumlahData = dataSource.map(i => i.jumlah);
+  const totalOutletData = dataSource.map(i => i.total_outlet);
+
+  new Chart(ctxRayon, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        {
+          type: 'bar',
+          label: 'Harga',
+          data: harga,
+          backgroundColor: 'rgba(75, 192, 192, 0.7)',
+          yAxisID: 'yHarga',
+          borderRadius: 4,
+          barPercentage: 0.6,
+          categoryPercentage: 0.6,
+        },
+        {
+          type: 'line',
+          label: 'Harga Bagi',
+          data: hargaBagi,
+          borderColor: 'rgba(255, 99, 132, 1)',
+          backgroundColor: 'rgba(255, 99, 132, 0.4)',
+          tension: 0.3,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          yAxisID: 'yBagi',
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        tooltip: {
+          callbacks: {
+            title: ctx => ctx[0].label,
+            label: ctx => {
+              const index = ctx.dataIndex;
+              if (ctx.dataset.label === 'Harga') {
+                return `Harga: Rp ${harga[index].toLocaleString('id-ID')}`;
+              } else {
+                return `Harga Bagi: Rp ${hargaBagi[index].toLocaleString('id-ID')}`;
+              }
+            },
+            afterBody: ctx => {
+              const index = ctx[0].dataIndex;
+              return `Outlet: ${jumlahData[index]} dari ${totalOutletData[index]}`;
+            }
+          }
+        },
+        legend: { position: 'top' },
+        title: { display: true, text: 'Harga Terbanyak per Rayon' }
+      },
+      scales: {
+        yHarga: {
+          type: 'linear',
+          position: 'left',
+          title: { display: true, text: 'Harga (Rp)' },
+          ticks: { callback: value => 'Rp ' + value.toLocaleString('id-ID') }
+        },
+        yBagi: {
+          type: 'linear',
+          position: 'right',
+          title: { display: true, text: 'Harga Bagi (Rp)' },
+          ticks: { callback: value => 'Rp ' + value.toLocaleString('id-ID') },
+          grid: { drawOnChartArea: false }
+        }
+      }
+    }
+  });
+}
+
+// Chart Bar Area / Regional Grosir
+const ctxBar = document.getElementById('chart-bars-grosir');
+if (ctxBar) {
+  const dataSource = <?= json_encode(
+    $hje_selector === 'regional' ? ($chart_area_grosir ?? []) : ($chart_regional_grosir ?? [])
+  ) ?>;
+  
+
+  const labels = dataSource.map(i =>
+    i.area ? 'Area ' + i.area : 'Regional ' + i.regional
+  );
+  const harga = dataSource.map(i => parseFloat(i.harga));
+  const hargaBagi = dataSource.map(i => parseFloat(i.harga_bagi ?? 0)); // line chart
+  const jumlahData = dataSource.map(i => i.jumlah);
+  const totalOutletData = dataSource.map(i => i.total_outlet);
+
+  new Chart(ctxBar, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        {
+          type: 'bar',
+          label: 'Harga',
+          data: harga,
+          backgroundColor: 'rgba(255, 99, 132, 0.7)',
+          yAxisID: 'yHarga',
+        },
+        {
+          type: 'line',
+          label: 'Harga Bagi',
+          data: hargaBagi,
+          borderColor: 'rgba(54, 162, 235, 1)',
+          backgroundColor: 'rgba(54, 162, 235, 0.2)',
+          tension: 0.3,
+          yAxisID: 'yBagi',
+          pointRadius: 4,
+          pointHoverRadius: 6
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        tooltip: {
+          callbacks: {
+            title: ctx => ctx[0].label,
+            label: ctx => {
+              const index = ctx.dataIndex;
+              if (ctx.dataset.label === 'Harga') {
+                return `Harga: Rp ${harga[index].toLocaleString('id-ID')}`;
+              } else {
+                return `Harga Bagi: Rp ${hargaBagi[index].toLocaleString('id-ID')}`;
+              }
+            },
+            afterBody: ctx => {
+              const index = ctx[0].dataIndex;
+              return `Outlet: ${jumlahData[index]} dari ${totalOutletData[index]}`;
+            }
+          }
+        },
+        legend: { position: 'top' },
+        title: {
+          display: true,
+          text: 'Harga Terbanyak per ' + (
+            <?= json_encode($hje_selector) ?> === 'regional' ? 'Regional' : 'Area'
+          )
+        }
+      },
+      scales: {
+        yHarga: {
+          type: 'linear',
+          position: 'left',
+          title: { display: true, text: 'Harga (Rp)' },
+          ticks: { callback: value => 'Rp ' + value.toLocaleString('id-ID') }
+        },
+        yBagi: {
+          type: 'linear',
+          position: 'right',
+          title: { display: true, text: 'Harga Bagi (Rp)' },
+          ticks: { callback: value => 'Rp ' + value.toLocaleString('id-ID') },
+          grid: { drawOnChartArea: false }
+        }
+      }
+    }
+  });
+}
+
 </script>
 
 <script>
