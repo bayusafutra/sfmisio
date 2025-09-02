@@ -40,3 +40,150 @@ DEBUG - 2025-09-02 02:16:18 --> Session: Class initialized using 'CodeIgniter\Se
 DEBUG - 2025-09-02 02:16:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2025-09-02 02:16:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
 DEBUG - 2025-09-02 02:24:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:04:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:04:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:04:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:06:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-02 03:06:06 --> Error: Call to a member function isValid() on null
+[Method: POST, Route: HO/sfm-import-hje-hb]
+in APPPATH\Controllers\File.php on line 793.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_hb()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-02 03:06:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:06:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:06:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-09-02 03:06:27 --> mysqli_sql_exception: Unknown column 'kategori' in 'field list' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `hj...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `hj...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `hj...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseBuilder.php(1841): CodeIgniter\Database\BaseConnection->query('INSERT INTO `hj...', NULL, false)
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseBuilder.php(2230): CodeIgniter\Database\BaseBuilder->batchExecute('_insertBatch', 100)
+#5 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\File.php(852): CodeIgniter\Database\BaseBuilder->insertBatch(Array)
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\File->import_template_hje_hb()
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#13 {main}
+CRITICAL - 2025-09-02 03:06:27 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'kategori' in 'field list'
+[Method: POST, Route: HO/sfm-import-hje-hb]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1841): CodeIgniter\Database\BaseConnection->query('INSERT INTO `hje_harga_bagi` (`brand`, `created_at`, `harga`, `kategori`, `regional`, `week`)
+VALUES (4750000,\'2025-09-02 03:06:27\',3100000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',1185000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4560000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3080000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4630000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4830000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4610000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4820000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3310000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4815000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2450000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2275000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2205000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3710000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2960000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2120000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',1770000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2060000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2890000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2650000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2900000,\'SKT\',2,32)', null, false)
+ 2 SYSTEMPATH\Database\BaseBuilder.php(2230): CodeIgniter\Database\BaseBuilder->batchExecute('_insertBatch', 100)
+ 3 APPPATH\Controllers\File.php(852): CodeIgniter\Database\BaseBuilder->insertBatch([...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_hb()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-02 03:06:27 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'kategori' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `hje_harga_bagi` (`brand`, `created_at`, `harga`, `kategori`, `regional`, `week`)
+VALUES (4750000,\'2025-09-02 03:06:27\',3100000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',1185000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4560000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3080000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4630000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4830000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4610000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4820000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3310000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4815000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2450000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2275000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2205000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3710000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2960000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2120000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',1770000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2060000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2890000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2650000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2900000,\'SKT\',2,32)')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `hje_harga_bagi` (`brand`, `created_at`, `harga`, `kategori`, `regional`, `week`)
+VALUES (4750000,\'2025-09-02 03:06:27\',3100000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',1185000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4560000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3080000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4630000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4830000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4610000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4820000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3310000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4815000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2450000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2275000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2205000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3710000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2960000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2120000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',1770000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2060000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2890000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2650000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2900000,\'SKT\',2,32)')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1841): CodeIgniter\Database\BaseConnection->query('INSERT INTO `hje_harga_bagi` (`brand`, `created_at`, `harga`, `kategori`, `regional`, `week`)
+VALUES (4750000,\'2025-09-02 03:06:27\',3100000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',1185000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4560000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3080000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4630000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4830000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4610000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4820000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3310000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4815000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2450000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2275000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2205000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3710000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2960000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2120000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',1770000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2060000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2890000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2650000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2900000,\'SKT\',2,32)', null, false)
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2230): CodeIgniter\Database\BaseBuilder->batchExecute('_insertBatch', 100)
+ 5 APPPATH\Controllers\File.php(852): CodeIgniter\Database\BaseBuilder->insertBatch([...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_hb()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-02 03:06:27 --> [Caused by] mysqli_sql_exception: Unknown column 'kategori' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `hje_harga_bagi` (`brand`, `created_at`, `harga`, `kategori`, `regional`, `week`)
+VALUES (4750000,\'2025-09-02 03:06:27\',3100000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',1185000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4560000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3080000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4630000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4830000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4610000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4820000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3310000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4815000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2450000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2275000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2205000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3710000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2960000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2120000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',1770000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2060000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2890000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2650000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2900000,\'SKT\',2,32)', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `hje_harga_bagi` (`brand`, `created_at`, `harga`, `kategori`, `regional`, `week`)
+VALUES (4750000,\'2025-09-02 03:06:27\',3100000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',1185000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4560000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3080000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4630000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4830000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4610000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4820000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3310000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4815000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2450000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2275000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2205000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3710000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2960000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2120000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',1770000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2060000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2890000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2650000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2900000,\'SKT\',2,32)')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `hje_harga_bagi` (`brand`, `created_at`, `harga`, `kategori`, `regional`, `week`)
+VALUES (4750000,\'2025-09-02 03:06:27\',3100000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',1185000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4560000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3080000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4630000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4830000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4610000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4820000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3310000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4815000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2450000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2275000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2205000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3710000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2960000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2120000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',1770000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2060000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2890000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2650000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2900000,\'SKT\',2,32)')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1841): CodeIgniter\Database\BaseConnection->query('INSERT INTO `hje_harga_bagi` (`brand`, `created_at`, `harga`, `kategori`, `regional`, `week`)
+VALUES (4750000,\'2025-09-02 03:06:27\',3100000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',1185000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4560000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3080000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4630000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4830000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4610000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4820000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',3310000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',4815000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2450000,\'SKM HT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2370000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2275000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2205000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3710000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2300000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',3500000,\'SKM LT\',2,32), (4750000,\'2025-09-02 03:06:27\',2960000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2120000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',1770000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2060000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2890000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2710000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2650000,\'SKT\',2,32), (4750000,\'2025-09-02 03:06:27\',2900000,\'SKT\',2,32)', null, false)
+ 5 SYSTEMPATH\Database\BaseBuilder.php(2230): CodeIgniter\Database\BaseBuilder->batchExecute('_insertBatch', 100)
+ 6 APPPATH\Controllers\File.php(852): CodeIgniter\Database\BaseBuilder->insertBatch([...])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_hb()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-02 03:06:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:06:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:06:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:06:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:13:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:13:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-02 03:13:43 --> Error: Call to a member function isValid() on null
+[Method: POST, Route: HO/sfm-import-hje-hb]
+in APPPATH\Controllers\File.php on line 793.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_hb()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-02 03:13:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:14:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:14:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:14:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:23:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:23:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-02 03:23:22 --> ErrorException: Undefined variable $worksheet
+[Method: POST, Route: HO/sfm-import-hje-hb]
+in APPPATH\Controllers\File.php on line 810.
+ 1 APPPATH\Controllers\File.php(810): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $worksheet', 'C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Controllers\\File.php', 810)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_hb()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-02 03:24:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:24:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-02 03:24:56 --> Error: Call to undefined method PhpOffice\PhpSpreadsheet\Worksheet\Worksheet::getCellByColumnAndRow()
+[Method: POST, Route: HO/sfm-import-hje-hb]
+in APPPATH\Controllers\File.php on line 811.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_hb()
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-02 03:26:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:26:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:26:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:26:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:27:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:29:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:29:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:29:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:31:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:31:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:31:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:32:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:33:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:33:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:44:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:44:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:44:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:46:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-02 03:46:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

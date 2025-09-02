@@ -397,7 +397,7 @@ class File extends Controller
 
             $sheet->getStyle("A6:$endColLetter" . "6")->getFill()->setFillType(Fill::FILL_SOLID)
                 ->getStartColor()->setARGB('FF000000');
-            $sheet->getStyle("F6:$endColLetter" . "6")->getFont()->setColor(new Color('FFFFFFFF'));
+            $sheet->getStyle("A6:$endColLetter" . "6")->getFont()->setColor(new Color('FFFFFFFF'));
 
             for ($col = $startColIndex; $col < $currentCol; $col++) {
                 $colLetter = Coordinate::stringFromColumnIndex($col);
@@ -788,54 +788,76 @@ class File extends Controller
 
     public function import_template_hje_hb()
     {
-        $file = $this->request->getFile('file_excel_hb');
+        $file = $this->request->getFile('excel_file_hb');
+        $session = session();
 
         if (!$file->isValid()) {
-            return redirect()->back()->with('error', 'File tidak valid');
+            return redirect()->back()->with('error', 'File tidak valid.');
         }
 
-        // Load spreadsheet
         $spreadsheet = IOFactory::load($file->getTempName());
         $sheet = $spreadsheet->getActiveSheet();
 
-        $rows = [];
         $highestRow = $sheet->getHighestRow();
         $highestColumn = $sheet->getHighestColumn();
-        $highestColumnIndex = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::columnIndexFromString($highestColumn);
+        $highestColumnIndex = Coordinate::columnIndexFromString($highestColumn);
 
-        // Ambil kategori dari row pertama
-        $kategoriRow = 1;
-        $kategoriMap = [];
+        // Ambil data regional dan week
+        $regional = $sheet->getCell('C2')->getValue();
+        $week     = $sheet->getCell('C3')->getValue();
+
+        // Mapping kategori (row 6)
         for ($col = 1; $col <= $highestColumnIndex; $col++) {
-            $value = $sheet->getCellByColumnAndRow($col, $kategoriRow)->getValue();
-            if (!empty($value)) {
-                $kategoriMap[$col] = $value; // mapping kolom ke kategori
+            $colLetter = Coordinate::stringFromColumnIndex($col);
+            $cellValue = trim((string)$sheet->getCell($colLetter . '6')->getValue());
+
+            if ($cellValue !== '') {
+                $kategoriMap[$col] = $cellValue;
+                $lastKategori = $cellValue; // simpan kategori terakhir valid
             } else {
-                // Jika kosong, gunakan kategori sebelumnya (karena merge cell)
-                $kategoriMap[$col] = $kategoriMap[$col - 1] ?? null;
+                $kategoriMap[$col] = $lastKategori ?? 'Unknown';
             }
         }
 
-        // Loop data mulai row kedua
-        for ($row = 2; $row <= $highestRow; $row++) {
-            for ($col = 1; $col <= $highestColumnIndex; $col++) {
-                $brand = $sheet->getCellByColumnAndRow($col, $row)->getValue();
-                if (!empty($brand)) {
-                    $rows[] = [
-                        'kategori' => $kategoriMap[$col] ?? null,
-                        'brand'    => $brand,
-                        'created_at' => date('Y-m-d H:i:s')
-                    ];
-                }
+        // Mapping brand (row 7)
+        $brandMap = [];
+        for ($col = 1; $col <= $highestColumnIndex; $col++) {
+            $colLetter = Coordinate::stringFromColumnIndex($col);
+            $brandMap[$col] = trim((string)$sheet->getCell($colLetter . '7')->getValue());
+        }
+
+        $rows = [];
+
+        $userId = $session->get('user_id');
+
+        // Mulai dari row 8 = data harga
+        for ($row = 8; $row <= $highestRow; $row++) {
+            for ($col = 2; $col <= $highestColumnIndex; $col++) {
+                $colLetter = Coordinate::stringFromColumnIndex($col);
+                $brand = $brandMap[$col];
+                $harga = trim((string)$sheet->getCell($colLetter . $row)->getValue());
+
+                if ($brand === '' || $harga === '') continue;
+
+                $rows[] = [
+                    'jenis_produk' => $kategoriMap[$col] ?? 'Unknown',
+                    'brand'        => $brand,
+                    'harga'        => (float)$harga,
+                    'regional'     => $regional,
+                    'week'         => $week,
+                    'user_id'      => $userId,
+                ];
             }
         }
 
         // Simpan ke DB
         $db = \Config\Database::connect();
         $builder = $db->table('hje_harga_bagi');
-        $builder->insertBatch($rows);
+        if (!empty($rows)) {
+            $builder->insertBatch($rows);
+        }
 
-        return redirect()->back()->with('success', 'Data berhasil diimport');
+        return redirect()->back()->with('success', 'Data berhasil diimport.');
     }
 
     public function export_hasil_survey()
