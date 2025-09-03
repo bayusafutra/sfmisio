@@ -1,0 +1,1446 @@
+DEBUG - 2025-09-03 01:07:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 01:07:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 01:14:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 01:14:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 01:33:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 01:34:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 01:38:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 01:41:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 02:03:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-09-03 02:03:15 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 02:03:15 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 02:03:15 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 02:03:15 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 02:03:15 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 02:03:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 02:03:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 02:10:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 02:10:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 02:11:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 02:11:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 02:52:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 02:52:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 02:52:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 02:52:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 03:03:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 03:04:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 03:10:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 03:10:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 03:11:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 03:20:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-09-03 03:20:51 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 03:20:51 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 03:20:51 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 03:20:51 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 03:20:51 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 03:20:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 03:21:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-09-03 03:21:14 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 03:21:14 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 03:21:14 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 03:21:14 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 03:21:14 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 03:21:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 03:21:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 03:21:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 03:57:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 04:03:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-09-03 04:03:06 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:03:06 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:03:06 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:03:06 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:03:06 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 04:03:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 04:11:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 04:16:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-09-03 04:16:56 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:16:56 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:16:56 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:16:56 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:16:56 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 04:16:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 04:17:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 04:55:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-09-03 04:55:46 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:55:46 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:55:46 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:55:46 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 04:55:46 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 04:55:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 04:56:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 05:00:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-09-03 05:00:54 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 05:00:54 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 05:00:54 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 05:00:54 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+WARNING - 2025-09-03 05:00:54 --> [DEPRECATED] trim(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Controllers\File.php on line 639.
+ 1 APPPATH\Controllers\File.php(639): trim(null)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\File->import_template_hje_grosir()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\File))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 05:00:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 05:01:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:03:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:03:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:03:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:03:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:05:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:05:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:06:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:06:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:06:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:06:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:06:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:07:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:08:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:08:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:08:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:08:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:08:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-09-03 10:08:39 --> [DEPRECATED] strtolower(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Views\dashboard_hje.php on line 206.
+ 1 APPPATH\Views\dashboard_hje.php(206): strtolower(null)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\dashboard_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('dashboard_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(793): view('dashboard_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 10:08:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:09:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:09:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:09:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:09:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:09:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:09:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:11:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:11:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:11:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-09-03 10:11:51 --> [DEPRECATED] strtolower(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Views\dashboard_hje.php on line 206.
+ 1 APPPATH\Views\dashboard_hje.php(206): strtolower(null)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\dashboard_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('dashboard_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(775): view('dashboard_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 10:11:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:11:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:12:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:12:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:15:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-09-03 10:15:46 --> [DEPRECATED] strtolower(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Views\dashboard_hje.php on line 206.
+ 1 APPPATH\Views\dashboard_hje.php(206): strtolower(null)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\dashboard_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('dashboard_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(793): view('dashboard_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 10:15:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:15:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:15:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-09-03 10:15:55 --> mysqli_sql_exception: Unknown column 'r.nama' in 'on clause' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n    SELECT r....', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n    SELECT r....')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n    SELECT r....')
+#3 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('\r\n    SELECT r....', Array)
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#11 {main}
+CRITICAL - 2025-09-03 10:15:55 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'r.nama' in 'on clause'
+[Method: GET, Route: HO/sfm-dashboard-hje-grosir]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = ?
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.area = r.nama
+        WHERE hs.area = ? AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM area WHERE nama = ?)  -- ambil ID dari nama area
+    ORDER BY r.nama ASC
+    ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-03 10:15:55 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'r.nama' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = \'10\'
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.area = r.nama
+        WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM area WHERE nama = \'10\')  -- ambil ID dari nama area
+    ORDER BY r.nama ASC
+    ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = \'10\'
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.area = r.nama
+        WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM area WHERE nama = \'10\')  -- ambil ID dari nama area
+    ORDER BY r.nama ASC
+    ')
+ 3 APPPATH\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = ?
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.area = r.nama
+        WHERE hs.area = ? AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM area WHERE nama = ?)  -- ambil ID dari nama area
+    ORDER BY r.nama ASC
+    ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-03 10:15:55 --> [Caused by] mysqli_sql_exception: Unknown column 'r.nama' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = \'10\'
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.area = r.nama
+        WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM area WHERE nama = \'10\')  -- ambil ID dari nama area
+    ORDER BY r.nama ASC
+    ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = \'10\'
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.area = r.nama
+        WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM area WHERE nama = \'10\')  -- ambil ID dari nama area
+    ORDER BY r.nama ASC
+    ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = \'10\'
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.area = r.nama
+        WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM area WHERE nama = \'10\')  -- ambil ID dari nama area
+    ORDER BY r.nama ASC
+    ')
+ 4 APPPATH\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = ?
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.area = r.nama
+        WHERE hs.area = ? AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM area WHERE nama = ?)  -- ambil ID dari nama area
+    ORDER BY r.nama ASC
+    ', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 10:17:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-09-03 10:17:25 --> mysqli_sql_exception: Unknown column 'r.nama' in 'on clause' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n            S...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n            S...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n            S...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('\r\n            S...', Array)
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#11 {main}
+CRITICAL - 2025-09-03 10:17:25 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'r.nama' in 'on clause'
+[Method: GET, Route: HO/sfm-dashboard-hje-grosir]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('
+            SELECT r.nama AS rayon,
+                t.brand, 
+                t.harga, 
+                t.jumlah,
+                (
+                    SELECT hb.harga 
+                    FROM hje_harga_bagi hb
+                    WHERE hb.regional = (
+                        SELECT hs2.regional
+                        FROM hje_survey hs2
+                        WHERE hs2.area = ?
+                        LIMIT 1
+                    )
+                    ORDER BY hb.id DESC
+                    LIMIT 1
+                ) AS harga_bagi
+            FROM rayon r
+            LEFT JOIN (
+                SELECT hs_rayon.id AS rayon_id,
+                    hp.brand,
+                    hp.harga,
+                    COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hs_rayon.id
+                        ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_survey hs
+                JOIN hje_price hp ON hp.hje_survey_id = hs.id
+                JOIN rayon hs_rayon ON hs.area = r.nama
+                WHERE hs.area = ? AND hs.jenis = \'grosir\'
+                GROUP BY hs_rayon.id, hp.brand, hp.harga
+            ) AS t ON r.id = t.rayon_id AND t.rn = 1
+            WHERE r.area_id = (SELECT id FROM area WHERE area = ?)  
+            ORDER BY r.nama ASC
+            ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-03 10:17:25 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'r.nama' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            SELECT r.nama AS rayon,
+                t.brand, 
+                t.harga, 
+                t.jumlah,
+                (
+                    SELECT hb.harga 
+                    FROM hje_harga_bagi hb
+                    WHERE hb.regional = (
+                        SELECT hs2.regional
+                        FROM hje_survey hs2
+                        WHERE hs2.area = \'10\'
+                        LIMIT 1
+                    )
+                    ORDER BY hb.id DESC
+                    LIMIT 1
+                ) AS harga_bagi
+            FROM rayon r
+            LEFT JOIN (
+                SELECT hs_rayon.id AS rayon_id,
+                    hp.brand,
+                    hp.harga,
+                    COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hs_rayon.id
+                        ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_survey hs
+                JOIN hje_price hp ON hp.hje_survey_id = hs.id
+                JOIN rayon hs_rayon ON hs.area = r.nama
+                WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+                GROUP BY hs_rayon.id, hp.brand, hp.harga
+            ) AS t ON r.id = t.rayon_id AND t.rn = 1
+            WHERE r.area_id = (SELECT id FROM area WHERE area = \'10\')  
+            ORDER BY r.nama ASC
+            ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT r.nama AS rayon,
+                t.brand, 
+                t.harga, 
+                t.jumlah,
+                (
+                    SELECT hb.harga 
+                    FROM hje_harga_bagi hb
+                    WHERE hb.regional = (
+                        SELECT hs2.regional
+                        FROM hje_survey hs2
+                        WHERE hs2.area = \'10\'
+                        LIMIT 1
+                    )
+                    ORDER BY hb.id DESC
+                    LIMIT 1
+                ) AS harga_bagi
+            FROM rayon r
+            LEFT JOIN (
+                SELECT hs_rayon.id AS rayon_id,
+                    hp.brand,
+                    hp.harga,
+                    COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hs_rayon.id
+                        ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_survey hs
+                JOIN hje_price hp ON hp.hje_survey_id = hs.id
+                JOIN rayon hs_rayon ON hs.area = r.nama
+                WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+                GROUP BY hs_rayon.id, hp.brand, hp.harga
+            ) AS t ON r.id = t.rayon_id AND t.rn = 1
+            WHERE r.area_id = (SELECT id FROM area WHERE area = \'10\')  
+            ORDER BY r.nama ASC
+            ')
+ 3 APPPATH\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('
+            SELECT r.nama AS rayon,
+                t.brand, 
+                t.harga, 
+                t.jumlah,
+                (
+                    SELECT hb.harga 
+                    FROM hje_harga_bagi hb
+                    WHERE hb.regional = (
+                        SELECT hs2.regional
+                        FROM hje_survey hs2
+                        WHERE hs2.area = ?
+                        LIMIT 1
+                    )
+                    ORDER BY hb.id DESC
+                    LIMIT 1
+                ) AS harga_bagi
+            FROM rayon r
+            LEFT JOIN (
+                SELECT hs_rayon.id AS rayon_id,
+                    hp.brand,
+                    hp.harga,
+                    COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hs_rayon.id
+                        ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_survey hs
+                JOIN hje_price hp ON hp.hje_survey_id = hs.id
+                JOIN rayon hs_rayon ON hs.area = r.nama
+                WHERE hs.area = ? AND hs.jenis = \'grosir\'
+                GROUP BY hs_rayon.id, hp.brand, hp.harga
+            ) AS t ON r.id = t.rayon_id AND t.rn = 1
+            WHERE r.area_id = (SELECT id FROM area WHERE area = ?)  
+            ORDER BY r.nama ASC
+            ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-03 10:17:25 --> [Caused by] mysqli_sql_exception: Unknown column 'r.nama' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+            SELECT r.nama AS rayon,
+                t.brand, 
+                t.harga, 
+                t.jumlah,
+                (
+                    SELECT hb.harga 
+                    FROM hje_harga_bagi hb
+                    WHERE hb.regional = (
+                        SELECT hs2.regional
+                        FROM hje_survey hs2
+                        WHERE hs2.area = \'10\'
+                        LIMIT 1
+                    )
+                    ORDER BY hb.id DESC
+                    LIMIT 1
+                ) AS harga_bagi
+            FROM rayon r
+            LEFT JOIN (
+                SELECT hs_rayon.id AS rayon_id,
+                    hp.brand,
+                    hp.harga,
+                    COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hs_rayon.id
+                        ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_survey hs
+                JOIN hje_price hp ON hp.hje_survey_id = hs.id
+                JOIN rayon hs_rayon ON hs.area = r.nama
+                WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+                GROUP BY hs_rayon.id, hp.brand, hp.harga
+            ) AS t ON r.id = t.rayon_id AND t.rn = 1
+            WHERE r.area_id = (SELECT id FROM area WHERE area = \'10\')  
+            ORDER BY r.nama ASC
+            ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            SELECT r.nama AS rayon,
+                t.brand, 
+                t.harga, 
+                t.jumlah,
+                (
+                    SELECT hb.harga 
+                    FROM hje_harga_bagi hb
+                    WHERE hb.regional = (
+                        SELECT hs2.regional
+                        FROM hje_survey hs2
+                        WHERE hs2.area = \'10\'
+                        LIMIT 1
+                    )
+                    ORDER BY hb.id DESC
+                    LIMIT 1
+                ) AS harga_bagi
+            FROM rayon r
+            LEFT JOIN (
+                SELECT hs_rayon.id AS rayon_id,
+                    hp.brand,
+                    hp.harga,
+                    COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hs_rayon.id
+                        ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_survey hs
+                JOIN hje_price hp ON hp.hje_survey_id = hs.id
+                JOIN rayon hs_rayon ON hs.area = r.nama
+                WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+                GROUP BY hs_rayon.id, hp.brand, hp.harga
+            ) AS t ON r.id = t.rayon_id AND t.rn = 1
+            WHERE r.area_id = (SELECT id FROM area WHERE area = \'10\')  
+            ORDER BY r.nama ASC
+            ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT r.nama AS rayon,
+                t.brand, 
+                t.harga, 
+                t.jumlah,
+                (
+                    SELECT hb.harga 
+                    FROM hje_harga_bagi hb
+                    WHERE hb.regional = (
+                        SELECT hs2.regional
+                        FROM hje_survey hs2
+                        WHERE hs2.area = \'10\'
+                        LIMIT 1
+                    )
+                    ORDER BY hb.id DESC
+                    LIMIT 1
+                ) AS harga_bagi
+            FROM rayon r
+            LEFT JOIN (
+                SELECT hs_rayon.id AS rayon_id,
+                    hp.brand,
+                    hp.harga,
+                    COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hs_rayon.id
+                        ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_survey hs
+                JOIN hje_price hp ON hp.hje_survey_id = hs.id
+                JOIN rayon hs_rayon ON hs.area = r.nama
+                WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+                GROUP BY hs_rayon.id, hp.brand, hp.harga
+            ) AS t ON r.id = t.rayon_id AND t.rn = 1
+            WHERE r.area_id = (SELECT id FROM area WHERE area = \'10\')  
+            ORDER BY r.nama ASC
+            ')
+ 4 APPPATH\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('
+            SELECT r.nama AS rayon,
+                t.brand, 
+                t.harga, 
+                t.jumlah,
+                (
+                    SELECT hb.harga 
+                    FROM hje_harga_bagi hb
+                    WHERE hb.regional = (
+                        SELECT hs2.regional
+                        FROM hje_survey hs2
+                        WHERE hs2.area = ?
+                        LIMIT 1
+                    )
+                    ORDER BY hb.id DESC
+                    LIMIT 1
+                ) AS harga_bagi
+            FROM rayon r
+            LEFT JOIN (
+                SELECT hs_rayon.id AS rayon_id,
+                    hp.brand,
+                    hp.harga,
+                    COUNT(DISTINCT hs.outlet_id) AS jumlah,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hs_rayon.id
+                        ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_survey hs
+                JOIN hje_price hp ON hp.hje_survey_id = hs.id
+                JOIN rayon hs_rayon ON hs.area = r.nama
+                WHERE hs.area = ? AND hs.jenis = \'grosir\'
+                GROUP BY hs_rayon.id, hp.brand, hp.harga
+            ) AS t ON r.id = t.rayon_id AND t.rn = 1
+            WHERE r.area_id = (SELECT id FROM area WHERE area = ?)  
+            ORDER BY r.nama ASC
+            ', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 10:18:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-09-03 10:18:56 --> mysqli_sql_exception: Unknown column 'hs.rayon_id' in 'on clause' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n    SELECT r....', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n    SELECT r....')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n    SELECT r....')
+#3 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('\r\n    SELECT r....', Array)
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#11 {main}
+CRITICAL - 2025-09-03 10:18:56 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'hs.rayon_id' in 'on clause'
+[Method: GET, Route: HO/sfm-dashboard-hje-grosir]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = ?
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.rayon_id = hs_rayon.id
+        WHERE hs.area = ? AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM rayon WHERE nama = ?)
+    ORDER BY r.nama ASC
+    ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-03 10:18:56 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'hs.rayon_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = \'10\'
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.rayon_id = hs_rayon.id
+        WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM rayon WHERE nama = \'10\')
+    ORDER BY r.nama ASC
+    ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = \'10\'
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.rayon_id = hs_rayon.id
+        WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM rayon WHERE nama = \'10\')
+    ORDER BY r.nama ASC
+    ')
+ 3 APPPATH\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = ?
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.rayon_id = hs_rayon.id
+        WHERE hs.area = ? AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM rayon WHERE nama = ?)
+    ORDER BY r.nama ASC
+    ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-03 10:18:56 --> [Caused by] mysqli_sql_exception: Unknown column 'hs.rayon_id' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = \'10\'
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.rayon_id = hs_rayon.id
+        WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM rayon WHERE nama = \'10\')
+    ORDER BY r.nama ASC
+    ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = \'10\'
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.rayon_id = hs_rayon.id
+        WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM rayon WHERE nama = \'10\')
+    ORDER BY r.nama ASC
+    ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = \'10\'
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.rayon_id = hs_rayon.id
+        WHERE hs.area = \'10\' AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM rayon WHERE nama = \'10\')
+    ORDER BY r.nama ASC
+    ')
+ 4 APPPATH\Controllers\Home.php(789): CodeIgniter\Database\BaseConnection->query('
+    SELECT r.nama AS rayon,
+           t.brand, 
+           t.harga, 
+           t.jumlah,
+           (
+               SELECT hb.harga 
+               FROM hje_harga_bagi hb
+               WHERE hb.regional = (
+                   SELECT hs2.regional
+                   FROM hje_survey hs2
+                   WHERE hs2.area = ?
+                   LIMIT 1
+               )
+               ORDER BY hb.id DESC
+               LIMIT 1
+           ) AS harga_bagi
+    FROM rayon r
+    LEFT JOIN (
+        SELECT hs_rayon.id AS rayon_id,
+               hp.brand,
+               hp.harga,
+               COUNT(DISTINCT hs.outlet_id) AS jumlah,
+               ROW_NUMBER() OVER (
+                   PARTITION BY hs_rayon.id
+                   ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
+               ) AS rn
+        FROM hje_survey hs
+        JOIN hje_price hp ON hp.hje_survey_id = hs.id
+        JOIN rayon hs_rayon ON hs.rayon_id = hs_rayon.id
+        WHERE hs.area = ? AND hs.jenis = \'grosir\'
+        GROUP BY hs_rayon.id, hp.brand, hp.harga
+    ) AS t ON r.id = t.rayon_id AND t.rn = 1
+    WHERE r.area_id = (SELECT id FROM rayon WHERE nama = ?)
+    ORDER BY r.nama ASC
+    ', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 10:19:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:19:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:19:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:19:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-09-03 10:19:47 --> [DEPRECATED] strtolower(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH\Views\dashboard_hje.php on line 206.
+ 1 APPPATH\Views\dashboard_hje.php(206): strtolower(null)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\Project\\HJE-GIT\\app\\Views\\dashboard_hje.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('dashboard_hje', [], true)
+ 5 APPPATH\Controllers\Home.php(794): view('dashboard_hje', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->dashboard_hje('grosir')
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-03 10:19:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:19:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:20:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:20:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-03 10:20:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

@@ -685,12 +685,23 @@ class Home extends BaseController
             WHERE hs.jenis = 'grosir'
             GROUP BY hs.regional, hp.brand, hp.harga
         )
-        SELECT t.regional, t.brand, t.harga, t.jumlah
+        SELECT t.regional, 
+            t.brand, 
+            t.harga, 
+            t.jumlah,
+            (
+                SELECT hb.harga 
+                FROM hje_harga_bagi hb 
+                WHERE hb.regional = t.regional 
+                ORDER BY hb.id DESC 
+                LIMIT 1
+            ) AS harga_bagi
         FROM top_harga t
         WHERE t.rn = 1
         ORDER BY t.regional ASC
         ";
         $data['data_regional_grosir'] = $db->query($sqlRegional)->getResultArray();
+
 
         // =====================
         // 2. Data Area Grosir (regional dipakai sebagai kunci)
@@ -710,11 +721,22 @@ class Home extends BaseController
             WHERE hs.jenis = 'grosir'
             GROUP BY hs.area, hp.brand, hp.harga
         )
-        SELECT t.area, t.brand, t.harga, t.jumlah,
-            (SELECT hb.harga 
+        SELECT t.area, 
+            t.brand, 
+            t.harga, 
+            t.jumlah,
+            (
+                SELECT hb.harga 
                 FROM hje_harga_bagi hb
-                WHERE hb.regional = (SELECT hs2.regional FROM hje_survey hs2 WHERE hs2.area = t.area LIMIT 1)
-                ORDER BY hb.id DESC LIMIT 1) AS harga_bagi
+                WHERE hb.regional = (
+                    SELECT hs2.regional 
+                    FROM hje_survey hs2 
+                    WHERE hs2.area = t.area 
+                    LIMIT 1
+                )
+                ORDER BY hb.id DESC 
+                LIMIT 1
+            ) AS harga_bagi
         FROM top_harga_area t
         WHERE t.rn = 1
         ORDER BY t.area ASC
@@ -729,15 +751,22 @@ class Home extends BaseController
 
             $sqlRayon = "
             SELECT r.nama AS rayon,
-                t.brand, t.harga, t.jumlah,
-                (SELECT hb.harga 
+                t.brand, 
+                t.harga, 
+                t.jumlah,
+                (
+                    SELECT hb.harga 
                     FROM hje_harga_bagi hb
-                    WHERE hb.regional = (SELECT hs2.regional 
-                                        FROM hje_survey hs2 
-                                        JOIN area a2 ON hs2.area = a2.nama
-                                        WHERE a2.id = r.area_id
-                                        LIMIT 1)
-                    ORDER BY hb.id DESC LIMIT 1) AS harga_bagi
+                    WHERE hb.regional = (
+                        SELECT hs2.regional
+                        FROM hje_survey hs2
+                        JOIN area a2 ON hs2.area = a2.nama
+                        WHERE a2.id = r.area_id
+                        LIMIT 1
+                    )
+                    ORDER BY hb.id DESC
+                    LIMIT 1
+                ) AS harga_bagi
             FROM rayon r
             LEFT JOIN (
                 SELECT hs_rayon.id AS rayon_id,
@@ -745,20 +774,21 @@ class Home extends BaseController
                     hp.harga,
                     COUNT(DISTINCT hs.outlet_id) AS jumlah,
                     ROW_NUMBER() OVER (
-                        PARTITION BY hs_rayon.id 
+                        PARTITION BY hs_rayon.id
                         ORDER BY COUNT(DISTINCT hs.outlet_id) DESC, hp.harga ASC
                     ) AS rn
                 FROM hje_survey hs
                 JOIN hje_price hp ON hp.hje_survey_id = hs.id
                 JOIN area a ON hs.area = a.nama
                 JOIN rayon hs_rayon ON a.id = hs_rayon.area_id
-                WHERE a.id = ?
-                AND hs.jenis = 'grosir'
+                WHERE a.id = ? AND hs.jenis = 'grosir'
                 GROUP BY hs_rayon.id, hp.brand, hp.harga
             ) AS t ON r.id = t.rayon_id AND t.rn = 1
+            WHERE r.area_id = ?  -- filter rayon sesuai area_selector
             ORDER BY r.nama ASC
             ";
-            $data['data_rayon_grosir'] = $db->query($sqlRayon, [$area_selector])->getResultArray();
+
+            $data['data_rayon_grosir'] = $db->query($sqlRayon, [$area_selector, $area_selector])->getResultArray();
         }
 
         return view('dashboard_hje', $data);
