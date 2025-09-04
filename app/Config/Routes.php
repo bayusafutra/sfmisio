@@ -13,6 +13,9 @@ $routes->get('get-brands-by-kategori', 'Home::getBrandByKategori', ['filter' => 
 $routes->get('get-areas-by-regional', 'Home::getAreasByRegional', ['filter' => 'auth']);
 
 $routes->group('HO', ['filter' => 'role:HO,REG'], function($routes) {
+    // **********
+    // SURVEY HJE
+    // **********
     $routes->get('sfm-dashboard', 'Home::index_dashboard', ['as' => 'index_dashboard', 'filter' => 'auth']);
     $routes->get('sfm-dashboard-hje', 'Home::dashboard_hje/retail', ['as' => 'dashboard_hje', 'filter' => 'auth']);
     $routes->get('sfm-dashboard-hje-grosir', 'Home::dashboard_hje/grosir', ['as' => 'dashboard_hje_grosir', 'filter' => 'auth']);
@@ -26,7 +29,13 @@ $routes->group('HO', ['filter' => 'role:HO,REG'], function($routes) {
     $routes->get('sfm-export-hje-hasil', 'File::export_hasil_survey', ['as' => 'export_hasil_survey', 'filter' => 'auth']);
     $routes->get('sfm-save-brand', 'Home::add_brand', ['as' => 'add_brand', 'filter' => 'auth']);
 
-    $routes->get('sfm-dashboard-hje-chartPie', 'Home::statistikHarga', ['as' => 'statistikHarga', 'filter' => 'auth']);
+    // ******************
+    // SURVEY MARKET SIZE
+    // ******************
+    $routes->get('sfm-dashboard-marketsize', 'Home::dashboard_marketsize', ['as' => 'dashboard_marketsize', 'filter' => 'auth']);
+    $routes->get('sfm-survey-marketsize', 'Home::index_survey_marketsize', ['as' => 'index_marketsize', 'filter' => 'auth']);
+    $routes->get('sfm-export-marketsize', 'File::export_template_marketsize', ['as' => 'export_template_marketsize', 'filter' => 'auth']);
+    $routes->post('sfm-import-marketsize', 'File::import_template_marketsize', ['as' => 'import_template_marketsize', 'filter' => 'auth']);
 });
 
 

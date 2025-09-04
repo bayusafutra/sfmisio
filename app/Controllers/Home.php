@@ -1009,6 +1009,98 @@ class Home extends BaseController
         }
     }
 
+    public function dashboard_marketsize()
+    {
+        return view('dashboard_marketsize');
+    }
+
+    public function index_survey_marketsize()
+    {
+        $db = \Config\Database::connect();
+
+        $search = $this->request->getGet('search');
+        $date_from = $this->request->getGet('date_from');
+        $date_to = $this->request->getGet('date_to');
+        $page = max(1, (int) $this->request->getGet('page'));
+        $perPage = 50;
+        $offset = ($page - 1) * $perPage;
+
+        // Data market size
+        $builder = $db->table('marketsize_survey ms');
+        $builder->select('
+            ms.kode_cust,
+            ms.nama_outlet,
+            ms.week,
+            ms.regional,
+            ms.area,
+            ms.rayon,
+            ms.kecamatan,
+            md.jumlah,
+            md.satuan,
+            md.brand,
+            md.kategori,
+            YEAR(ms.created_at) as tahun
+        ');
+        $builder->join('marketsize_data md', 'md.marketsize_survey_id = ms.id', 'left');
+
+        if (!empty($search)) {
+            $builder->groupStart()
+                ->like('md.brand', $search)
+                ->orLike('md.kategori', $search)
+                ->orLike('ms.kode_cust', $search)
+                ->orLike('ms.nama_outlet', $search)
+                ->orLike('ms.area', $search)
+                ->orLike('ms.rayon', $search)
+                ->orLike('ms.kecamatan', $search)
+                ->groupEnd();
+        }
+
+        if (!empty($date_from) && !empty($date_to)) {
+            try {
+                $start = (new \DateTime($date_from))->setTime(0, 0, 0)->format('Y-m-d H:i:s');
+                $end = (new \DateTime($date_to))->setTime(23, 59, 59)->format('Y-m-d H:i:s');
+                $builder->where('ms.created_at >=', $start)
+                        ->where('ms.created_at <=', $end);
+            } catch (\Exception $e) {
+                // skip
+            }
+        }
+
+        // Hitung total data
+        $total = $builder->countAllResults(false); // false = biar query-nya gak direset
+
+        // Ambil data sesuai page
+        $builder->orderBy('ms.id', 'DESC')
+                ->limit($perPage, $offset);
+        $result = $builder->get()->getResultArray();
+
+        $totalPages = ceil($total / $perPage);
+
+        // Data area
+        $area = $db->table('area')->select('regional_id, nama')->get()->getResultArray();
+        $areaData = [];
+        foreach ($area as $row) {
+            $areaData[$row['regional_id']][] = $row['nama'];
+        }
+
+        // Data rayon
+        $rayon = $db->table('rayon')->select('area.nama as nama_area, rayon.nama')
+        ->join('area', 'area.id = rayon.area_id')->get()->getResultArray();
+        $rayonData = [];
+        foreach ($rayon as $row) {
+            $rayonData[$row['nama_area']][] = $row['nama'];
+        }
+
+        return view('survey_marketsize', [
+            'areaData' => $areaData,
+            'rayonData' => $rayonData,
+            'isEmpty' => count($result) === 0,
+            'data' => $result,
+            'page' => $page,
+            'totalPages' => $totalPages,
+        ]);
+    }
+
     public function add_brand()
     {
         $kode_brand     = $this->request->getPost('kode_brand');

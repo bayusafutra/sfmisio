@@ -18,11 +18,11 @@
         </a>
         <div class="collapse" id="dashboardMenu">
           <ul class="nav flex-column ms-4">
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a class="nav-link text-dark" href="<?= route_to('index_dashboard') ?>">
                 Overview
               </a>
-            </li>
+            </li> -->
             <li class="nav-item">
               <a class="nav-link text-dark d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#dashboardSubMenu" role="button" aria-expanded="false" aria-controls="dashboardSubMenu">
                 Report HJE
@@ -38,6 +38,11 @@
                 </ul>
               </div>
             </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="<?= route_to('dashboard_marketsize') ?>">
+                Report Market Size
+              </a>
+            </li>
           </ul>
         </div>
       </li>
@@ -45,6 +50,12 @@
         <a class="nav-link text-dark" href="<?= route_to('index_hje') ?>">
         <i class="material-symbols-rounded opacity-5">table_view</i>
         <span class="nav-link-text ms-1">Survey HJE</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-dark" href="<?= route_to('index_marketsize') ?>">
+        <i class="material-symbols-rounded opacity-5">table_view</i>
+        <span class="nav-link-text ms-1">Survey Market Size</span>
         </a>
       </li>
       <li class="nav-item">

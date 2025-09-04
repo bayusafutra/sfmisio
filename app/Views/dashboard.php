@@ -48,6 +48,12 @@
               </a>
           </li>
           <li class="nav-item">
+            <a class="nav-link text-dark" href="<?= route_to('index_marketsize') ?>">
+            <i class="material-symbols-rounded opacity-5">table_view</i>
+            <span class="nav-link-text ms-1">Survey Market Size</span>
+            </a>
+          </li>
+          <li class="nav-item">
               <a class="nav-link text-dark" href="<?= route_to('list_brand') ?>">
               <i class="material-symbols-rounded opacity-5">receipt_long</i>
               <span class="nav-link-text ms-1">List Brand</span>

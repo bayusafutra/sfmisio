@@ -51,7 +51,7 @@ class File extends Controller
             $spreadsheet = new Spreadsheet();
             $sheet = $spreadsheet->getActiveSheet();
 
-            $sheet->setCellValue('A1', 'SURVEY HJE RETAIL BY RAYON');
+            $sheet->setCellValue('A1', 'SURVEY HJE RETAIL BY AREA');
             $sheet->setCellValue('A2', 'Regional :');
             $sheet->mergeCells('A2:B2');
             $sheet->setCellValue('C2', $regional);
@@ -984,6 +984,248 @@ class File extends Controller
         header('Cache-Control: max-age=0');
         $writer->save('php://output');
         exit;
+    }
+
+    public function export_template_marketsize()
+    {
+        $request = \Config\Services::request();
+        $db = db_connect();
+
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+
+        $regional = $request->getGet('regional');
+        $area = $request->getGet('area');
+        $week = $request->getGet('week');
+        $rayon = $request->getGet('rayon');
+
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+
+        $sheet->setCellValue('A1', 'SURVEY MARKET SIZE BY RAYON');
+        $sheet->setCellValue('A2', 'Regional :');
+        $sheet->mergeCells('A2:B2');
+        $sheet->setCellValue('C2', $regional);
+        $sheet->setCellValue('A3', 'Area :');
+        $sheet->mergeCells('A3:B3');
+        $sheet->setCellValue('C3', $area);
+        $sheet->setCellValue('A4', 'Rayon :');
+        $sheet->mergeCells('A4:B4');
+        $sheet->setCellValue('C4', $rayon);
+        $sheet->setCellValue('A5', 'Periode Survey :');
+        $sheet->mergeCells('A5:B5');
+        $sheet->setCellValue('C5', $week);
+        $sheet->setCellValue('E5', '*satuan box/week');
+
+        $sheet->setCellValue('A6', 'NO');
+        $sheet->mergeCells('A6:A7');
+        $sheet->setCellValue('B6', 'KODE CUSTOMER');
+        $sheet->mergeCells('B6:B7');
+        $sheet->setCellValue('C6', 'NAMA OUTLET (OC WSS)');
+        $sheet->mergeCells('C6:C7');
+        $sheet->setCellValue('D6', 'KECAMATAN');
+        $sheet->mergeCells('D6:D7');
+
+        $db = db_connect();
+
+        $query = $db->query("
+            SELECT nama, kategori, jenis 
+            FROM brand
+            ORDER BY 
+                FIELD(kategori, 'SKM HT', 'SKM LT', 'SKT'),
+                FIELD(jenis, 'wismilak', 'kompetitor'),
+                nama ASC
+        ");
+        $brands = $query->getResultArray();
+
+        $startColIndex = Coordinate::columnIndexFromString('E');
+        $currentCol = $startColIndex;
+        $prevKategori = '';
+        $kategoriStartCol = $currentCol;
+
+        foreach ($brands as $brand) {
+            $colLetter = Coordinate::stringFromColumnIndex($currentCol);
+            $sheet->setCellValue($colLetter . '7', $brand['nama']);
+
+            if ($brand['kategori'] !== $prevKategori && $prevKategori !== '') {
+                $startLetter = Coordinate::stringFromColumnIndex($kategoriStartCol);
+                $endLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
+                $sheet->setCellValue($startLetter . '6', $prevKategori);
+                $sheet->mergeCells("$startLetter" . "6:$endLetter" . "6");
+                $kategoriStartCol = $currentCol;
+            }
+
+            $prevKategori = $brand['kategori'];
+            $currentCol++;
+        }
+
+        if ($prevKategori !== '') {
+            $startLetter = Coordinate::stringFromColumnIndex($kategoriStartCol);
+            $endLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
+            $sheet->setCellValue($startLetter . '6', $prevKategori);
+            $sheet->mergeCells("$startLetter" . "6:$endLetter" . "6");
+        }
+
+        $endColLetter = Coordinate::stringFromColumnIndex($currentCol - 1);
+
+        $styleArray = [
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => Border::BORDER_THIN,
+                    'color' => ['argb' => 'FF000000'],
+                ],
+            ],
+        ];
+
+        $sheet->getStyle('A8:DE128')->applyFromArray($styleArray);
+
+        $sheet->getStyle("A6:$endColLetter" . "7")->applyFromArray($styleArray);
+        $sheet->getStyle("A6:$endColLetter" . "7")->getAlignment()
+            ->setHorizontal(Alignment::HORIZONTAL_CENTER)
+            ->setVertical(Alignment::VERTICAL_CENTER)
+            ->setWrapText(true);
+        $sheet->getStyle("A1:$endColLetter" . "7")->getFont()->setBold(true);
+
+        $sheet->getStyle('A2:A5')->getFill()->setFillType(Fill::FILL_SOLID)
+            ->getStartColor()->setARGB('FFE0FFE0');
+
+        $sheet->getStyle('A6:D7')->getFill()->setFillType(Fill::FILL_SOLID)
+            ->getStartColor()->setARGB('FF0E4C92');
+        $sheet->getStyle('A6:D7')->getFont()->setColor(new Color('FFFFFFFF'));
+
+        $sheet->getStyle("E6:$endColLetter" . "6")->getFill()->setFillType(Fill::FILL_SOLID)
+            ->getStartColor()->setARGB('FF000000');
+        $sheet->getStyle("E6:$endColLetter" . "6")->getFont()->setColor(new Color('FFFFFFFF'));
+
+        $sheet->getColumnDimension('A')->setWidth(5);
+        $sheet->getColumnDimension('B')->setWidth(15);
+        $sheet->getColumnDimension('C')->setWidth(15);
+        $sheet->getColumnDimension('D')->setWidth(30);
+        $sheet->getColumnDimension('E')->setWidth(15);
+
+        for ($col = $startColIndex; $col < $currentCol; $col++) {
+            $colLetter = Coordinate::stringFromColumnIndex($col);
+            $sheet->getColumnDimension($colLetter)->setWidth(15);
+        }
+
+        $writer = new Xlsx($spreadsheet);
+        $filename = 'Survey_MarketSize_R' . $regional . '_' . $area . '_' . $rayon . '_W' . $week . '.xlsx';
+
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header("Content-Disposition: attachment; filename=\"$filename\"");
+        header('Cache-Control: max-age=0');
+
+        $writer->save('php://output');
+        exit;
+    }
+
+    public function import_template_marketsize()
+    {
+        $file = $this->request->getFile('excel_file');
+        $session = session();
+
+        if (!$file->isValid()) {
+            return $this->response->setJSON(['error' => 'Invalid file upload']);
+        }
+
+        ini_set('max_execution_time', 300);
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($file->getTempName());
+        $sheet = $spreadsheet->getActiveSheet();
+        $db = \Config\Database::connect();
+
+        // === 1. Metadata ===
+        $week     = trim($sheet->getCell('C5')->getValue());
+        $area     = trim($sheet->getCell('C3')->getValue());
+        $regional = trim($sheet->getCell('C2')->getValue());
+        $rayon    = trim($sheet->getCell('C4')->getValue());
+
+        if (empty($week) || empty($area) || empty($regional) || empty($rayon)) {
+            $session->setFlashdata('error', 'Invalid data!');
+            return redirect()->route('index_marketsize')->withInput();
+        }
+
+        $userId = $session->get('user_id');
+
+        // === 2. Mapping kategori dan brand ===
+        $highestColumn = $sheet->getHighestColumn();
+        $highestColumnIndex = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::columnIndexFromString($highestColumn);
+
+        $brandColumns = []; // col => ['brand'=>.., 'kategori'=>..]
+
+        $currentKategori = null;
+        for ($col = 5; $col <= $highestColumnIndex; $col++) { // E=5 kolom pertama brand
+            $colLetter = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col);
+            $kategori = trim($sheet->getCell($colLetter . '6')->getValue());
+            $brand    = trim($sheet->getCell($colLetter . '7')->getValue());
+
+            if ($kategori !== '') {
+                $currentKategori = $kategori; // update jika ada kategori baru
+            }
+
+            if ($brand !== '') {
+                $brandColumns[$colLetter] = [
+                    'kategori' => $currentKategori,
+                    'brand'    => $brand,
+                ];
+            }
+        }
+
+        $startRow = 8;
+        $highestRow = $sheet->getHighestRow();
+
+        $db->transStart();
+        $marketSizeData = [];
+
+        // === 3. Loop outlet ===
+        for ($rowIndex = $startRow; $rowIndex <= $highestRow; $rowIndex++) {
+            $kodeCust  = trim($sheet->getCell("B{$rowIndex}")->getValue());
+            $nama      = trim($sheet->getCell("C{$rowIndex}")->getValue());
+            $kecamatan = trim($sheet->getCell("D{$rowIndex}")->getValue());
+
+            if (!$kodeCust) continue;
+
+            // Insert survey outlet
+            $db->table('marketsize_survey')->insert([
+                'kode_cust'   => $kodeCust,
+                'week'        => $week,
+                'nama_outlet' => $nama,
+                'area'        => $area,
+                'rayon'       => $rayon,
+                'kecamatan'   => $kecamatan,
+                'regional'    => $regional,
+                'user_id'     => $userId,
+            ]);
+
+            $surveyId = $db->insertID();
+
+            // Loop brand per outlet
+            foreach ($brandColumns as $colLetter => $meta) {
+                $value = $sheet->getCell($colLetter . $rowIndex)->getValue();
+                $jumlah = is_numeric($value) ? (float)$value : 0;
+
+                $marketSizeData[] = [
+                    'marketsize_survey_id' => $surveyId,
+                    'brand'                => $meta['brand'],
+                    'kategori'             => $meta['kategori'],
+                    'jumlah'               => $jumlah,
+                    'satuan'               => 'box/week',
+                ];
+            }
+        }
+
+        if (!empty($marketSizeData)) {
+            $db->table('marketsize_data')->insertBatch($marketSizeData);
+        }
+
+        $db->transComplete();
+
+        if ($db->transStatus() === false) {
+            $session->setFlashdata('error', 'Gagal import data!');
+        } else {
+            $session->setFlashdata('success', 'Data berhasil diimport!');
+        }
+
+        return redirect()->route('index_marketsize');
     }
 
 }

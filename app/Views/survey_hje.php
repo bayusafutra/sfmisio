@@ -18,11 +18,11 @@
         </a>
         <div class="collapse" id="dashboardMenu">
           <ul class="nav flex-column ms-4">
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a class="nav-link text-dark" href="<?= route_to('index_dashboard') ?>">
                 Overview
               </a>
-            </li>
+            </li> -->
             <li class="nav-item">
               <a class="nav-link text-dark d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#dashboardSubMenu" role="button" aria-expanded="false" aria-controls="dashboardSubMenu">
                 Report HJE
@@ -38,6 +38,11 @@
                 </ul>
               </div>
             </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="<?= route_to('dashboard_marketsize') ?>">
+                Report Market Size
+              </a>
+            </li>
           </ul>
         </div>
       </li>
@@ -45,6 +50,12 @@
         <a class="nav-link active bg-gradient-dark text-white" href="<?= route_to('index_hje') ?>">
         <i class="material-symbols-rounded opacity-5">table_view</i>
         <span class="nav-link-text ms-1">Survey HJE</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-dark" href="<?= route_to('index_marketsize') ?>">
+        <i class="material-symbols-rounded opacity-5">table_view</i>
+        <span class="nav-link-text ms-1">Survey Market Size</span>
         </a>
       </li>
       <li class="nav-item">
@@ -433,85 +444,85 @@
     </div>
   </div>
   
-<script>
-  const areaData = <?= json_encode($areaData ?? []) ?>;
-</script>
+  <script>
+    const areaData = <?= json_encode($areaData ?? []) ?>;
+  </script>
 
-<script>
-  document.getElementById('regional').addEventListener('change', function () {
-    const selectedRegion = this.value;
-    const areaSelect = document.getElementById('area');
+  <script>
+    document.getElementById('regional').addEventListener('change', function () {
+      const selectedRegion = this.value;
+      const areaSelect = document.getElementById('area');
 
-    areaSelect.innerHTML = '<option disabled selected value="">-- Pilih Area --</option>';
+      areaSelect.innerHTML = '<option disabled selected value="">-- Pilih Area --</option>';
 
-    if (areaData[selectedRegion]) {
-      areaData[selectedRegion].forEach(function (area) {
-        const option = document.createElement('option');
-        option.value = area;
-        option.text = area;
-        areaSelect.appendChild(option);
-      });
-    }
-  });
-</script>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const jenisSurvey = document.getElementById('jenis_survey');
-    const regionContainer = document.getElementById('region-container');
-    const areaContainer = document.getElementById('area-container');
-    const weekContainer = document.getElementById('week-container');
-
-    const regionalSelect = document.getElementById('regional');
-    const areaSelect = document.getElementById('area');
-    const weekInput = document.getElementById('week');
-
-    function toggleFields() {
-      const selected = jenisSurvey.value;
-
-      if (selected === '') {
-        regionContainer.style.display = 'none';
-        areaContainer.style.display = 'none';
-        weekContainer.style.display = 'none';
-
-        regionalSelect.removeAttribute('required');
-        areaSelect.removeAttribute('required');
-        weekInput.removeAttribute('required');
+      if (areaData[selectedRegion]) {
+        areaData[selectedRegion].forEach(function (area) {
+          const option = document.createElement('option');
+          option.value = area;
+          option.text = area;
+          areaSelect.appendChild(option);
+        });
       }
-      else if (selected === 'Grosir') {
-        regionContainer.style.display = 'block';
-        areaContainer.style.display = 'block';
-        weekContainer.style.display = 'block';
+    });
+  </script>
 
-        regionalSelect.setAttribute('required', 'required');
-        areaSelect.removeAttribute('required', 'required');
-        weekInput.setAttribute('required', 'required');
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const jenisSurvey = document.getElementById('jenis_survey');
+      const regionContainer = document.getElementById('region-container');
+      const areaContainer = document.getElementById('area-container');
+      const weekContainer = document.getElementById('week-container');
+
+      const regionalSelect = document.getElementById('regional');
+      const areaSelect = document.getElementById('area');
+      const weekInput = document.getElementById('week');
+
+      function toggleFields() {
+        const selected = jenisSurvey.value;
+
+        if (selected === '') {
+          regionContainer.style.display = 'none';
+          areaContainer.style.display = 'none';
+          weekContainer.style.display = 'none';
+
+          regionalSelect.removeAttribute('required');
+          areaSelect.removeAttribute('required');
+          weekInput.removeAttribute('required');
+        }
+        else if (selected === 'Grosir') {
+          regionContainer.style.display = 'block';
+          areaContainer.style.display = 'block';
+          weekContainer.style.display = 'block';
+
+          regionalSelect.setAttribute('required', 'required');
+          areaSelect.removeAttribute('required', 'required');
+          weekInput.setAttribute('required', 'required');
+        }
+        else if (selected === 'Retail') {
+          regionContainer.style.display = 'block';
+          areaContainer.style.display = 'block';
+          weekContainer.style.display = 'block';
+
+          regionalSelect.setAttribute('required', 'required');
+          areaSelect.setAttribute('required', 'required');
+          weekInput.setAttribute('required', 'required');
+        }
+        else if (selected === 'HargaBagi') {
+          regionContainer.style.display = 'block';
+          areaContainer.style.display = 'none';
+          weekContainer.style.display = 'block';
+
+          regionalSelect.setAttribute('required', 'required');
+          areaSelect.setAttribute('required');
+          weekInput.setAttribute('required', 'required');
+        }
       }
-      else if (selected === 'Retail') {
-        regionContainer.style.display = 'block';
-        areaContainer.style.display = 'block';
-        weekContainer.style.display = 'block';
 
-        regionalSelect.setAttribute('required', 'required');
-        areaSelect.setAttribute('required', 'required');
-        weekInput.setAttribute('required', 'required');
-      }
-      else if (selected === 'HargaBagi') {
-        regionContainer.style.display = 'block';
-        areaContainer.style.display = 'none';
-        weekContainer.style.display = 'block';
+      toggleFields();
 
-        regionalSelect.setAttribute('required', 'required');
-        areaSelect.setAttribute('required');
-        weekInput.setAttribute('required', 'required');
-      }
-    }
-
-    toggleFields();
-
-    jenisSurvey.addEventListener('change', toggleFields);
-  });
-</script>
+      jenisSurvey.addEventListener('change', toggleFields);
+    });
+  </script>
 
 <?= $this->endSection() ?>
 
