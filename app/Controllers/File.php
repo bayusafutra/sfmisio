@@ -1203,13 +1203,15 @@ class File extends Controller
                 $value = $sheet->getCell($colLetter . $rowIndex)->getValue();
                 $jumlah = is_numeric($value) ? (float)$value : 0;
 
-                $marketSizeData[] = [
-                    'marketsize_survey_id' => $surveyId,
-                    'brand'                => $meta['brand'],
-                    'kategori'             => $meta['kategori'],
-                    'jumlah'               => $jumlah,
-                    'satuan'               => 'box/week',
-                ];
+                if ($jumlah > 0) { // hanya simpan jika jumlah lebih dari 0
+                    $marketSizeData[] = [
+                        'marketsize_survey_id' => $surveyId,
+                        'brand'                => $meta['brand'],
+                        'kategori'             => $meta['kategori'],
+                        'jumlah'               => $jumlah,
+                        'satuan'               => 'box/week',
+                    ];
+                }
             }
         }
 

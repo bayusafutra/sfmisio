@@ -869,7 +869,7 @@
 
   });
 
-// =====================
+  // =====================
   // Chart Rayon (Grosir / Harga Bagi)
   // =====================
   const ctxRayon = document.getElementById('chart-rayon-grosir');
@@ -1066,6 +1066,7 @@
     });
 
     $('#regional_selector').on('change', function () {
+      console.log('regional changed');
       const regional = $(this).val();
       $.ajax({
         url: '<?= site_url('get-areas-by-regional') ?>',

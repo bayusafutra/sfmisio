@@ -89,7 +89,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
-  <form method="GET" action="" id="filter-form">
+  <form method="GET" action="" id="filterForm">
     <div class="row mb-xl-2 mt-2">
       <div class="col-12">
         <div class="card h-100">
@@ -126,7 +126,7 @@
                   <div class="d-flex justify-content-between">
                     <div>
                       <p class="text-sm mb-0 text-capitalize">Total N Outlet</p>
-                      <h4 class="mb-0"></h4>
+                      <h4 class="mb-0"><?= esc($total_outlet) ?></h4>
                     </div>
                     <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
                       <i class="material-symbols-rounded opacity-10">weekend</i>
@@ -146,7 +146,7 @@
                   <div class="d-flex justify-content-between">
                     <div>
                       <p class="text-sm mb-0 text-capitalize">Total Brand</p>
-                      <h4 class="mb-0"></h4>
+                      <h4 class="mb-0"><?= esc($total_brand) ?></h4>
                     </div>
                     <div class="icon icon-md icon-shape bg-gradient-dark shadow-dark shadow text-center border-radius-lg">
                       <i class="material-symbols-rounded opacity-10">person</i>
@@ -165,10 +165,37 @@
               <div class="mb-3">
                 <div class="card">
                   <div class="card-body">
-                    <h6 class="mb-0">HJE by Regional</h6>
-                    <p class="text-sm">(<span class="font-weight-bolder">All Regional</span>) Harga terbanyak</p>
-                    <div class="chart">
-                      <canvas id="chart-bars" class="chart-canvas" height="467"></canvas>
+                    <h6 class="mb-0">Data Market Size</h6>
+                    <p class="text-sm">Nasional</p>
+                    <div class="table">
+                        <table class="table align-items-center mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Kategori</th>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Jumlah</th>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Persentase</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <?php foreach ($dataTable as $row) : 
+                                        $persentase = ($totalGlobal > 0) ? ($row->total_per_kategori / $totalGlobal) * 100 : 0;
+                                    ?>
+                                        <tr>
+                                            <td class="align-middle text-center text-sm">
+                                                <p class="text-xs font-weight-bold mb-0"><?= esc($row->kategori) ?></p>
+                                            </td>
+                                            <td class="align-middle text-center text-sm">
+                                                <p class="text-xs font-weight-bold mb-0"><?= esc($row->total_per_kategori) ?></p>
+                                            </td>
+                                            <td class="align-middle text-center text-sm">
+                                                <p class="text-xs font-weight-bold mb-0"><?= number_format($persentase, 2) ?>%</p>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                     <hr class="dark horizontal">
                     <div class="d-flex">
@@ -186,28 +213,44 @@
             <div class="card-header p-2 ps-3">
                 <div class="d-flex align-items-center gap-2 mb-2">
 
-                  <select class="form-select fw-bold" id="hje-selector" name="hje_selector" style="width: auto; font-size: 1rem;">
-                    <option value="nasional">HJE Nasional</option>
-                    <option value="regional">HJE Regional</option>
-                  </select>
+                  <h6 class="mb-0">Grafik Market Size</h6>
 
-                  <div id="regional-dropdown-container">
-                    <select class="form-select form-select-sm" id="regional-selector" name="regional_selector" style="width: auto;">
-                      <option disabled>Pilih Regional</option>
-                      <option value="All">All</option>
-                      <option value="1">Reg 1</option>
-                      <option value="2">Reg 2</option>
-                      <option value="3">Reg 3</option>
-                      <option value="4">Reg 4</option>
-                      <option value="5">Reg 5</option>
-                      <option value="6">Reg 6</option>
+                  <div class="d-flex gap-2 align-items-center mb-3">
+                    <!-- REGIONAL -->
+                    <select class="form-select form-select-sm" 
+                            id="regional-selector" 
+                            name="regional_selector" 
+                            style="width: auto;">
+                        <option disabled <?= empty($regionalFilter) ? 'selected' : '' ?>>Pilih Regional</option>
+                        <option value="All" <?= ($regionalFilter == 'All') ? 'selected' : '' ?>>All</option>
+                        <option value="1" <?= ($regionalFilter == '1') ? 'selected' : '' ?>>Reg 1</option>
+                        <option value="2" <?= ($regionalFilter == '2') ? 'selected' : '' ?>>Reg 2</option>
+                        <option value="3" <?= ($regionalFilter == '3') ? 'selected' : '' ?>>Reg 3</option>
+                        <option value="4" <?= ($regionalFilter == '4') ? 'selected' : '' ?>>Reg 4</option>
+                        <option value="5" <?= ($regionalFilter == '5') ? 'selected' : '' ?>>Reg 5</option>
+                        <option value="6" <?= ($regionalFilter == '6') ? 'selected' : '' ?>>Reg 6</option>
                     </select>
-                  </div>
+
+                    <!-- AREA (muncul kalau regional dipilih) -->
+                    <?php if (!empty($regionalFilter) && $regionalFilter !== 'All'): ?>
+                        <select class="form-select form-select-sm" 
+                                id="area-selector" 
+                                name="area_selector" 
+                                style="width: auto;">
+                            <option value="All" <?= ($areaFilter == 'All') ? 'selected' : '' ?>>All</option>
+                            <?php foreach ($areas as $a): ?>
+                                <option value="<?= esc($a->nama) ?>" <?= ($areaFilter == $a->nama) ? 'selected' : '' ?>>
+                                    <?= esc($a->nama) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    <?php endif; ?>
+                </div>
                 </div>
 
-              <p class="text-sm">Harga terbanyak</p>
+              <p class="text-sm">Nasional</p>
               <div class="chart">
-                <canvas id="chart-pie-nasional" class="chart-canvas" height="585" style="max-width: 100%;"></canvas>
+                <canvas id="chart-pie" class="chart-pie" height="467"></canvas>
               </div>
               <hr class="dark horizontal">
               <div class="d-flex">
@@ -221,4 +264,87 @@
   </form>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const ctx = document.getElementById('chart-pie').getContext('2d');
+
+    const data = {
+        labels: [
+            <?php foreach ($dataTable as $row): ?>
+                "<?= esc($row->kategori) ?>",
+            <?php endforeach; ?>
+        ],
+        datasets: [{
+            data: [
+                <?php foreach ($dataTable as $row): ?>
+                    <?= $row->total_per_kategori ?>,
+                <?php endforeach; ?>
+            ],
+            backgroundColor: [
+                '#FF6384', '#36A2EB', '#FFCE56',
+                '#4BC0C0', '#9966FF', '#FF9F40'
+            ],
+            borderWidth: 1
+        }]
+    };
+
+    new Chart(ctx, {
+        type: 'pie',
+        data: data,
+        options: {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let total = <?= $totalGlobal ?>;
+                            let value = context.raw;
+                            let percentage = total > 0 ? ((value / total) * 100).toFixed(2) : 0;
+                            return context.label + ': ' + value + ' (' + percentage + '%)';
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<script>
+  $(document).ready(function () {
+    // Inisialisasi Select2
+    $('#filter_brand, #filter_kategori').select2({
+      placeholder: "-- Brand / Kategori --",
+      allowClear: true,
+      width: '100%'
+    });
+
+    // Filter brand berdasarkan kategori
+    $('#filter_kategori').on('change', function () {
+      const kategori = $(this).val();
+      $.ajax({
+        url: '<?= site_url('get-brands-by-kategori') ?>',
+        method: 'GET',
+        data: { kategori },
+        success: function (data) {
+          const $brand = $('#filter_brand');
+          $brand.select2('destroy').empty().append('<option value="">-- Brand --</option><option value="All">All</option>');
+          data.forEach(item => $brand.append(`<option value="${item.brand}">${item.brand}</option>`));
+          $brand.select2({ placeholder: "-- Brand --", allowClear: true, width: '100%' });
+        },
+        error: (xhr, status, err) => {
+          console.error(err);
+          alert('Gagal mengambil data brand.');
+        }
+      });
+    });
+
+    $('#regional-selector, #area-selector').on('change', function () {
+        $('#filterForm').submit();
+    });
+  });
+</script>
 <?= $this->endSection() ?>

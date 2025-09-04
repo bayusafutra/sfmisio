@@ -1011,7 +1011,73 @@ class Home extends BaseController
 
     public function dashboard_marketsize()
     {
-        return view('dashboard_marketsize');
+        $db = \Config\Database::connect();
+
+        $regionalFilter = $this->request->getGet('regional_selector');
+        $areaFilter     = $this->request->getGet('area_selector');
+
+        // --- Ambil data area kalau regional dipilih ---
+        $areas = [];
+        if (!empty($regionalFilter) && $regionalFilter !== 'All') {
+            $areas = $db->table('area')
+                ->where('regional_id', $regionalFilter)
+                ->get()
+                ->getResult();
+        }
+
+        // --- TOTAL OUTLET & BRAND ---
+        $builder = $db->table('marketsize_survey ms');
+        $builder->select('COUNT(DISTINCT ms.kode_cust) AS total_outlet, COUNT(DISTINCT md.brand) AS total_brand');
+        $builder->join('marketsize_data md', 'ms.id = md.marketsize_survey_id');
+
+        if (!empty($regionalFilter) && $regionalFilter !== 'All') {
+            $builder->where('ms.regional', $regionalFilter);
+        }
+        if (!empty($areaFilter) && $areaFilter !== 'All') {
+            $builder->where('ms.area', $areaFilter);
+        }
+
+        $result = $builder->get()->getRow();
+        $data['total_outlet'] = $result->total_outlet ?? 0;
+        $data['total_brand']  = $result->total_brand ?? 0;
+
+        // --- DATA PER KATEGORI ---
+        $builder = $db->table('marketsize_survey ms');
+        $builder->select('md.kategori, SUM(md.jumlah) AS total_per_kategori');
+        $builder->join('marketsize_data md', 'ms.id = md.marketsize_survey_id');
+
+        if (!empty($regionalFilter) && $regionalFilter !== 'All') {
+            $builder->where('ms.regional', $regionalFilter);
+        }
+        if (!empty($areaFilter) && $areaFilter !== 'All') {
+            $builder->where('ms.area', $areaFilter);
+        }
+
+        $builder->groupBy('md.kategori');
+        $dataTable = $builder->get()->getResult();
+
+        // --- TOTAL GLOBAL ---
+        $builder2 = $db->table('marketsize_survey ms');
+        $builder2->select('SUM(md.jumlah) AS total_global');
+        $builder2->join('marketsize_data md', 'ms.id = md.marketsize_survey_id');
+
+        if (!empty($regionalFilter) && $regionalFilter !== 'All') {
+            $builder2->where('ms.regional', $regionalFilter);
+        }
+        if (!empty($areaFilter) && $areaFilter !== 'All') {
+            $builder2->where('ms.area', $areaFilter);
+        }
+
+        $totalGlobal = $builder2->get()->getRow()->total_global ?? 0;
+
+        // --- Kirim ke view ---
+        $data['dataTable']      = $dataTable;
+        $data['totalGlobal']    = $totalGlobal;
+        $data['regionalFilter'] = $regionalFilter;
+        $data['areaFilter']     = $areaFilter;
+        $data['areas']          = $areas;
+
+        return view('dashboard_marketsize', $data);
     }
 
     public function index_survey_marketsize()
@@ -1099,6 +1165,23 @@ class Home extends BaseController
             'page' => $page,
             'totalPages' => $totalPages,
         ]);
+    }
+
+    public function getAreaByRegional()
+    {
+        $regionalId = $this->request->getGet('regional_id');
+
+        if (empty($regionalId) || $regionalId === 'All') {
+            return $this->response->setJSON([]);
+        }
+
+        $db = \config\Database::connect();
+        $builder = $db->table('area');
+        $builder->select('id, nama');
+        $builder->where('regional_id', $regionalId);
+        $areas = $builder->get()->getResult();
+
+        return $this->response->setJSON($areas);
     }
 
     public function add_brand()
