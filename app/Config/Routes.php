@@ -6,8 +6,10 @@ use CodeIgniter\Router\RouteCollection;
  * @var RouteCollection $routes
  */
 
+$routes->get('/signup', 'Home::sign_up', ['as' => 'sign_up']);
 $routes->get('/', 'Home::sign_in', ['as' => 'sign_in']);
 $routes->post('/login', 'Auth::login', ['as' => 'login']);
+$routes->post('/register', 'Auth::register', ['as' => 'register']);
 $routes->get('/logout', 'Auth::logout', ['as' => 'logout']);
 $routes->get('get-brands-by-kategori', 'Home::getBrandByKategori', ['filter' => 'auth']);
 $routes->get('get-areas-by-regional', 'Home::getAreasByRegional', ['filter' => 'auth']);

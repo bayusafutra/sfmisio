@@ -876,6 +876,10 @@ class Home extends BaseController
     {
         $db = \Config\Database::connect();
 
+        $session = session();
+        $user_role = $session->get('role');
+        $user_regional = $session->get('regional_id');
+
         $search = $this->request->getGet('search');
         $jenis_survey = $this->request->getGet('jenis_survey');
         $date_from = $this->request->getGet('date_from');
@@ -922,6 +926,11 @@ class Home extends BaseController
         // Ambil data sesuai page
         $builder->orderBy('hje_survey.id', 'DESC')
                 ->limit($perPage, $offset);
+
+        if($user_role == "REG")
+        {
+            $builder->where('hje_survey.regional', $user_regional);
+        }
         $result = $builder->get()->getResultArray();
 
         $totalPages = ceil($total / $perPage);
@@ -1013,69 +1022,112 @@ class Home extends BaseController
     {
         $db = \Config\Database::connect();
 
-        $regionalFilter = $this->request->getGet('regional_selector');
-        $areaFilter     = $this->request->getGet('area_selector');
+        // Ambil semua filter dari GET
+        $filter_brand     = $this->request->getGet('filter_brand');
+        $filter_kategori  = $this->request->getGet('filter_kategori');
+        $regionalFilter   = $this->request->getGet('regional_selector');
+        $areaFilter       = $this->request->getGet('area_selector');
 
-        // --- Ambil data area kalau regional dipilih ---
+        $data['filter_brand']    = $filter_brand;
+        $data['filter_kategori'] = $filter_kategori;
+
+        // --- Ambil list kategori dan brand untuk dropdown ---
+        $list_kategori = $db->query("SELECT DISTINCT jenis_produk FROM hje_price ORDER BY jenis_produk ASC")->getResultArray();
+        $data['list_kategori'] = $list_kategori;
+
+        if (!empty($filter_kategori) && $filter_kategori !== 'All') {
+            $list_brand = $db->query("
+                SELECT nama AS brand, jenis
+                FROM brand
+                WHERE kategori = ?
+                ORDER BY (jenis <> 'wismilak') ASC, nama ASC
+            ", [$filter_kategori])->getResultArray();
+        } else {
+            $list_brand = $db->query("
+                SELECT nama AS brand, jenis
+                FROM brand
+                ORDER BY (jenis <> 'wismilak') ASC, nama ASC
+            ")->getResultArray();
+        }
+        $data['list_brand'] = $list_brand;
+
+        // --- Ambil data area jika ada filter regional ---
         $areas = [];
         if (!empty($regionalFilter) && $regionalFilter !== 'All') {
-            $areas = $db->table('area')
-                ->where('regional_id', $regionalFilter)
-                ->get()
-                ->getResult();
+            $areas = $db->table('area')->where('regional_id', $regionalFilter)->get()->getResult();
         }
+        $data['areas'] = $areas;
 
         // --- TOTAL OUTLET & BRAND ---
-        $builder = $db->table('marketsize_survey ms');
-        $builder->select('COUNT(DISTINCT ms.kode_cust) AS total_outlet, COUNT(DISTINCT md.brand) AS total_brand');
-        $builder->join('marketsize_data md', 'ms.id = md.marketsize_survey_id');
+        $builder = $db->table('marketsize_survey ms')
+                    ->join('marketsize_data md', 'ms.id = md.marketsize_survey_id')
+                    ->select('COUNT(DISTINCT ms.kode_cust) AS total_outlet, COUNT(DISTINCT md.brand) AS total_brand');
 
-        if (!empty($regionalFilter) && $regionalFilter !== 'All') {
-            $builder->where('ms.regional', $regionalFilter);
-        }
-        if (!empty($areaFilter) && $areaFilter !== 'All') {
-            $builder->where('ms.area', $areaFilter);
-        }
+        // Terapkan semua filter aktif
+        if (!empty($regionalFilter) && $regionalFilter !== 'All') $builder->where('ms.regional', $regionalFilter);
+        if (!empty($areaFilter) && $areaFilter !== 'All')       $builder->where('ms.area', $areaFilter);
+        if (!empty($filter_kategori) && $filter_kategori !== 'All') $builder->where('md.kategori', $filter_kategori);
+        if (!empty($filter_brand) && $filter_brand !== 'All')       $builder->where('md.brand', $filter_brand);
 
         $result = $builder->get()->getRow();
         $data['total_outlet'] = $result->total_outlet ?? 0;
         $data['total_brand']  = $result->total_brand ?? 0;
 
-        // --- DATA PER KATEGORI ---
-        $builder = $db->table('marketsize_survey ms');
-        $builder->select('md.kategori, SUM(md.jumlah) AS total_per_kategori');
-        $builder->join('marketsize_data md', 'ms.id = md.marketsize_survey_id');
+        // --- DATA PER KATEGORI / LEVEL DINAMIS ---
+        $builder = $db->table('marketsize_survey ms')
+                    ->join('marketsize_data md', 'ms.id = md.marketsize_survey_id');
 
-        if (!empty($regionalFilter) && $regionalFilter !== 'All') {
-            $builder->where('ms.regional', $regionalFilter);
-        }
+        // Terapkan semua filter aktif
+        if (!empty($regionalFilter) && $regionalFilter !== 'All') $builder->where('ms.regional', $regionalFilter);
+        if (!empty($areaFilter) && $areaFilter !== 'All')       $builder->where('ms.area', $areaFilter);
+        if (!empty($filter_kategori) && $filter_kategori !== 'All') $builder->where('md.kategori', $filter_kategori);
+        if (!empty($filter_brand) && $filter_brand !== 'All')       $builder->where('md.brand', $filter_brand);
+
+        // Pilih groupBy sesuai level terakhir: area > rayon > brand > kategori > nasional
+        $select = 'md.kategori, SUM(md.jumlah) AS total_per_kategori';
+        $groupBy = ['md.kategori'];
+
         if (!empty($areaFilter) && $areaFilter !== 'All') {
-            $builder->where('ms.area', $areaFilter);
+            $select = 'ms.rayon, md.kategori, SUM(md.jumlah) AS total_per_kategori';
+            $groupBy = ['ms.rayon', 'md.kategori'];
+        } elseif (!empty($filter_brand) && $filter_brand !== 'All') {
+            $select = 'md.brand, md.kategori, SUM(md.jumlah) AS total_per_kategori';
+            $groupBy = ['md.brand', 'md.kategori'];
+        } elseif (!empty($filter_kategori) && $filter_kategori !== 'All') {
+            $select = 'md.kategori, SUM(md.jumlah) AS total_per_kategori';
+            $groupBy = ['md.kategori'];
+        } elseif (!empty($regionalFilter) && $regionalFilter !== 'All') {
+            $select = 'ms.area, md.kategori, SUM(md.jumlah) AS total_per_kategori';
+            $groupBy = ['ms.area', 'md.kategori'];
         }
 
-        $builder->groupBy('md.kategori');
-        $dataTable = $builder->get()->getResult();
+        $builder->select($select)->groupBy($groupBy);
+        $data['dataTable'] = $builder->get()->getResult();
 
         // --- TOTAL GLOBAL ---
-        $builder2 = $db->table('marketsize_survey ms');
-        $builder2->select('SUM(md.jumlah) AS total_global');
-        $builder2->join('marketsize_data md', 'ms.id = md.marketsize_survey_id');
+        $builder2 = $db->table('marketsize_survey ms')
+                    ->join('marketsize_data md', 'ms.id = md.marketsize_survey_id')
+                    ->select('SUM(md.jumlah) AS total_global');
 
-        if (!empty($regionalFilter) && $regionalFilter !== 'All') {
-            $builder2->where('ms.regional', $regionalFilter);
-        }
+        if (!empty($regionalFilter) && $regionalFilter !== 'All') $builder2->where('ms.regional', $regionalFilter);
+        if (!empty($areaFilter) && $areaFilter !== 'All')       $builder2->where('ms.area', $areaFilter);
+        if (!empty($filter_kategori) && $filter_kategori !== 'All') $builder2->where('md.kategori', $filter_kategori);
+        if (!empty($filter_brand) && $filter_brand !== 'All')       $builder2->where('md.brand', $filter_brand);
+
+        $data['totalGlobal'] = $builder2->get()->getRow()->total_global ?? 0;
+
+        $tableMode = 'nasional'; // default
         if (!empty($areaFilter) && $areaFilter !== 'All') {
-            $builder2->where('ms.area', $areaFilter);
+            $tableMode = 'area';
+        } elseif (!empty($regionalFilter) && $regionalFilter !== 'All') {
+            $tableMode = 'regional';
         }
-
-        $totalGlobal = $builder2->get()->getRow()->total_global ?? 0;
 
         // --- Kirim ke view ---
-        $data['dataTable']      = $dataTable;
-        $data['totalGlobal']    = $totalGlobal;
         $data['regionalFilter'] = $regionalFilter;
         $data['areaFilter']     = $areaFilter;
-        $data['areas']          = $areas;
+        $data['tableMode'] = $tableMode;
+        
 
         return view('dashboard_marketsize', $data);
     }
@@ -1083,6 +1135,10 @@ class Home extends BaseController
     public function index_survey_marketsize()
     {
         $db = \Config\Database::connect();
+
+        $session = session();
+        $user_role = $session->get('role');
+        $user_regional = $session->get('regional_id');
 
         $search = $this->request->getGet('search');
         $date_from = $this->request->getGet('date_from');
@@ -1138,6 +1194,11 @@ class Home extends BaseController
         // Ambil data sesuai page
         $builder->orderBy('ms.id', 'DESC')
                 ->limit($perPage, $offset);
+
+        if($user_role == "REG")
+        {
+            $builder->where('ms.regional', $user_regional);
+        }
         $result = $builder->get()->getResultArray();
 
         $totalPages = ceil($total / $perPage);

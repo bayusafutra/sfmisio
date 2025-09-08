@@ -99,13 +99,23 @@
               <div class="col-md-5 col-12">
                 <select name="filter_kategori" id="filter_kategori" class="form-select select2-no-search" style="width: 100%;">
                   <option value="">-- Kategori --</option>
-                  <option value="All">All</option>
+                  <option value="All" <?= ($filter_kategori == "All") ? 'selected' : '' ?>>All</option>
+                  <?php foreach ($list_kategori as $kategori): ?>
+                    <option value="<?= $kategori['jenis_produk'] ?>" <?= ($kategori['jenis_produk'] == $filter_kategori) ? 'selected' : '' ?>>
+                      <?= $kategori['jenis_produk'] ?>
+                    </option>
+                  <?php endforeach; ?>
                 </select>
               </div>
               <div class="col-md-5 col-12">
                 <select name="filter_brand" id="filter_brand" class="form-select select2" style="width: 100%;">
                   <option value="">-- Brand --</option>
-                  <option value="All" >All</option>
+                  <option value="All" <?= ($filter_brand == "All") ? 'selected' : '' ?>>All</option>
+                  <?php foreach ($list_brand as $brand): ?>
+                    <option value="<?= $brand['brand'] ?>" <?= ($brand['brand'] == $filter_brand) ? 'selected' : '' ?>>
+                      <?= $brand['brand'] ?>
+                    </option>
+                  <?php endforeach; ?>
                 </select>
               </div>
               <div class="col-md-2 col-12">
@@ -168,6 +178,7 @@
                     <h6 class="mb-0">Data Market Size</h6>
                     <p class="text-sm">Nasional</p>
                     <div class="table">
+                      <?php if ($tableMode === 'nasional') : ?>
                         <table class="table align-items-center mb-0">
                             <thead>
                                 <tr>
@@ -196,6 +207,73 @@
                                 </tr>
                             </tbody>
                         </table>
+                      <?php elseif ($tableMode === 'regional') : ?>
+                        <table class="table align-items-center mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Area</th>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Kategori</th>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Jumlah</th>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Persentase</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <?php foreach ($dataTable as $row) : 
+                                        $persentase = ($totalGlobal > 0) ? ($row->total_per_kategori / $totalGlobal) * 100 : 0;
+                                    ?>
+                                        <tr>
+                                            <td class="align-middle text-center text-sm">
+                                                <p class="text-xs font-weight-bold mb-0"><?= esc($row->area) ?></p>
+                                            </td>
+                                            <td class="align-middle text-center text-sm">
+                                                <p class="text-xs font-weight-bold mb-0"><?= esc($row->kategori) ?></p>
+                                            </td>
+                                            <td class="align-middle text-center text-sm">
+                                                <p class="text-xs font-weight-bold mb-0"><?= esc($row->total_per_kategori) ?></p>
+                                            </td>
+                                            <td class="align-middle text-center text-sm">
+                                                <p class="text-xs font-weight-bold mb-0"><?= number_format($persentase, 2) ?>%</p>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tr>
+                            </tbody>
+                        </table>
+                      <?php elseif ($tableMode === 'area') : ?>
+                        <table class="table align-items-center mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Rayon</th>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Kategori</th>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Jumlah</th>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Persentase</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <?php foreach ($dataTable as $row) : 
+                                        $persentase = ($totalGlobal > 0) ? ($row->total_per_kategori / $totalGlobal) * 100 : 0;
+                                    ?>
+                                        <tr>
+                                            <td class="align-middle text-center text-sm">
+                                                <p class="text-xs font-weight-bold mb-0"><?= esc($row->rayon) ?></p>
+                                            </td>
+                                            <td class="align-middle text-center text-sm">
+                                                <p class="text-xs font-weight-bold mb-0"><?= esc($row->kategori) ?></p>
+                                            </td>
+                                            <td class="align-middle text-center text-sm">
+                                                <p class="text-xs font-weight-bold mb-0"><?= esc($row->total_per_kategori) ?></p>
+                                            </td>
+                                            <td class="align-middle text-center text-sm">
+                                                <p class="text-xs font-weight-bold mb-0"><?= number_format($persentase, 2) ?>%</p>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tr>
+                            </tbody>
+                        </table>
+                      <?php endif; ?>
                     </div>
                     <hr class="dark horizontal">
                     <div class="d-flex">
@@ -316,8 +394,14 @@
 <script>
   $(document).ready(function () {
     // Inisialisasi Select2
-    $('#filter_brand, #filter_kategori').select2({
-      placeholder: "-- Brand / Kategori --",
+    $('#filter_kategori').select2({
+      placeholder: "-- Kategori --",
+      allowClear: true,
+      width: '100%'
+    });
+
+    $('#filter_brand').select2({
+      placeholder: "-- Brand --",
       allowClear: true,
       width: '100%'
     });

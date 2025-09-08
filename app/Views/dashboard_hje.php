@@ -1039,8 +1039,14 @@
 <script>
   $(document).ready(function () {
     // Inisialisasi Select2
-    $('#filter_brand, #filter_kategori').select2({
-      placeholder: "-- Brand / Kategori --",
+    $('#filter_kategori').select2({
+      placeholder: "-- Kategori --",
+      allowClear: true,
+      width: '100%'
+    });
+
+    $('#filter_brand').select2({
+      placeholder: "-- Brand --",
       allowClear: true,
       width: '100%'
     });
