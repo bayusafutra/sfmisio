@@ -193,12 +193,12 @@ class Home extends BaseController
                     JOIN hje_survey hs ON hp.hje_survey_id = hs.id
                     WHERE $where
                     AND hs.week IN ($weekPlaceholders)
-                    GROUP BY hs.area, hp.harga
+                    GROUP BY hp.harga
                 ";
 
                 $queryParams = array_merge($params, $weeks);
 
-                $sqlFinal = "SELECT area, harga, jumlah FROM ($sqlTopHargaPerArea) AS ranked WHERE rn = 1 ORDER BY area ASC";
+                $sqlFinal = "SELECT area, harga, jumlah FROM ($sqlTopHargaPerArea) AS ranked WHERE rn = 1 ORDER BY area ASC limit 5";
 
                 $query = $db->query($sqlFinal, $queryParams);
                 $hargaTerbanyak = $query->getResultArray();
@@ -217,8 +217,7 @@ class Home extends BaseController
                 if ($filterKategoriActive) {
                     $builder->where('hp.jenis_produk', $filter_kategori);
                 }
-
-                $builder->groupBy('hs.area');
+                
                 $areaTotals = $builder->get()->getResultArray();
 
                 $areaTotalMap = [];
