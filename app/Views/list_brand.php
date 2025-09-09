@@ -120,7 +120,7 @@
               </form>
             </div>
           </div>
-          <form method="post" action="<?= site_url('brand/save') ?>">
+          <form method="post" action="<?= route_to('add_brand') ?>">
             <div class="modal fade" id="modalAddBrand" tabindex="-1" aria-labelledby="modalAddBrandLabel" aria-hidden="true">
               <div class="modal-dialog">
                 <div class="modal-content">
