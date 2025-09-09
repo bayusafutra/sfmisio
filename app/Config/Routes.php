@@ -13,7 +13,7 @@ $routes->post('/register', 'Auth::register', ['as' => 'register']);
 $routes->get('/logout', 'Auth::logout', ['as' => 'logout']);
 $routes->get('get-brands-by-kategori', 'Home::getBrandByKategori', ['filter' => 'auth']);
 $routes->get('get-areas-by-regional', 'Home::getAreasByRegional', ['filter' => 'auth']);
-$routes->get('/get_area_by_regional', 'Home::getAreaByRegional');
+$routes->get('/get_area_by_regional', 'Home::getAreaByRegional', ['filter' => 'auth']);
 
 $routes->group('HO', ['filter' => 'role:HO,REG'], function($routes) {
     // **********
