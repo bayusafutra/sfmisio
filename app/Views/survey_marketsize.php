@@ -271,7 +271,6 @@
                     <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Brand</th>
                     <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Jumlah</th>
                     <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Week</th>
-                    <!-- <th class="text-secondary opacity-7"></th> -->
                   </tr>
                 </thead>
                 <?php if ($isEmpty): ?>
@@ -297,7 +296,7 @@
                             <div class="d-flex px-2 py-1">
                               <div class="d-flex flex-column justify-content-center">
                                 <h6 class="mb-0 text-sm"><?= esc($row['nama_outlet']) ?></h6>
-                                <p class="text-xs text-secondary mb-0">Regional <?= esc($row['regional']) ?> || <?= esc($row['area']) ?> || <?= esc($row['rayon']) ?></p>
+                                <p class="text-xs text-secondary mb-0">Regional <?= esc($row['regional']) ?> || <?= esc($row['area']) ?> || <?= esc($row['rayon']) ?> || <?= esc($row['kecamatan'])?></p>
                               </div>
                             </div>
                           </td>
@@ -310,11 +309,6 @@
                           <td class="align-middle text-center">
                             <span class="text-secondary text-xs font-weight-bold"><?= esc($row['week']) ?> (<?= esc($row['tahun']) ?>)</span>
                           </td>
-                          <!-- <td class="align-middle">
-                            <a href="javascript:;" class="border border-secondary rounded px-3 py-2 text-secondary font-weight-bold text-xs" data-toggle="tooltip" data-original-title="Edit user">
-                              Edit
-                            </a>
-                          </td> -->
                         </tr>
                         <?php endforeach; ?>
                       <?php else: ?>
