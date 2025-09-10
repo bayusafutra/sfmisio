@@ -1131,6 +1131,8 @@ class Home extends BaseController
         return view('dashboard_marketsize', $data);
     }
 
+    
+
     public function index_survey_marketsize()
     {
         $db = \Config\Database::connect();
