@@ -1265,6 +1265,87 @@ class Home extends BaseController
         return redirect()->back()->with('success', 'Brand berhasil ditambahkan.');
     }
 
+    public function segmentasi_harga()
+    {
+        $db = \Config\Database::connect();
+
+        $sql = "
+        WITH current_cycle AS (
+            SELECT `tahun`, cycle
+            FROM data_cycle
+            WHERE CURDATE() BETWEEN from_date AND to_date
+        ),
+        cycle_weeks AS (
+            SELECT d.`tahun`, d.week1, d.week2
+            FROM data_cycle d
+            JOIN current_cycle cc 
+            ON d.`tahun` = cc.`tahun` 
+            AND d.cycle = cc.cycle
+        ),
+        data_harga AS (
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN 10
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN 15
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN 20
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN 25
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN 30
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN 35
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN 40
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN 45
+                    ELSE 50
+                END AS kategori_range,
+                RANK() OVER (
+                    PARTITION BY hp.brand 
+                    ORDER BY COUNT(*) DESC, hp.harga ASC
+                ) AS rk
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN cycle_weeks cw 
+            ON hs.week IN (cw.week1, cw.week2)
+            AND YEAR(hs.created_at) = cw.`tahun`
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), kategori_range
+        )
+        SELECT kategori_range, brand, jenis_produk, harga, tahun, week, jumlah
+        FROM data_harga
+        WHERE rk = 1
+        ORDER BY kategori_range, harga ASC;
+        ";
+
+        $query = $db->query($sql);
+        $results = $query->getResultArray();
+
+        $groupedData = [];
+
+        foreach ($results as $row) {
+            $kategori = $row['kategori_range'];
+
+            if (!isset($groupedData[$kategori])) {
+                $groupedData[$kategori] = [];
+            }
+
+            $groupedData[$kategori][] = [
+                'brand'        => $row['brand'],
+                'jenis_produk' => $row['jenis_produk'],
+                'harga'        => $row['harga'],
+                'tahun'        => $row['tahun'],
+                'week'         => $row['week'],
+                'jumlah'       => $row['jumlah']
+            ];
+        }
+
+        // kirim ke view
+        $data['harga_per_kategori'] = $groupedData;
+
+        return view('segmentasi_harga', $data);
+    }
+
     public function list_outlet(): string
     {
         return view('list_outlet');

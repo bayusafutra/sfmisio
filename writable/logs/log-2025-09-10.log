@@ -1,0 +1,2085 @@
+DEBUG - 2025-09-10 01:03:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 01:03:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 01:03:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 01:03:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 01:14:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 01:15:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:19:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-09-10 02:19:18 --> mysqli_sql_exception: Unknown column 'year' in 'field list' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n            W...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n            W...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n            W...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(1318): CodeIgniter\Database\BaseConnection->query('\r\n            W...', Array)
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#11 {main}
+CRITICAL - 2025-09-10 02:19:18 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'year' in 'field list'
+[Method: GET, Route: HO/sfm-sementasi-harga]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\Home.php(1318): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-10 02:19:18 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'year' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ')
+ 3 APPPATH\Controllers\Home.php(1318): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-10 02:19:18 --> [Caused by] mysqli_sql_exception: Unknown column 'year' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ')
+ 4 APPPATH\Controllers\Home.php(1318): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-10 02:20:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-09-10 02:20:00 --> mysqli_sql_exception: Unknown column 'hp.brand' in 'where clause' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n            W...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n            W...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n            W...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(1318): CodeIgniter\Database\BaseConnection->query('\r\n            W...', Array)
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#11 {main}
+CRITICAL - 2025-09-10 02:20:00 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'hp.brand' in 'where clause'
+[Method: GET, Route: HO/sfm-sementasi-harga]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\Home.php(1318): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT tahun as year, cycle, week1, week2
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-10 02:20:00 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'hp.brand' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            WITH current_cycle AS (
+                SELECT tahun as year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            WITH current_cycle AS (
+                SELECT tahun as year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ')
+ 3 APPPATH\Controllers\Home.php(1318): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT tahun as year, cycle, week1, week2
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-10 02:20:00 --> [Caused by] mysqli_sql_exception: Unknown column 'hp.brand' in 'where clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+            WITH current_cycle AS (
+                SELECT tahun as year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            WITH current_cycle AS (
+                SELECT tahun as year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            WITH current_cycle AS (
+                SELECT tahun as year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ')
+ 4 APPPATH\Controllers\Home.php(1318): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT tahun as year, cycle, week1, week2
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            )
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                    ELSE \'>50000\'
+                END AS range_harga
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN current_cycle cc 
+                ON hs.week IN (cc.week1, cc.week2)
+            AND YEAR(hs.created_at) = cc.year
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            HAVING COUNT(*) = (
+                SELECT MAX(jml) 
+                FROM (
+                    SELECT COUNT(*) AS jml
+                    FROM hje_price hp2
+                    JOIN hje_survey hs2 ON hs2.id = hp2.hje_survey_id
+                    WHERE hp2.brand = hp.brand 
+                    AND hs2.week IN (cc.week1, cc.week2)
+                    AND YEAR(hs2.created_at) = cc.year
+                    GROUP BY hp2.harga
+                ) AS sub
+            )
+            ORDER BY hp.brand, range_harga
+        ', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-10 02:21:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-09-10 02:21:48 --> mysqli_sql_exception: Unknown column 'year' in 'field list' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n            W...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n            W...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n            W...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(1315): CodeIgniter\Database\BaseConnection->query('\r\n            W...', Array)
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#11 {main}
+CRITICAL - 2025-09-10 02:21:48 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'year' in 'field list'
+[Method: GET, Route: HO/sfm-sementasi-harga]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\Home.php(1315): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN current_cycle cc 
+                    ON hs.week IN (cc.week1, cc.week2)
+                AND YEAR(hs.created_at) = cc.year
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rn = 1
+            ORDER BY brand, range_harga
+        ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-10 02:21:48 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'year' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN current_cycle cc 
+                    ON hs.week IN (cc.week1, cc.week2)
+                AND YEAR(hs.created_at) = cc.year
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rn = 1
+            ORDER BY brand, range_harga
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN current_cycle cc 
+                    ON hs.week IN (cc.week1, cc.week2)
+                AND YEAR(hs.created_at) = cc.year
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rn = 1
+            ORDER BY brand, range_harga
+        ')
+ 3 APPPATH\Controllers\Home.php(1315): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN current_cycle cc 
+                    ON hs.week IN (cc.week1, cc.week2)
+                AND YEAR(hs.created_at) = cc.year
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rn = 1
+            ORDER BY brand, range_harga
+        ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-10 02:21:48 --> [Caused by] mysqli_sql_exception: Unknown column 'year' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN current_cycle cc 
+                    ON hs.week IN (cc.week1, cc.week2)
+                AND YEAR(hs.created_at) = cc.year
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rn = 1
+            ORDER BY brand, range_harga
+        ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN current_cycle cc 
+                    ON hs.week IN (cc.week1, cc.week2)
+                AND YEAR(hs.created_at) = cc.year
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rn = 1
+            ORDER BY brand, range_harga
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN current_cycle cc 
+                    ON hs.week IN (cc.week1, cc.week2)
+                AND YEAR(hs.created_at) = cc.year
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rn = 1
+            ORDER BY brand, range_harga
+        ')
+ 4 APPPATH\Controllers\Home.php(1315): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT year, cycle, week1, week2
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rn
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN current_cycle cc 
+                    ON hs.week IN (cc.week1, cc.week2)
+                AND YEAR(hs.created_at) = cc.year
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rn = 1
+            ORDER BY brand, range_harga
+        ', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-10 02:21:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:29:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:30:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:30:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-09-10 02:30:44 --> mysqli_sql_exception: Unknown column 'cw.year' in 'on clause' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n            W...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n            W...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n            W...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(1322): CodeIgniter\Database\BaseConnection->query('\r\n            W...', Array)
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#11 {main}
+CRITICAL - 2025-09-10 02:30:44 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'cw.year' in 'on clause'
+[Method: GET, Route: HO/sfm-sementasi-harga]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\Home.php(1322): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT `tahun`, cycle
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            ),
+            cycle_weeks AS (
+                SELECT d.`tahun`, d.week1, d.week2
+                FROM data_cycle d
+                JOIN current_cycle cc 
+                ON d.`tahun` = cc.`tahun` 
+                AND d.cycle = cc.cycle
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    RANK() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rk
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN cycle_weeks cw 
+                ON hs.week IN (cw.week1, cw.week2)
+                AND YEAR(hs.created_at) = cw.`year`
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rk = 1
+            ORDER BY brand, range_harga
+        ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-10 02:30:44 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'cw.year' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            WITH current_cycle AS (
+                SELECT `tahun`, cycle
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            ),
+            cycle_weeks AS (
+                SELECT d.`tahun`, d.week1, d.week2
+                FROM data_cycle d
+                JOIN current_cycle cc 
+                ON d.`tahun` = cc.`tahun` 
+                AND d.cycle = cc.cycle
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    RANK() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rk
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN cycle_weeks cw 
+                ON hs.week IN (cw.week1, cw.week2)
+                AND YEAR(hs.created_at) = cw.`year`
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rk = 1
+            ORDER BY brand, range_harga
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            WITH current_cycle AS (
+                SELECT `tahun`, cycle
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            ),
+            cycle_weeks AS (
+                SELECT d.`tahun`, d.week1, d.week2
+                FROM data_cycle d
+                JOIN current_cycle cc 
+                ON d.`tahun` = cc.`tahun` 
+                AND d.cycle = cc.cycle
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    RANK() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rk
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN cycle_weeks cw 
+                ON hs.week IN (cw.week1, cw.week2)
+                AND YEAR(hs.created_at) = cw.`year`
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rk = 1
+            ORDER BY brand, range_harga
+        ')
+ 3 APPPATH\Controllers\Home.php(1322): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT `tahun`, cycle
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            ),
+            cycle_weeks AS (
+                SELECT d.`tahun`, d.week1, d.week2
+                FROM data_cycle d
+                JOIN current_cycle cc 
+                ON d.`tahun` = cc.`tahun` 
+                AND d.cycle = cc.cycle
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    RANK() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rk
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN cycle_weeks cw 
+                ON hs.week IN (cw.week1, cw.week2)
+                AND YEAR(hs.created_at) = cw.`year`
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rk = 1
+            ORDER BY brand, range_harga
+        ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-10 02:30:44 --> [Caused by] mysqli_sql_exception: Unknown column 'cw.year' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+            WITH current_cycle AS (
+                SELECT `tahun`, cycle
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            ),
+            cycle_weeks AS (
+                SELECT d.`tahun`, d.week1, d.week2
+                FROM data_cycle d
+                JOIN current_cycle cc 
+                ON d.`tahun` = cc.`tahun` 
+                AND d.cycle = cc.cycle
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    RANK() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rk
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN cycle_weeks cw 
+                ON hs.week IN (cw.week1, cw.week2)
+                AND YEAR(hs.created_at) = cw.`year`
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rk = 1
+            ORDER BY brand, range_harga
+        ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+            WITH current_cycle AS (
+                SELECT `tahun`, cycle
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            ),
+            cycle_weeks AS (
+                SELECT d.`tahun`, d.week1, d.week2
+                FROM data_cycle d
+                JOIN current_cycle cc 
+                ON d.`tahun` = cc.`tahun` 
+                AND d.cycle = cc.cycle
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    RANK() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rk
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN cycle_weeks cw 
+                ON hs.week IN (cw.week1, cw.week2)
+                AND YEAR(hs.created_at) = cw.`year`
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rk = 1
+            ORDER BY brand, range_harga
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+            WITH current_cycle AS (
+                SELECT `tahun`, cycle
+                FROM data_cycle
+                WHERE \'2025-09-10\' BETWEEN from_date AND to_date
+            ),
+            cycle_weeks AS (
+                SELECT d.`tahun`, d.week1, d.week2
+                FROM data_cycle d
+                JOIN current_cycle cc 
+                ON d.`tahun` = cc.`tahun` 
+                AND d.cycle = cc.cycle
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    RANK() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rk
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN cycle_weeks cw 
+                ON hs.week IN (cw.week1, cw.week2)
+                AND YEAR(hs.created_at) = cw.`year`
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rk = 1
+            ORDER BY brand, range_harga
+        ')
+ 4 APPPATH\Controllers\Home.php(1322): CodeIgniter\Database\BaseConnection->query('
+            WITH current_cycle AS (
+                SELECT `tahun`, cycle
+                FROM data_cycle
+                WHERE ? BETWEEN from_date AND to_date
+            ),
+            cycle_weeks AS (
+                SELECT d.`tahun`, d.week1, d.week2
+                FROM data_cycle d
+                JOIN current_cycle cc 
+                ON d.`tahun` = cc.`tahun` 
+                AND d.cycle = cc.cycle
+            ),
+            data_harga AS (
+                SELECT 
+                    hp.brand,
+                    hp.jenis_produk,
+                    hp.harga,
+                    hs.week,
+                    YEAR(hs.created_at) AS tahun,
+                    COUNT(*) AS jumlah,
+                    CASE
+                        WHEN hp.harga BETWEEN 0 AND 14999 THEN \'0-14999\'
+                        WHEN hp.harga BETWEEN 15000 AND 19999 THEN \'15000-19999\'
+                        WHEN hp.harga BETWEEN 20000 AND 24999 THEN \'20000-24999\'
+                        WHEN hp.harga BETWEEN 25000 AND 29999 THEN \'25000-29999\'
+                        WHEN hp.harga BETWEEN 30000 AND 34999 THEN \'30000-34999\'
+                        WHEN hp.harga BETWEEN 35000 AND 39999 THEN \'35000-39999\'
+                        WHEN hp.harga BETWEEN 40000 AND 44999 THEN \'40000-44999\'
+                        WHEN hp.harga BETWEEN 45000 AND 49999 THEN \'45000-49999\'
+                        ELSE \'>50000\'
+                    END AS range_harga,
+                    RANK() OVER (
+                        PARTITION BY hp.brand 
+                        ORDER BY COUNT(*) DESC, hp.harga ASC
+                    ) AS rk
+                FROM hje_price hp
+                JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+                JOIN cycle_weeks cw 
+                ON hs.week IN (cw.week1, cw.week2)
+                AND YEAR(hs.created_at) = cw.`year`
+                GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), range_harga
+            )
+            SELECT *
+            FROM data_harga
+            WHERE rk = 1
+            ORDER BY brand, range_harga
+        ', [...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-10 02:31:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:38:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-09-10 02:38:27 --> mysqli_sql_exception: Unknown column 'd.year' in 'field list' in C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\Project\HJE-GIT\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n        WITH ...', 0)
+#1 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n        WITH ...')
+#2 C:\xampp\htdocs\Project\HJE-GIT\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n        WITH ...')
+#3 C:\xampp\htdocs\Project\HJE-GIT\app\Controllers\Home.php(1321): CodeIgniter\Database\BaseConnection->query('\r\n        WITH ...')
+#4 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+#5 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#6 C:\xampp\htdocs\Project\HJE-GIT\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\xampp\htdocs\Project\HJE-GIT\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\xampp\htdocs\Project\HJE-GIT\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\xampp\htdocs\Project\HJE-GIT\system\rewrite.php(44): require_once('C:\\xampp\\htdocs...')
+#11 {main}
+CRITICAL - 2025-09-10 02:38:27 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'd.year' in 'field list'
+[Method: GET, Route: HO/sfm-sementasi-harga]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\Home.php(1321): CodeIgniter\Database\BaseConnection->query('
+        WITH current_cycle AS (
+            SELECT `tahun`, cycle
+            FROM data_cycle
+            WHERE CURDATE() BETWEEN from_date AND to_date
+        ),
+        cycle_weeks AS (
+            SELECT d.`year`, d.week1, d.week2
+            FROM data_cycle d
+            JOIN current_cycle cc 
+            ON d.`tahun` = cc.`tahun` 
+            AND d.cycle = cc.cycle
+        ),
+        data_harga AS (
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN 10
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN 15
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN 20
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN 25
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN 30
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN 35
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN 40
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN 45
+                    ELSE 50
+                END AS kategori_range,
+                RANK() OVER (
+                    PARTITION BY hp.brand 
+                    ORDER BY COUNT(*) DESC, hp.harga ASC
+                ) AS rk
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN cycle_weeks cw 
+            ON hs.week IN (cw.week1, cw.week2)
+            AND YEAR(hs.created_at) = cw.`tahun`
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), kategori_range
+        )
+        SELECT kategori_range, brand, jenis_produk, harga, tahun, week, jumlah
+        FROM data_harga
+        WHERE rk = 1
+        ORDER BY kategori_range, brand;
+        ')
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-10 02:38:27 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'd.year' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+        WITH current_cycle AS (
+            SELECT `tahun`, cycle
+            FROM data_cycle
+            WHERE CURDATE() BETWEEN from_date AND to_date
+        ),
+        cycle_weeks AS (
+            SELECT d.`year`, d.week1, d.week2
+            FROM data_cycle d
+            JOIN current_cycle cc 
+            ON d.`tahun` = cc.`tahun` 
+            AND d.cycle = cc.cycle
+        ),
+        data_harga AS (
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN 10
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN 15
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN 20
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN 25
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN 30
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN 35
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN 40
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN 45
+                    ELSE 50
+                END AS kategori_range,
+                RANK() OVER (
+                    PARTITION BY hp.brand 
+                    ORDER BY COUNT(*) DESC, hp.harga ASC
+                ) AS rk
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN cycle_weeks cw 
+            ON hs.week IN (cw.week1, cw.week2)
+            AND YEAR(hs.created_at) = cw.`tahun`
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), kategori_range
+        )
+        SELECT kategori_range, brand, jenis_produk, harga, tahun, week, jumlah
+        FROM data_harga
+        WHERE rk = 1
+        ORDER BY kategori_range, brand;
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+        WITH current_cycle AS (
+            SELECT `tahun`, cycle
+            FROM data_cycle
+            WHERE CURDATE() BETWEEN from_date AND to_date
+        ),
+        cycle_weeks AS (
+            SELECT d.`year`, d.week1, d.week2
+            FROM data_cycle d
+            JOIN current_cycle cc 
+            ON d.`tahun` = cc.`tahun` 
+            AND d.cycle = cc.cycle
+        ),
+        data_harga AS (
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN 10
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN 15
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN 20
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN 25
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN 30
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN 35
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN 40
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN 45
+                    ELSE 50
+                END AS kategori_range,
+                RANK() OVER (
+                    PARTITION BY hp.brand 
+                    ORDER BY COUNT(*) DESC, hp.harga ASC
+                ) AS rk
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN cycle_weeks cw 
+            ON hs.week IN (cw.week1, cw.week2)
+            AND YEAR(hs.created_at) = cw.`tahun`
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), kategori_range
+        )
+        SELECT kategori_range, brand, jenis_produk, harga, tahun, week, jumlah
+        FROM data_harga
+        WHERE rk = 1
+        ORDER BY kategori_range, brand;
+        ')
+ 3 APPPATH\Controllers\Home.php(1321): CodeIgniter\Database\BaseConnection->query('
+        WITH current_cycle AS (
+            SELECT `tahun`, cycle
+            FROM data_cycle
+            WHERE CURDATE() BETWEEN from_date AND to_date
+        ),
+        cycle_weeks AS (
+            SELECT d.`year`, d.week1, d.week2
+            FROM data_cycle d
+            JOIN current_cycle cc 
+            ON d.`tahun` = cc.`tahun` 
+            AND d.cycle = cc.cycle
+        ),
+        data_harga AS (
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN 10
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN 15
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN 20
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN 25
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN 30
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN 35
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN 40
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN 45
+                    ELSE 50
+                END AS kategori_range,
+                RANK() OVER (
+                    PARTITION BY hp.brand 
+                    ORDER BY COUNT(*) DESC, hp.harga ASC
+                ) AS rk
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN cycle_weeks cw 
+            ON hs.week IN (cw.week1, cw.week2)
+            AND YEAR(hs.created_at) = cw.`tahun`
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), kategori_range
+        )
+        SELECT kategori_range, brand, jenis_produk, harga, tahun, week, jumlah
+        FROM data_harga
+        WHERE rk = 1
+        ORDER BY kategori_range, brand;
+        ')
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+CRITICAL - 2025-09-10 02:38:27 --> [Caused by] mysqli_sql_exception: Unknown column 'd.year' in 'field list'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+        WITH current_cycle AS (
+            SELECT `tahun`, cycle
+            FROM data_cycle
+            WHERE CURDATE() BETWEEN from_date AND to_date
+        ),
+        cycle_weeks AS (
+            SELECT d.`year`, d.week1, d.week2
+            FROM data_cycle d
+            JOIN current_cycle cc 
+            ON d.`tahun` = cc.`tahun` 
+            AND d.cycle = cc.cycle
+        ),
+        data_harga AS (
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN 10
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN 15
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN 20
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN 25
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN 30
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN 35
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN 40
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN 45
+                    ELSE 50
+                END AS kategori_range,
+                RANK() OVER (
+                    PARTITION BY hp.brand 
+                    ORDER BY COUNT(*) DESC, hp.harga ASC
+                ) AS rk
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN cycle_weeks cw 
+            ON hs.week IN (cw.week1, cw.week2)
+            AND YEAR(hs.created_at) = cw.`tahun`
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), kategori_range
+        )
+        SELECT kategori_range, brand, jenis_produk, harga, tahun, week, jumlah
+        FROM data_harga
+        WHERE rk = 1
+        ORDER BY kategori_range, brand;
+        ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+        WITH current_cycle AS (
+            SELECT `tahun`, cycle
+            FROM data_cycle
+            WHERE CURDATE() BETWEEN from_date AND to_date
+        ),
+        cycle_weeks AS (
+            SELECT d.`year`, d.week1, d.week2
+            FROM data_cycle d
+            JOIN current_cycle cc 
+            ON d.`tahun` = cc.`tahun` 
+            AND d.cycle = cc.cycle
+        ),
+        data_harga AS (
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN 10
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN 15
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN 20
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN 25
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN 30
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN 35
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN 40
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN 45
+                    ELSE 50
+                END AS kategori_range,
+                RANK() OVER (
+                    PARTITION BY hp.brand 
+                    ORDER BY COUNT(*) DESC, hp.harga ASC
+                ) AS rk
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN cycle_weeks cw 
+            ON hs.week IN (cw.week1, cw.week2)
+            AND YEAR(hs.created_at) = cw.`tahun`
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), kategori_range
+        )
+        SELECT kategori_range, brand, jenis_produk, harga, tahun, week, jumlah
+        FROM data_harga
+        WHERE rk = 1
+        ORDER BY kategori_range, brand;
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+        WITH current_cycle AS (
+            SELECT `tahun`, cycle
+            FROM data_cycle
+            WHERE CURDATE() BETWEEN from_date AND to_date
+        ),
+        cycle_weeks AS (
+            SELECT d.`year`, d.week1, d.week2
+            FROM data_cycle d
+            JOIN current_cycle cc 
+            ON d.`tahun` = cc.`tahun` 
+            AND d.cycle = cc.cycle
+        ),
+        data_harga AS (
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN 10
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN 15
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN 20
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN 25
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN 30
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN 35
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN 40
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN 45
+                    ELSE 50
+                END AS kategori_range,
+                RANK() OVER (
+                    PARTITION BY hp.brand 
+                    ORDER BY COUNT(*) DESC, hp.harga ASC
+                ) AS rk
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN cycle_weeks cw 
+            ON hs.week IN (cw.week1, cw.week2)
+            AND YEAR(hs.created_at) = cw.`tahun`
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), kategori_range
+        )
+        SELECT kategori_range, brand, jenis_produk, harga, tahun, week, jumlah
+        FROM data_harga
+        WHERE rk = 1
+        ORDER BY kategori_range, brand;
+        ')
+ 4 APPPATH\Controllers\Home.php(1321): CodeIgniter\Database\BaseConnection->query('
+        WITH current_cycle AS (
+            SELECT `tahun`, cycle
+            FROM data_cycle
+            WHERE CURDATE() BETWEEN from_date AND to_date
+        ),
+        cycle_weeks AS (
+            SELECT d.`year`, d.week1, d.week2
+            FROM data_cycle d
+            JOIN current_cycle cc 
+            ON d.`tahun` = cc.`tahun` 
+            AND d.cycle = cc.cycle
+        ),
+        data_harga AS (
+            SELECT 
+                hp.brand,
+                hp.jenis_produk,
+                hp.harga,
+                hs.week,
+                YEAR(hs.created_at) AS tahun,
+                COUNT(*) AS jumlah,
+                CASE
+                    WHEN hp.harga BETWEEN 0 AND 14999 THEN 10
+                    WHEN hp.harga BETWEEN 15000 AND 19999 THEN 15
+                    WHEN hp.harga BETWEEN 20000 AND 24999 THEN 20
+                    WHEN hp.harga BETWEEN 25000 AND 29999 THEN 25
+                    WHEN hp.harga BETWEEN 30000 AND 34999 THEN 30
+                    WHEN hp.harga BETWEEN 35000 AND 39999 THEN 35
+                    WHEN hp.harga BETWEEN 40000 AND 44999 THEN 40
+                    WHEN hp.harga BETWEEN 45000 AND 49999 THEN 45
+                    ELSE 50
+                END AS kategori_range,
+                RANK() OVER (
+                    PARTITION BY hp.brand 
+                    ORDER BY COUNT(*) DESC, hp.harga ASC
+                ) AS rk
+            FROM hje_price hp
+            JOIN hje_survey hs ON hs.id = hp.hje_survey_id
+            JOIN cycle_weeks cw 
+            ON hs.week IN (cw.week1, cw.week2)
+            AND YEAR(hs.created_at) = cw.`tahun`
+            GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), kategori_range
+        )
+        SELECT kategori_range, brand, jenis_produk, harga, tahun, week, jumlah
+        FROM data_harga
+        WHERE rk = 1
+        ORDER BY kategori_range, brand;
+        ')
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Home->segmentasi_harga()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\xampp\\htdocs\\Project\\HJE-GIT\\public\\index.php')
+DEBUG - 2025-09-10 02:38:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:40:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:40:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:42:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:42:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:43:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:43:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:44:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:45:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:45:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:45:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:46:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:46:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:47:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:47:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:47:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:47:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:48:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 02:48:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:07:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:08:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:09:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:09:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:09:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:09:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:09:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:10:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:10:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:10:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:10:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:10:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:10:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:11:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:11:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:12:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:15:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:18:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:18:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:23:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:23:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-09-10 03:23:30 --> HTTPException: 22 : The requested URL returned error: 401
+DEBUG - 2025-09-10 03:23:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:24:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:24:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:24:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:24:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:24:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:25:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:35:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:36:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:36:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:37:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:37:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:37:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:38:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:38:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:38:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:38:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:39:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-10 03:40:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

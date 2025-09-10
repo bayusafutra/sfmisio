@@ -39,6 +39,11 @@ $routes->group('HO', ['filter' => 'role:HO,REG'], function($routes) {
     $routes->get('sfm-survey-marketsize', 'Home::index_survey_marketsize', ['as' => 'index_marketsize', 'filter' => 'auth']);
     $routes->get('sfm-export-marketsize', 'File::export_template_marketsize', ['as' => 'export_template_marketsize', 'filter' => 'auth']);
     $routes->post('sfm-import-marketsize', 'File::import_template_marketsize', ['as' => 'import_template_marketsize', 'filter' => 'auth']);
+
+    // ******************
+    // SEGMENTASI HARGA
+    // ******************
+    $routes->get('sfm-sementasi-harga', 'Home::segmentasi_harga', ['as' => 'segmentasi_harga', 'filter' => 'auth']);
 });
 
 
