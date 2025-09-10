@@ -126,6 +126,47 @@
                 </form>
                 </div>
             </div>
+
+            <div class="modal fade" id="templateFilter" tabindex="-1" aria-labelledby="templateFilterLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                <form method="get" action="">
+                    <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="templateModalLabel">Filter</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                        <div class="form-group">
+                            <select name="kategori_brand" id="kategori_brand" class="form-select border border-secondary rounded px-3 py-2">
+                            <option disabled selected value="" <?= empty($kategori_brand) ? 'selected' : '' ?>>-- Pilih Kategori --</option>
+                            <option value="All" <?= $kategori_brand === 'All' ? 'selected' : '' ?>>All</option>
+                            <option value="SKM HT" <?= $kategori_brand === 'SKM HT' ? 'selected' : '' ?>>SKM HT</option>
+                            <option value="SKM LT" <?= $kategori_brand === 'SKM LT' ? 'selected' : '' ?>>SKM LT</option>
+                            <option value="SKT" <?= $kategori_brand === 'SKT' ? 'selected' : '' ?>>SKT</option>
+                            </select>
+                        </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                        <div class="form-group">
+                            <label>Periode</label>
+                            <div class="d-flex align-items-center">
+                            <input type="date" name="date_from" class="form-control me-2 border border-secondary rounded px-3 py-2" value="<?= esc($date_from ?? '') ?>">
+                            <span class="mx-1">-</span>
+                            <input type="date" name="date_to" class="form-control ms-2 border border-secondary rounded px-3 py-2" value="<?= esc($date_to ?? '') ?>">
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">Ok</button>
+                    </div>
+                    </div>
+                </form>
+                </div>
+            </div>
+
             <div class="card-body px-0 pb-2">
                 <div class="table-responsive p-0">
                     <table class="table align-items-center mb-0">

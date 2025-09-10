@@ -1269,6 +1269,11 @@ class Home extends BaseController
     {
         $db = \Config\Database::connect();
 
+        $kategori_brand = $this->request->getGet('kategori_brand');
+        $search = $this->request->getGet('search');
+        $date_from = $this->request->getGet('date_from');
+        $date_to = $this->request->getGet('date_to');
+
         $sql = "
         WITH current_cycle AS (
             SELECT `tahun`, cycle
@@ -1289,6 +1294,7 @@ class Home extends BaseController
                 hp.harga,
                 hs.week,
                 YEAR(hs.created_at) AS tahun,
+                hs.created_at,
                 COUNT(*) AS jumlah,
                 CASE
                     WHEN hp.harga BETWEEN 0 AND 14999 THEN 10
@@ -1312,20 +1318,34 @@ class Home extends BaseController
             AND YEAR(hs.created_at) = cw.`tahun`
             GROUP BY hp.brand, hp.jenis_produk, hp.harga, hs.week, YEAR(hs.created_at), kategori_range
         )
-        SELECT kategori_range, brand, jenis_produk, harga, tahun, week, jumlah
+        SELECT kategori_range, brand, jenis_produk, harga, tahun, week, jumlah, created_at
         FROM data_harga
         WHERE rk = 1
-        ORDER BY kategori_range, harga ASC;
         ";
+
+        // filter kategori_brand
+        if(!empty($kategori_brand) && $kategori_brand !== 'All'){
+            $sql .= " AND jenis_produk = " . $db->escape($kategori_brand);
+        }
+
+        // filter search
+        if(!empty($search)){
+            $sql .= " AND (brand LIKE " . $db->escape("%{$search}%") . " OR jenis_produk LIKE " . $db->escape("%{$search}%") . ")";
+        }
+
+        // filter date optional
+        if(!empty($date_from) && !empty($date_to)){
+            $sql .= " AND DATE(created_at) BETWEEN " . $db->escape($date_from) . " AND " . $db->escape($date_to);
+        }
+
+        $sql .= " ORDER BY kategori_range, harga ASC";
 
         $query = $db->query($sql);
         $results = $query->getResultArray();
 
         $groupedData = [];
-
         foreach ($results as $row) {
             $kategori = $row['kategori_range'];
-
             if (!isset($groupedData[$kategori])) {
                 $groupedData[$kategori] = [];
             }
@@ -1340,8 +1360,11 @@ class Home extends BaseController
             ];
         }
 
-        // kirim ke view
         $data['harga_per_kategori'] = $groupedData;
+        $data['kategori_brand'] = $kategori_brand;
+        $data['search'] = $search;
+        $data['date_from'] = $date_from;
+        $data['date_to'] = $date_to;
 
         return view('segmentasi_harga', $data);
     }
